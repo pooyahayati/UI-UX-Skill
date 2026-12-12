@@ -7,8 +7,8 @@ The live work queue is below. Completed work is summarized in [history](#complet
 | Item | State |
 | --- | --- |
 | Updated | 2026-12-13 |
-| Released baseline | [v3.7.1](https://github.com/pooyahayati/UI-UX-Skill/releases/tag/v3.7.1); published artifacts and managed local installation verified 2026-11-02 |
-| Current workstream | R16 implementation complete, 3.7.2 delivery in progress |
+| Released baseline | [v3.7.2](https://github.com/pooyahayati/UI-UX-Skill/releases/tag/v3.7.2) with public assets and managed local installation verified 2026-12-13 |
+| Current workstream | R16 complete with no active package |
 | Acceptance | Seven bounded corrections. See [R16 evidence and limits](docs/R16_EXECUTION.md) |
 | Completed R16 packages | 7 of 7 |
 | Active R16 package | None |
@@ -38,7 +38,7 @@ The live work queue is below. Completed work is summarized in [history](#complet
 | Next WPS package | None |
 | Execution authority | Historical execution remains attached to [WPS](evals/wordpress-settings/EXECUTION.md) and [R14 delivery](docs/R14_EXECUTION.md#authority), within those completed scopes. R16 permissions are recorded separately above |
 | Accountable role | Engineering lead / maintainer; one implementation writer |
-| Delivery | [3.7.2 delivery](docs/releases/3.7.2.md#authority) authorized for this repository and its managed local Skill |
+| Delivery | [3.7.2 delivery](docs/releases/3.7.2.md) merged, published and verified locally |
 
 ## R16 audit remediation
 
@@ -269,6 +269,7 @@ These rows summarize closed work, not pending tasks. Historical limitations and 
 | R13.1–R13.4 and release 3.6.1 | Completed, merged, published and installed locally, 2026-11-01; 4 of 4 packages | [Stage acceptance](docs/R13_EXECUTION.md); [delivery evidence](docs/releases/3.6.1.md) |
 | R14.1–R14.3 and release 3.7.0 | Completed, merged, published and installed locally, 2026-11-02; 3 of 3 packages | [Stage acceptance](docs/R14_EXECUTION.md); [delivery evidence](docs/releases/3.7.0.md); later gaps tracked in [R15](#r15-post-r14-audit-remediation) |
 | R15.1–R15.3 and patch release 3.7.1 | Completed, merged, published and installed locally, 2026-11-02; 3 of 3 packages | [Stage acceptance](docs/R15_EXECUTION.md); [delivery evidence](docs/releases/3.7.1.md) |
+| R16.1–R16.7 and patch release 3.7.2 | All 7 completed, merged, published and installed locally on 2026-12-13 | [Stage acceptance](docs/R16_EXECUTION.md) and [delivery evidence](docs/releases/3.7.2.md) |
 
 The historical five-product evaluation was source-based in the same session, not an independent browser/device run. R7/R8 and R9 acceptance is bounded to its recorded evidence; hypothetical specimen approvals are not unfinished Skill stages. See [full limitations](docs/archive/ROADMAP-2026-10-09.md#acceptance-and-known-limits).
 

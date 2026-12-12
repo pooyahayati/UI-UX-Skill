@@ -86,15 +86,16 @@ ancestry and remote tag target. An absent release and a failed lookup have
 separate outcomes. Existing releases are skipped. Only main may create a
 missing tag without forcing an update. [Tests](../scripts/test_release_guard.py)
 use disposable Git remotes, annotated and lightweight tags and simulated
-GitHub responses. No live release was created. See the GitHub documentation for
+GitHub responses. These tests run without publishing. See the GitHub documentation for
 [release lookup](https://docs.github.com/en/rest/releases/releases#get-a-release-by-tag-name)
 and [tag verification](https://cli.github.com/manual/gh_release_create).
 
-## Local verification
+## Pre-release verification
 
 The local validation run covered 44 commands, including seven JavaScript suites.
 Of 298 Python test executions, 294 passed on Windows. The four symbolic-link
 tests skipped on Windows passed in a Linux container with the source mounted
 read-only. Both test archives passed integrity, version, checksum and resource
-routing checks. The local Skill validator passed. This run does not include
-hosted CI, a new model evaluation or a live installation or publication.
+routing checks. The local Skill validator passed. The separate
+[3.7.2 delivery record](releases/3.7.2.md) covers the release checks, hosted
+CI, public downloads and managed installation. No model evaluation was repeated.
