@@ -84,4 +84,4 @@ The packager requires a **nonexistent destination with an existing parent**. It 
 
 ### Publication
 
-After authorized, validated changes reach `main`, the release workflow reads `VERSION`, builds Skill/plugin ZIPs and `SHA256SUMS.txt`, and creates `v<version>` only if its release does not exist. Existing releases are skipped, not overwritten. Do not create a competing tag for the same version. See [current status](ROADMAP.md).
+After authorized, validated changes reach `main`, the release workflow builds Skill/plugin ZIPs and `SHA256SUMS.txt`. Existing releases are skipped. A new release requires the packaged commit to be on `main` history and the remote version tag to resolve to that exact commit. Only a main-branch run may create a missing tag. A mismatched tag or failed lookup stops publication. Investigate before retrying and never move a released tag. See [current status](ROADMAP.md).

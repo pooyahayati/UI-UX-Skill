@@ -46,8 +46,12 @@ the specimen view; publication reaches it on reload, not a claimed push subscrip
 
 ## Recorded acceptance
 
+The [R16 report](../../r16/icons/runtime.json) and [mobile capture](../../r16/icons/mobile.png)
+record 18 observation groups. Seven malformed HTTP 200 cases exercise retention
+of the last valid public appearance and its motion policy during recovery.
+
 The [R15 runtime report](../../r15/evidence/runtime.json) and
-[mobile capture](../../r15/evidence/mobile.png) bind the current specimen and runner:
+[mobile capture](../../r15/evidence/mobile.png) record the R15 specimen and runner:
 17 observation groups in Edge 156.0.4314.58 at 390x844. In addition to the original
 scenarios, four real persisted BFCache cycles cover open/closed and static/provider
 states, keyboard/focus, single activation and OS reduction changed while away.
@@ -57,7 +61,7 @@ appearance and retention after a subsequent failure. Controlled DOM regressions
 separately cover late imports, repeated suspension/resume and final destruction.
 
 `scripts/r15_evaluation.py` verifies required current observations, reviewed report
-identity, exact producer/artifact hashes and preserved R14 history. The approved
+identity, exact producer/artifact hashes and preserved R15 and R14 history. The approved
 static pair is available before configuration resolves; no provider is loaded
 until valid configuration is applied. Suspension preserves state; final teardown
 remains permanent. These corrections do not add production integration.

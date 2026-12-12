@@ -11,7 +11,7 @@ function fixture() {
       setAttribute() {}, removeAttribute() {}, append(...items) { this.children.push(...items); },
       replaceChildren(...items) { this.children = items; },
       addEventListener(type, fn) { this.listeners[type] = fn; },
-      focus() { document.activeElement = this; },
+      focus() { if (!this.disabled) document.activeElement = this; },
       showModal() { this.open = true; }, close() { this.open = false; this.listeners.close?.(); } };
     let assignedId = id;
     Object.defineProperty(el, 'id', { get: () => assignedId, set(value) { assignedId = value; nodes.set(value, el); } });
@@ -20,6 +20,7 @@ function fixture() {
   }
   const document = { getElementById: id => nodes.get(id) || node(id), createElement: () => node(),
     documentElement: {}, querySelectorAll: () => [] };
+  document.body = node("body"); document.activeElement = document.body;
   const context = vm.createContext({ document, location: { pathname: '/' }, window: { addEventListener() {} },
     fetch: () => new Promise(() => {}) }); // Hold automatic startup; initialize explicitly below.
   vm.runInContext(source, context);
@@ -126,6 +127,20 @@ await check('acknowledged recovery save is not mislabeled failed by a preview ou
   await f.run('saveRecovery()');
   assert.equal(f.run('state.draft.baseRevision'),2);
   assert.match(f.nodes.get('status').textContent,/saved.*refresh failed/);
+});
+await check('recovery returns focus after unlocking without stealing a new focus target', async () => {
+  for (const moveFocus of [false,true]) {
+    const f = fixture(); await f.run('beginRecovery()');
+    f.choose('palette','local'); f.choose('spacing','current');
+    f.run(`preview = async () => {
+      if (!$('reconcile').disabled || $('recovery').open) throw new Error('Expected pending refresh');
+      if (${moveFocus}) $('page-title').focus();
+    };`);
+    await f.click('recovery-save');
+    assert.doesNotMatch(f.nodes.get('status').textContent,/failed/);
+    assert.equal(f.server.writes.length,1);
+    assert.equal(f.document.activeElement.id,moveFocus ? 'page-title' : 'reconcile');
+  }
 });
 await check('review with no differences still saves explicitly against the fresh base', async () => {
   const f = fixture(); f.run(`fillControls({schema:3,palette:'ocean',spacing:24});`);

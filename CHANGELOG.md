@@ -2,6 +2,14 @@
 
 User-facing release summary. Full technical and partial development notes remain in the [dated archive](docs/archive/CHANGELOG-2026-10-06.md). Current progress and acceptance evidence live in the [roadmap](ROADMAP.md), not historical pending notes.
 
+## [3.7.2] - 2026-12-13
+
+- Isolate evaluator inputs for all 114 cases. Exclude reviewer notes and alternate images from missing-reference cases.
+- Submit only active WordPress settings and verify actual Persian font weights against the reviewed browser evidence.
+- Require a matching saved preview for publication. Preserve keyboard focus after slow saves and keep valid icon and motion preferences during malformed responses.
+- Check Material sample files against their declared language, direction, theme, revision and approvals.
+- Verify the source and Git tag before publishing. The portable design instructions and dependencies are unchanged. [Release details](docs/releases/3.7.2.md).
+
 ## [3.7.1] - 2026-11-02
 
 - Reject duplicate raw JSON fields across R14 evidence, source and release readers before canonical hashing; preserve valid historical records.

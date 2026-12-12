@@ -404,6 +404,29 @@ class HTTPBoundary(unittest.TestCase):
         return {"published": self.store.published("a"), "history": self.store.history("a", 50),
                 "draft": self.store.draft("a", "owner-a"), "other": self.store.published("b")}
 
+    def preview_receipt(self, draft, token):
+        code, result, _ = self.call("previews", "POST", {"config": draft["config"]}, token)
+        self.assertEqual((code, result["draftRevision"]), (200, draft["draftRevision"]))
+        return {key: result[key] for key in ("draftRevision", "previewToken")}
+
+    def test_only_latest_same_session_preview_of_saved_revision_can_publish(self):
+        _, draft, _ = self.call(method="PUT", body=self.draft_body(), token=self.owner_token)
+        first = self.preview_receipt(draft, self.owner_token)
+        other = self.server.create_session("owner-a")
+        before = self.protected()
+        for body, token in [({"draftRevision": draft["draftRevision"]}, self.owner_token),
+                            (first, other), (dict(first, previewToken="wrong"), self.owner_token)]:
+            self.assertEqual(self.call("publications", "POST", body, token)[0], 409)
+        _, unsaved, _ = self.call("previews", "POST", {"config": DEFAULTS}, self.owner_token)
+        self.assertNotIn("previewToken", unsaved)
+        self.assertEqual(self.call("publications", "POST", first, self.owner_token)[0], 409)
+        self.assertEqual(self.protected(), before)
+        receipt = self.preview_receipt(draft, self.owner_token)
+        _, newer, _ = self.call(method="PUT", body=dict(self.draft_body(), draftRevision=draft["draftRevision"]), token=self.owner_token)
+        for revision in (draft["draftRevision"], newer["draftRevision"]):
+            self.assertEqual(self.call("publications", "POST", dict(receipt, draftRevision=revision), self.owner_token)[0], 409)
+        self.assertEqual(self.call("published")[1]["revision"], 0)
+
     def test_allow_private_preview_publish_and_public_reader(self):
         code, script, script_headers = self.call("/dialog-focus.js")
         self.assertEqual(code, 200)
@@ -418,12 +441,13 @@ class HTTPBoundary(unittest.TestCase):
         code, preview, _ = self.call("previews", "POST", {"config": draft["config"]}, self.owner_token)
         self.assertEqual((code, preview["source"]), (200, "private-preview"))
         self.assertEqual(self.call("published")[1]["config"], DEFAULTS)
-        code, active, _ = self.call("publications", "POST", {"draftRevision": draft["draftRevision"]}, self.owner_token)
+        receipt = {key: preview[key] for key in ("draftRevision", "previewToken")}
+        code, active, _ = self.call("publications", "POST", receipt, self.owner_token)
         self.assertEqual((code, active["revision"]), (200, 1))
         self.assertEqual(self.call("published")[1]["config"], draft["config"])
         self.assertEqual(self.call("published", tenant="b")[1]["config"], DEFAULTS)
         # Repeating a publication is a conflict, not another append.
-        self.assertEqual(self.call("publications", "POST", {"draftRevision": draft["draftRevision"]}, self.owner_token)[0], 409)
+        self.assertEqual(self.call("publications", "POST", receipt, self.owner_token)[0], 409)
         self.assertEqual(len(self.store.history("a", 50)), 2)
 
     def test_denied_actors_origins_tokens_and_spoofed_fields_preserve_state(self):
@@ -452,7 +476,7 @@ class HTTPBoundary(unittest.TestCase):
     def test_reviewed_recovery_keeps_newer_fields_and_rejects_another_base_move(self):
         _, draft, _ = self.call(method="PUT", body=self.draft_body(), token=self.owner_token)
         _, peer, _ = self.call(method="PUT", body=dict(self.draft_body(), config=dict(DEFAULTS, spacing=24)), token=self.peer_token)
-        self.assertEqual(self.call("publications", "POST", {"draftRevision": peer["draftRevision"]}, self.peer_token)[0], 200)
+        self.assertEqual(self.call("publications", "POST", self.preview_receipt(peer, self.peer_token), self.peer_token)[0], 200)
         stale = {"config": draft["config"], "baseRevision": 0, "draftRevision": draft["draftRevision"]}
         before = self.protected()
         self.assertEqual(self.call(method="PUT", body=stale, token=self.owner_token)[0], 409)
@@ -470,7 +494,7 @@ class HTTPBoundary(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertEqual(self.call("published")[1], current)
         self.assertEqual(self.call(token=self.peer_token)[1], None)
-        code, active, _ = self.call("publications", "POST", {"draftRevision": recovered["draftRevision"]}, self.owner_token)
+        code, active, _ = self.call("publications", "POST", self.preview_receipt(recovered, self.owner_token), self.owner_token)
         self.assertEqual((code, active["revision"], active["config"]["palette"]), (200, 3, "forest"))
         self.assertEqual(len(self.store.history("a", 50)), 4)
         self.assertEqual(self.store.published("b")["config"], DEFAULTS)
@@ -492,7 +516,7 @@ class HTTPBoundary(unittest.TestCase):
         code, draft, _ = self.call("draft", "PUT", {"config": candidate, "baseRevision": 0, "draftRevision": 0}, self.owner_token)
         self.assertEqual(code, 200)
         self.assertEqual(self.call("published")[1]["config"], DEFAULTS)
-        code, published, _ = self.call("publications", "POST", {"draftRevision": draft["draftRevision"]}, self.owner_token)
+        code, published, _ = self.call("publications", "POST", self.preview_receipt(draft, self.owner_token), self.owner_token)
         self.assertEqual((code, published["config"]), (200, candidate))
         self.assertEqual(self.call("published")[1]["tokens"], preview["tokens"])
         self.assertTrue(published["tokens"]["icons"]["settings"]["fallback"])

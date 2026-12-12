@@ -21,6 +21,7 @@ jobs:
 
   release:
     needs: validate
+    if: github.ref == 'refs/heads/main' || github.ref_type == 'tag'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -57,28 +58,22 @@ jobs:
           test "$(unzip -p dist/ui-ux-plugin-v*.zip ui-ux/skills/ui-ux-skill/VERSION | tr -d '\r\n')" = "$EXPECTED_VERSION"
           cat dist/SHA256SUMS.txt
 
-      - name: Check existing release
+      - name: Check release and bind remote tag to packaged source
         id: existing
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.version.outputs.tag }}
-        shell: bash
-        run: |
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
+        run: python3 scripts/release_guard.py
 
       - name: Publish release
-        if: steps.existing.outputs.exists != 'true'
+        if: steps.existing.outputs.exists == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.version.outputs.tag }}
         shell: bash
         run: |
           gh release create "$TAG" \
-            --target "$GITHUB_SHA" \
+            --verify-tag \
             --title "UI/UX Skill $TAG" \
             --notes "See CHANGELOG.md for release details." \
             dist/*.zip \

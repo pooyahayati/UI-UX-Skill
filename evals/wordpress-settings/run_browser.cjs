@@ -23,7 +23,7 @@ function fixtureHashes() {
     walk(folder); return hashes;
 }
 const fixtureStart = fixtureHashes();
-const password = (service) => execFileSync(docker, ["exec", "uiux-wps-specimen-" + service + "-1", "printenv", "WPS_ADMIN_PASSWORD"], {encoding: "utf8"}).trim();
+const password = (service) => execFileSync(docker, ["exec", "uiux-r16-wps-" + service + "-1", "printenv", "WPS_ADMIN_PASSWORD"], {encoding: "utf8"}).trim();
 async function login(context, base, user, pass) {
     const page = await context.newPage();
     page.on("pageerror", error => errors.push(error.message));
@@ -31,6 +31,10 @@ async function login(context, base, user, pass) {
     await page.goto(base + "/wp-login.php");
     await page.locator("#user_login").fill(user); await page.locator("#user_pass").fill(pass);
     await Promise.all([page.waitForURL(/wp-admin/), page.locator("#wp-submit").click()]);
+    if (new URL(page.url()).pathname.endsWith("/profile.php")) {
+        await page.locator("#your-profile").waitFor();
+        await page.evaluate(() => new Promise(resolve => window.jQuery(() => resolve(true))));
+    }
     return page;
 }
 async function open(page, base, suffix = "") {
@@ -119,7 +123,7 @@ async function conflictRegression(browser, base, pass, service) {
 }
 (async () => {
     for (const service of ["current", "minimum"]) {
-        execFileSync(docker, ["exec", "uiux-wps-specimen-" + service + "-1", "php", "/fixture/bootstrap.php", "--reset"], {stdio: "pipe"});
+        execFileSync(docker, ["exec", "uiux-r16-wps-" + service + "-1", "php", "/fixture/bootstrap.php", "--reset"], {stdio: "pipe"});
     }
     const browser = await chromium.launch({channel: process.env.WPS_BROWSER_CHANNEL || "msedge", headless: true});
     try {
@@ -277,7 +281,7 @@ async function conflictRegression(browser, base, pass, service) {
         await min.getByRole("button", {name: "Save report", exact: true}).click(); await waitState(min, "saved");
         await min.getByRole("button", {name: "Technical connection settings", exact: true}).click();
         await min.getByRole("button", {name: "Reset delivery section", exact: true}).click(); await min.keyboard.press("Escape");
-        const versions = ["current", "minimum"].map(service => JSON.parse(execFileSync(docker, ["exec", "uiux-wps-specimen-" + service + "-1", "php", "/fixture/bootstrap.php"], {encoding: "utf8"})));
+        const versions = ["current", "minimum"].map(service => JSON.parse(execFileSync(docker, ["exec", "uiux-r16-wps-" + service + "-1", "php", "/fixture/bootstrap.php"], {encoding: "utf8"})));
         assert.deepEqual(versions.map(item => item.core), ["7.1.3", "6.8"]);
         for (const version of versions) { assert.deepEqual(version.active_plugins, ["wps-specimen/wps-specimen.php"]); }
         record("WP-08", "Basic controls, save and modal run on 6.8 and 7.1.3 without Gutenberg; PHP 8.3.35.");
@@ -303,10 +307,10 @@ async function conflictRegression(browser, base, pass, service) {
                 await cdp.send("DOM.enable"); await cdp.send("CSS.enable");
                 const documentNode = await cdp.send("DOM.getDocument");
                 const fonts = {};
-                for (const selector of ["#wps-root h1", "#wps-root label"]) {
+                for (const [selector, face] of [["#wps-root h1", "Vazirmatn-Bold"], ["#wps-root .wps-intro", "Vazirmatn-Regular"]]) {
                     const node = await cdp.send("DOM.querySelector", {nodeId: documentNode.root.nodeId, selector});
                     fonts[selector] = (await cdp.send("CSS.getPlatformFontsForNode", {nodeId: node.nodeId})).fonts;
-                    assert.ok(fonts[selector].some(font => font.familyName === "Vazirmatn" && font.isCustomFont));
+                    assert.ok(fonts[selector].some(font => font.familyName === "Vazirmatn" && font.isCustomFont === true && font.postScriptName === face && Number.isInteger(font.glyphCount) && font.glyphCount > 0));
                 }
                 await cdp.detach(); layout.rendered_fonts = fonts;
                 await page.screenshot({path: path.join(output, "persian-" + variant + "-" + width + ".png"), fullPage: true});
@@ -344,6 +348,8 @@ async function conflictRegression(browser, base, pass, service) {
         assert.deepEqual([...new Set(warnings)], [], "Component compatibility warnings must be resolved, not hidden");
         assert.deepEqual(fixtureHashes(), fixtureStart, "Specimen source changed during browser verification");
         fs.writeFileSync(path.join(output, "browser-results.json"), JSON.stringify({schema_version: 1, browser: browser.version(), versions,
+            runner_sha256: crypto.createHash("sha256").update(fs.readFileSync(__filename, "utf8").replaceAll("\r\n", "\n")).digest("hex"),
+            recorded_on: new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Tehran", year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date()),
             fixture: "evals/fixtures/wordpress-settings/plugin", fixture_hashes: fixtureStart, observations, javascript_errors: errors, console_warnings: [...new Set(warnings)]}, null, 2));
         process.stdout.write(JSON.stringify({passed: observations.length, javascript_errors: errors.length, output}) + "\n");
     } finally { await browser.close(); }

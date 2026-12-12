@@ -36,7 +36,7 @@ function behaviorHashes() {
 const initialFixture = fixtureHashes(), initialBehavior = behaviorHashes(), runnerHash = sha(__filename);
 const record = (id, detail) => observations.push({id, status: "passed", method: "real-admin-browser", detail});
 const baseFor = service => service === "current" ? "http://127.0.0.1:8790" : "http://127.0.0.1:8791";
-const containerFor = service => "uiux-wps-specimen-" + service + "-1";
+const containerFor = service => "uiux-r16-wps-" + service + "-1";
 const password = service => execFileSync(docker, ["exec", containerFor(service), "printenv", "WPS_ADMIN_PASSWORD"], {encoding: "utf8"}).trim();
 const waitState = (page, state) => page.locator("#wps-root[data-state=" + state + "]").waitFor();
 async function login(context, service, user = "wps-admin") {
@@ -136,12 +136,17 @@ async function capture(page, name, language, variant, service) {
             await cdp.send("DOM.enable"); await cdp.send("CSS.enable");
             const {root} = await cdp.send("DOM.getDocument");
             layout.renderedFonts = {};
-            const bodySelector = await page.locator("#wps-root label").count() ? "#wps-root label" : "#wps-root .wps-section p";
-            for (const selector of ["#wps-root h1", bodySelector]) {
+            assert.equal(layout.regular, true); assert.equal(layout.bold, true);
+            for (const [selector, face] of [["#wps-root h1", "Vazirmatn-Bold"], ["#wps-root .wps-intro", "Vazirmatn-Regular"]]) {
+                const target = page.locator(selector).first();
+                assert.ok(await target.isVisible(), "Missing visible Persian text: " + selector);
+                assert.match(await target.innerText(), /[آ-ی]/u);
                 const {nodeId} = await cdp.send("DOM.querySelector", {nodeId: root.nodeId, selector});
                 assert.ok(nodeId, "Missing Persian text target: " + selector);
                 const {fonts} = await cdp.send("CSS.getPlatformFontsForNode", {nodeId});
-                assert.ok(fonts.some(font => font.familyName === "Vazirmatn" && font.isCustomFont));
+                assert.ok(fonts.some(font => font.familyName === "Vazirmatn" && font.isCustomFont === true &&
+                    font.postScriptName === face && Number.isInteger(font.glyphCount) && font.glyphCount > 0),
+                    name + " needs rendered " + face + " on " + selector + ": " + JSON.stringify(fonts));
                 layout.renderedFonts[selector] = fonts;
             }
         } finally { await cdp.detach(); }

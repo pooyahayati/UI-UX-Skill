@@ -6,13 +6,16 @@ existing LF-normalized SHA-256 before R15 runtime edits. The historical validato
 explicitly uses this source root; altered/missing historical files still fail.
 It does not present that report as acceptance of the current specimen.
 
-R15's new runtime report and dedicated gate bind the current source and required
+R15's retained runtime report binds its original source and required
 recovery scenarios. The old report, images, portable Skill guidance, provider pin
 and original source/version binding records remain unchanged. The separate
 [3.7.1 release](../../docs/releases/3.7.1.md) changes only portable VERSION and adds
 an exact successor binding. No production capability is claimed.
 
-## Current acceptance
+See the [R16 report](../r16/icons/runtime.json) and [preserved changed sources](../r16/r15-runtime-source/)
+for the subsequent run and the original R15 inputs it supersedes.
+
+## R15 acceptance
 
 [Runtime report](evidence/runtime.json) and [mobile capture](evidence/mobile.png):
 17 observation groups, including four real cached-navigation cycles and fresh

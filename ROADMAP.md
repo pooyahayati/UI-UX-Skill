@@ -6,10 +6,14 @@ The live work queue is below. Completed work is summarized in [history](#complet
 
 | Item | State |
 | --- | --- |
-| Updated | 2026-11-02 |
+| Updated | 2026-12-13 |
 | Released baseline | [v3.7.1](https://github.com/pooyahayati/UI-UX-Skill/releases/tag/v3.7.1); published artifacts and managed local installation verified 2026-11-02 |
-| Current workstream | R15 completed, merged, published and installed locally; no active package |
-| Acceptance | All three R15 stages and delivery accepted; current runtime evidence and historical R14 records preserved |
+| Current workstream | R16 implementation complete, 3.7.2 delivery in progress |
+| Acceptance | Seven bounded corrections. See [R16 evidence and limits](docs/R16_EXECUTION.md) |
+| Completed R16 packages | 7 of 7 |
+| Active R16 package | None |
+| Next R16 package | None |
+| R16 execution authority | [Owner-authorized local implementation and tests](docs/R16_EXECUTION.md#authority) |
 | Completed R15 packages | 3 of 3 |
 | Active R15 package | None |
 | Next R15 package | None |
@@ -32,9 +36,21 @@ The live work queue is below. Completed work is summarized in [history](#complet
 | Completed WPS packages | 7 of 7 |
 | Active WPS package | None |
 | Next WPS package | None |
-| Execution authority | Historical execution remains attached to [WPS](evals/wordpress-settings/EXECUTION.md) and [R14 delivery](docs/R14_EXECUTION.md#authority), within those completed scopes. Current R15 permissions are recorded separately above |
+| Execution authority | Historical execution remains attached to [WPS](evals/wordpress-settings/EXECUTION.md) and [R14 delivery](docs/R14_EXECUTION.md#authority), within those completed scopes. R16 permissions are recorded separately above |
 | Accountable role | Engineering lead / maintainer; one implementation writer |
-| Delivery | 3.7.1 merged, published and installed locally with verified backup and accepted Head compatibility; [delivery evidence](docs/releases/3.7.1.md). No outstanding delivery action |
+| Delivery | [3.7.2 delivery](docs/releases/3.7.2.md#authority) authorized for this repository and its managed local Skill |
+
+## R16 audit remediation
+
+| Package | Deliverable | Status | Entry condition | Acceptance evidence |
+| --- | --- | --- | --- | --- |
+| R16.1 | Isolate raw evaluation inputs | Completed | Owner instruction to implement R16.1 | [2026-12-13 Input isolation](docs/R16_EXECUTION.md#r161) |
+| R16.2 | Save active WordPress settings only | Completed | Accepted R16.1 | [2026-12-13 Two-host saves](docs/R16_EXECUTION.md#r162) |
+| R16.3 | Bind publication to the previewed draft | Completed | Accepted R16.2 | [2026-12-13 Preview and recovery](docs/R16_EXECUTION.md#r163) |
+| R16.4 | Preserve icon state and motion policy on degraded responses | Completed | Accepted R16.3 | [2026-12-13 Browser recovery](docs/R16_EXECUTION.md#r164) |
+| R16.5 | Verify WordPress evidence and rendered Persian weights | Completed | Accepted R16.4 | [2026-12-13 Producer and capture checks](docs/R16_EXECUTION.md#r165) |
+| R16.6 | Match Material pages, revisions and decisions | Completed | Accepted R16.5 | [2026-12-13 Artifact checks](docs/R16_EXECUTION.md#r166) |
+| R16.7 | Verify release source and tag | Completed | Accepted R16.6 | [2026-12-13 Isolated release checks](docs/R16_EXECUTION.md#r167) |
 
 ## R15 post-R14 audit remediation
 

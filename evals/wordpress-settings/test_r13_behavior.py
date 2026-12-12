@@ -1,9 +1,9 @@
 """Integrity of actually reviewed R13 responses; does not execute or grade models."""
 import copy
-import json
 import re
 import unittest
 from test_r12_behavior import HERE, ROOT, CRITERIA, errors
+from evidence_json import load_json
 from behavior_evaluation import canonical, snapshot
 from r13_release_binding import r13_release_predecessor
 
@@ -19,8 +19,8 @@ def prompts():
 class R13Behavior(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.stage = json.loads((ROOT / "evals/r13-source.json").read_text())["stage"].replace("R13.", "stage")
-        cls.report = json.loads((HERE / f"r13-{cls.stage}-behavior.json").read_text(encoding="utf-8"))
+        cls.stage = load_json(ROOT / "evals/r13-source.json")["stage"].replace("R13.", "stage")
+        cls.report = load_json(HERE / f"r13-{cls.stage}-behavior.json")
         cls.criteria = {**CRITERIA, "O01": {"operational-reachability", "bounded-adoption"}}
         if cls.stage == "stage4":
             cls.criteria.update({"T01": {"light-only-transition", "parent-provenance"},

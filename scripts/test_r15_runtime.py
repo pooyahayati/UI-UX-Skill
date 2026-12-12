@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 from evidence_json import load_json
-from r15_evaluation import ROOT, RECORD, errors
+from r15_evaluation import ROOT, RECORD, CURRENT, ARCHIVED, errors, check_run
 from r14_evaluation import errors as historical_errors
 
 
@@ -42,11 +42,21 @@ class RuntimeEvidence(unittest.TestCase):
 
     def test_changed_inputs_artifacts_and_archived_sources_fail(self):
         read=Path.read_bytes
-        paths=[*self.report['source'], 'evals/r15/evidence/mobile.png',
+        paths=[*self.report['source'], 'evals/r15/evidence/mobile.png', 'evals/r16/icons/mobile.png',
+               *('evals/r16/r15-runtime-source/'+name for name in ARCHIVED),
                'evals/r15/r14-runtime-source/evals/fixtures/icon-morph/adapter.mjs']
         for name in paths:
             with patch.object(Path,'read_bytes',lambda p: b'changed' if p==ROOT/name else read(p)):
                 self.assertTrue(errors(),name)
+
+    def test_degraded_response_evidence_and_current_identity(self):
+        report = load_json(ROOT / CURRENT)
+        self.assertEqual(check_run(report, ROOT, True), [])
+        self.assertTrue(check_run(self.report, ROOT, True))
+        for key in ('rejected', 'coldStatic', 'privateIsolated', 'retained', 'recovered'):
+            broken = copy.deepcopy(report)
+            next(r for r in broken['observations'] if r['id']=='DEGRADED-200')['details'][key] = False
+            self.assertTrue(check_run(broken, ROOT, True), key)
 
     def test_source_inventory_provider_scope_and_raw_duplicates_fail(self):
         for key,value in [('stage','R14.3'),('source',{}),('artifacts',{}),('engine',{})]:

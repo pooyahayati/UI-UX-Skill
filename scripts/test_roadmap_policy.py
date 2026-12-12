@@ -655,5 +655,19 @@ class R15RoadmapTests(unittest.TestCase):
         self.assertIn("Started R15 work requires linked owner execution authority", validate_current_roadmap(text))
 
 
+class R16RoadmapTests(unittest.TestCase):
+    def test_completed_scope_order_and_authority(self):
+        live = (ROOT / "ROADMAP.md").read_text(encoding="utf-8")
+        self.assertEqual(validate_current_roadmap(live), [])
+        for altered in (
+            live.replace("Completed R16 packages | 7 of 7", "Completed R16 packages | 6 of 7"),
+            live.replace("docs/R16_EXECUTION.md#authority", "docs/R15_EXECUTION.md#authority"),
+            live.replace("Accepted R16.6", "Accepted R16.5"),
+            R13RoadmapTests.row(live, "R16.3", "Reopened"),
+            R13RoadmapTests.row(live, "R16.7", "Completed", "Not recorded"),
+        ):
+            self.assertTrue(validate_current_roadmap(altered))
+
+
 if __name__ == "__main__":
     unittest.main()

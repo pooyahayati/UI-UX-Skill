@@ -1,11 +1,12 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const state = { session: null, catalog: null, published: null, draft: null, dirty: false, busy: false,
-  editBaseRevision: null, conflict: false, recovery: null };
+  editBaseRevision: null, conflict: false, recovery: null, preview: null };
 const isReader = location.pathname === "/reader";
 let confirmationAction = null;
 let confirmationTrigger = null;
 let overlayTrigger = null;
+let recoveryFocusPending = false;
 
 async function request(resource, method = "GET", body) {
   const url = resource.startsWith("/") ? resource : `/api/v1/tenants/${state.session.tenant}/${resource}`;
@@ -58,6 +59,12 @@ async function perform(action) {
     state.busy = false;
     $("manager").removeAttribute("aria-busy");
     updateActions();
+    if (recoveryFocusPending) {
+      recoveryFocusPending = false;
+      // The refresh may have left focus on the document. Respect any new
+      // keyboard target the user chose while waiting for the server.
+      if (!$("recovery").open && document.activeElement === document.body) $("reconcile").focus();
+    }
   }
 }
 
@@ -238,12 +245,28 @@ function fillControls(config) {
   updateIconGallery();
 }
 
+function sameConfig(a, b) {
+  return a && b && Object.keys(a).length === Object.keys(b).length &&
+    Object.keys(a).every(key => a[key] === b[key]);
+}
+
+function canPublish() {
+  return !state.dirty && !state.conflict && state.published?.source === "published" &&
+    state.draft && state.draft.baseRevision === state.published.revision &&
+    state.preview?.draftRevision === state.draft.draftRevision && !!state.preview.previewToken &&
+    sameConfig(readConfig(), state.draft.config);
+}
+
 function updateActions() {
+  if (state.dirty || state.conflict) {
+    state.preview = null;
+    $("preview-state").textContent = "Changes pending. Preview the saved version before publication.";
+  }
   const locked = state.busy;
   const stale = state.conflict || (state.editBaseRevision !== null && state.published && state.editBaseRevision !== state.published.revision);
   for (const id of ["save", "preview", "reset", "reload", "compact", "preset", "rollback", "icon-defaults", "reconcile", "recovery-refresh", "recovery-cancel"]) $(id).disabled = locked;
   $("save").disabled = locked || stale;
-  $("publish").disabled = locked || stale || !state.draft || state.dirty;
+  $("publish").disabled = locked || stale || !canPublish();
   $("recovery-save").disabled = locked || !state.recovery || state.recovery.stale;
   for (const field of (state.recovery ? state.recovery.fields : [])) field.select.disabled = locked;
   $("discard").disabled = locked || !state.draft;
@@ -282,8 +305,18 @@ async function refreshHistory() {
 }
 
 async function preview() {
-  const snapshot = await request("previews", "POST", { config: readConfig() });
+  state.preview = null;
+  $("preview-state").textContent = "Preview not verified. Refresh before publishing.";
+  const config = readConfig();
+  const snapshot = await request("previews", "POST", { config });
+  if (snapshot.source !== "private-preview" || !sameConfig(snapshot.config, config) || !sameConfig(readConfig(), config))
+    throw new Error("Preview does not match the current settings. Refresh before publishing.");
   renderSurface("admin-preview", snapshot);
+  if (state.draft && !state.dirty && sameConfig(config, state.draft.config)) {
+    if (snapshot.draftRevision !== state.draft.draftRevision || !snapshot.previewToken)
+      throw new Error("Saved draft changed. Reload and reconcile before publication.");
+    state.preview = {draftRevision: snapshot.draftRevision, previewToken: snapshot.previewToken};
+  }
   $("preview-state").textContent = "PRIVATE PREVIEW · not published · visible to this owner only";
 }
 
@@ -369,7 +402,12 @@ $("recovery-refresh").addEventListener("click", () => perform(beginRecovery));
 $("recovery-save").addEventListener("click", () => perform(saveRecovery));
 $("recovery-cancel").addEventListener("click", () => { if (!state.busy) $("recovery").close(); });
 $("recovery").addEventListener("cancel", event => { if (state.busy) event.preventDefault(); });
-$("recovery").addEventListener("close", () => { state.recovery = null; $("reconcile").focus(); });
+$("recovery").addEventListener("close", () => {
+  if ($("recovery").open) return;
+  state.recovery = null;
+  recoveryFocusPending = state.busy;
+  if (!recoveryFocusPending) $("reconcile").focus();
+});
 
 function confirmChange(title, description, trigger, action) {
   confirmationAction = action; confirmationTrigger = trigger;
@@ -389,13 +427,24 @@ $("save").addEventListener("click", () => perform(async () => {
   state.draft = await request("draft", "PUT", { config: readConfig(), baseRevision: state.editBaseRevision, draftRevision: state.draft ? state.draft.draftRevision : 0 });
   state.dirty = false; await afterDraftSaved("Private draft saved. Published appearance is unchanged.");
 }));
-$("publish").addEventListener("click", event => confirmChange("Publish appearance for this tenant?", $("diff").textContent + " Other owners' drafts are not published. A new history version will be created.", event.currentTarget, async () => {
-  const accepted = await request("publications", "POST", { draftRevision: state.draft.draftRevision });
-  await reload(false);
-  if (state.published.source !== "published" || state.published.revision !== accepted.revision) {
-    status("Publication was acknowledged, but the active reader is degraded or has moved. Reconcile history before retrying.", true);
-  } else status("Appearance published and confirmed by the server. Readers can refresh to see this version.");
-}));
+$("publish").addEventListener("click", event => {
+  if (!canPublish()) return;
+  const reviewed = state.preview;
+  confirmChange("Publish appearance for this tenant?", $("diff").textContent + " Other owners' drafts are not published. A new history version will be created.", event.currentTarget, async () => {
+    if (!canPublish() || state.preview !== reviewed) throw new Error("Preview the current draft again.");
+    state.preview = null;
+    const accepted = await request("publications", "POST", reviewed);
+    state.draft = null;
+    try { await reload(false); }
+    catch (_) {
+      status(`Publication of version ${accepted.revision} was acknowledged. Refresh failed. Reload to verify the current appearance and history.`, true);
+      return;
+    }
+    if (state.published.source !== "published" || state.published.revision !== accepted.revision) {
+      status("Publication was acknowledged, but the active reader is degraded or has moved. Reconcile history before retrying.", true);
+    } else status("Appearance published and confirmed by the server. Readers can refresh to see this version.");
+  });
+});
 $("discard").addEventListener("click", event => confirmChange("Discard your saved draft and local inputs?", "This deliberately replaces your inputs with current published values. Publication and history are unchanged.", event.currentTarget, async () => {
   await request("draft", "DELETE", { draftRevision: state.draft.draftRevision });
   await reload(false); status("Your saved draft was discarded. Published appearance and history are unchanged.");
@@ -437,8 +486,15 @@ window.addEventListener("beforeunload", event => { if (state.dirty) { event.prev
     if (isReader) $("page-title").textContent = "Published reader";
     await refreshPublished();
     if (!isReader && state.session.canEdit) {
-      state.catalog = await request("catalog"); renderControls(); $("manager").hidden = false;
-      await reload();
+      state.catalog = await request("catalog"); renderControls();
+      // Do not expose editable defaults while the saved draft is still loading.
+      try { await reload(); }
+      finally {
+        if (state.editBaseRevision !== null) {
+          updateActions();
+          $("manager").hidden = false;
+        }
+      }
     }
     if (state.published.source === "published") status("Published appearance loaded. Drafts are never public.");
   } catch (error) { status(error.message, true); }
