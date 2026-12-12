@@ -57,6 +57,7 @@ try {
         const fault=appearanceFault;
         if(fault?.wait)await fault.wait;
         if(fault?.mode==='network'){res.destroy();return;}
+        if(fault?.body){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(fault.body));return;}
         if(fault?.mode==='http'){res.writeHead(503,{'Content-Type':'application/json'});res.end('{}');return;}
         const upstream=await fetch(origin+pathname,{headers:{cookie:req.headers.cookie||''}});
         res.writeHead(upstream.status,{'Content-Type':'application/json'});res.end(await upstream.text());return;
@@ -87,8 +88,14 @@ try {
     const r=await api('draft','PUT',{config,baseRevision:active.revision,draftRevision:draft?.draftRevision??0});
     assert.equal(r.status,200,JSON.stringify(r));return r.body;
   }
+  async function publishDraft(draft) {
+    const preview=await api('previews','POST',{config:draft.config});
+    assert.equal(preview.status,200);assert.equal(preview.body.draftRevision,draft.draftRevision);
+    const result=await api('publications','POST',{draftRevision:draft.draftRevision,previewToken:preview.body.previewToken});
+    assert.equal(result.status,200);return result;
+  }
   async function publish(config) {
-    const draft=await save(config),r=await api('publications','POST',{draftRevision:draft.draftRevision});
+    const draft=await save(config),r=await publishDraft(draft);
     assert.equal(r.status,200,JSON.stringify(r));return r.body;
   }
   const page=await context.newPage();page.on('pageerror',e=>pageErrors.push(e.message));
@@ -135,7 +142,7 @@ try {
   const stored=await save(preview.body.config);const reopened=(await api('draft')).body;
   assert.deepEqual(reopened.config,preview.body.config);
   await page.reload();await page.waitForFunction(()=>window.ready);assert.equal((await state()).mode,'morph');
-  await api('publications','POST',{draftRevision:stored.draftRevision});await page.evaluate(()=>fixture.reload());
+  await publishDraft(stored);await page.evaluate(()=>fixture.reload());
   assert.equal((await state()).mode,'static');assert.equal(await page.locator('svg').getAttribute('fill'),'currentColor');
   record('SAVE-REOPEN-PUBLISH',{privateDraftReopened:true,publishedFamily:'solid',consumerMode:(await state()).mode});
   const before=(await api('published')).body;
@@ -147,7 +154,7 @@ try {
   record('INVALID-DENIED',{invalidPreset:422,unknownId:422,anonymous:401,publishedUnchanged:true});
   const reset=await api('resets','POST',{baseRevision:before.revision,draftRevision:0});assert.equal(reset.status,200);
   assert.equal((await api('published')).body.config.iconFamily,'solid');
-  await api('publications','POST',{draftRevision:reset.body.draftRevision});await page.evaluate(()=>fixture.reload());
+  await publishDraft(reset.body);await page.evaluate(()=>fixture.reload());
   assert.equal((await state()).mode,'immediate');
   const resetPublished=(await api('published')).body;
   const rollback=await api('rollbacks','POST',{baseRevision:resetPublished.revision,revision:1});assert.equal(rollback.status,200);
@@ -249,6 +256,43 @@ try {
     appearanceFault=null;await cold.close();await publish({...initial.config,motion:'standard'});
   }
   record('COLD-RECOVERY',{cases:coldCases});
+  const strong=await publish({...initial.config,motion:'standard'});
+  const selected=await publish({...initial.config,motion:'reduced',iconFamily:'solid',disclosureIcon:'badge'});
+  const degraded=await context.newPage();degraded.on('pageerror',e=>pageErrors.push(e.message));
+  appearanceFault={body:{...strong,source:'storage-fallback'}};
+  await degraded.goto(specimenOrigin+'/icon-specimen/index.html');
+  await degraded.waitForFunction(()=>window.ready);
+  assert.equal(await degraded.evaluate(()=>!fixture.last && fixture.view.state().immediate),true);
+  assert.match(await degraded.locator('#load-status').textContent(),/default/);
+  appearanceFault=null;await degraded.evaluate(()=>fixture.reload());
+  const control=degraded.locator('#disclosure');await control.click();
+  const expected=await degraded.locator('svg').innerHTML();
+  const privateView=await api('previews','POST',{config:strong.config});
+  assert.equal(privateView.status,200);await degraded.evaluate(r=>fixture.show(r),privateView.body);
+  assert.equal(await degraded.evaluate(()=>fixture.last.revision),selected.revision);
+  const badRecords={
+    history:{...strong,source:'history-fallback'}, storage:{...strong,source:'storage-fallback'},
+    defaults:{...strong,source:'defaults-fallback'}, private:privateView.body,
+    partial:{...selected,tokens:{...selected.tokens,icons:{}}},
+    motion:{...selected,tokens:{...selected.tokens,'--duration':'140ms'}},
+    geometry:structuredClone(selected)
+  };
+  badRecords.geometry.tokens.icons.disclosure.states.closed[0].d='M0 0';
+  for(const [name,body] of Object.entries(badRecords)){
+    appearanceFault={body};await degraded.evaluate(()=>fixture.reload());
+    assert.match(await degraded.locator('#load-status').textContent(),/retaining/,name);
+    assert.equal(await degraded.evaluate(()=>fixture.last.revision),selected.revision,name);
+    assert.equal(await degraded.evaluate(()=>fixture.view.state().immediate),true,name);
+    assert.equal(await degraded.locator('svg').innerHTML(),expected,name);
+    assert.equal(await control.getAttribute('aria-expanded'),'true');
+    await control.click();assert.equal(await degraded.locator('svg path').first().getAttribute('d'),selected.tokens.icons.disclosure.states.closed[0].d);
+    await control.click();assert.equal(await degraded.locator('svg').innerHTML(),expected);
+  }
+  appearanceFault=null;await degraded.evaluate(()=>fixture.reload());
+  assert.equal(await degraded.locator('#load-status').textContent(),'Appearance loaded.');
+  await degraded.close();
+  record('DEGRADED-200',{rejected:Object.keys(badRecords),coldStatic:true,privateIsolated:true,retained:true,recovered:true});
+  await publish({...initial.config,motion:'standard'});
   await page.evaluate(()=>{document.querySelector('button').click();fixture.view.destroy();});
   const deadD=await page.locator('svg path').getAttribute('d');await page.waitForTimeout(120);
   assert.equal(await page.locator('svg path').getAttribute('d'),deadD);
@@ -267,7 +311,7 @@ try {
   const source={};
   for(const file of ['scripts/test_icon_morph_browser.mjs','scripts/runtime_appearance.py','scripts/runtime_icons.py',...['index.html','adapter.mjs','fixture.mjs','provider.json'].map(p=>'evals/fixtures/icon-morph/'+p)])
     source[file]=hash((await readFile(join(root,file))).toString().replaceAll('\r\n','\n'));
-  const report={schema_version:1,stage:'R15.3',recorded_on:'2026-11-02',engine:{name:pin.name,version:pin.version,integrity:pin.integrity},browser:browser.version(),source,observations,
+  const report={schema_version:1,stage:'R16.4',recorded_on:new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),engine:{name:pin.name,version:pin.version,integrity:pin.integrity},browser:browser.version(),source,observations,
     artifacts:{'mobile.png':hash(await readFile(join(out,'mobile.png')))},limitations:'Synthetic existing appearance API. Static assets served over loopback HTTP; API writes use real HTTP/session/CSRF/store. BFCache tests require actual persisted restoration. No production or WordPress runtime change; no Aria catalog asset or exporter execution; unsupported solid/badge pair is this adapter restriction, not engine 2.x limitation.'};
   await writeFile(join(out,'runtime.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:observations.length,browser:report.browser,gzip_bytes:gzip,output:out}));
 } finally {await browser?.close();assetServer?.closeAllConnections();assetServer?.close();server.kill();}

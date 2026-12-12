@@ -90,6 +90,13 @@ add_action('wp_ajax_wps_specimen', function () {
         $allowed = array('general' => array('title'), 'delivery' => array('enabled', 'email'),
             'advanced' => array('endpoint', 'credentialAction', 'credential'));
         if (array_diff(array_keys($values), $allowed[$section])) { wps_error('invalid_fields', 400); }
+        // A disabled control cannot overwrite storage, even with an older client.
+        if ($section === 'delivery' && ($values['enabled'] ?? $state['settings']['delivery']['enabled']) !== true) {
+            unset($values['email']);
+        }
+        if ($section === 'advanced' && ($values['credentialAction'] ?? 'keep') !== 'replace') {
+            unset($values['credential']);
+        }
         $errors = array();
         foreach ($values as $key => $value) {
             if ($key === 'enabled') {

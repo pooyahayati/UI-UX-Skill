@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "normalization": "git-lf",
+  "decision": "docs/R16_EXECUTION.md#authority",
+  "parent": "ea1e3290ce520f0c98bdcc6cc00adae804229da8fdb89991a3d8153d5f29e874",
+  "changes": {
+    "app.js": {
+      "previous_sha256": "d1a8010bf7a419eb65ad329b16b93d95d74e2202963230d669e1cc54155692fb",
+      "sha256": "92e1fdd7014f8ed08188b2ab9ddb760243ef210e6a12c5950bc7fb3003f88245"
+    },
+    "wps-specimen.php": {
+      "previous_sha256": "be905fe36d8ef8499411f390209f7e1be150ea885c17e56c3a8b527e51317391",
+      "sha256": "936addbd6137e38dc344d47dbecb3ee166bf1233e0766f841339da13e955dc0e"
+    },
+    "style.css": {
+      "previous_sha256": "079ab5458773c654020cc74b733eb9b246e344034b5ebdd9c6986d6f6fd8bc74",
+      "sha256": "c0abca4aeb76b5fa7fccde9a0a0ab3eafa38eb5f381e30174930ea8e4cee0be4"
+    }
+  }
+}

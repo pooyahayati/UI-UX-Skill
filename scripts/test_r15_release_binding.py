@@ -18,7 +18,8 @@ from test_r15_evidence import duplicate
 class R15Release(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.files = snapshot(ROOT / 'skills/ui-ux-skill')
+        from r16_release_binding import r16_release_predecessor
+        cls.files = r16_release_predecessor(snapshot(ROOT / 'skills/ui-ux-skill'))
         cls.binding = load_json(ROOT / 'evals/r15-release-version.json')
 
     def test_only_version_changes_and_retained_chain_passes(self):

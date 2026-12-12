@@ -1,7 +1,6 @@
 """Integrity of reviewed raw R12 outputs; does not run or grade an evaluator."""
 from pathlib import Path
 import copy
-import json
 import re
 import sys
 import unittest
@@ -9,6 +8,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from evidence_json import load_json
 from behavior_evaluation import canonical, digest, snapshot, tree_digest
 from release_version_binding import release_predecessor
 from r13_source_binding import r13_predecessor
@@ -69,9 +69,9 @@ def errors(report, files, prompts, outputs, *, release_binding=None, current_ver
 class R12Behavior(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.report = json.loads((HERE / "r12-behavior-results.json").read_text(encoding="utf-8"))
+        cls.report = load_json(HERE / "r12-behavior-results.json")
         cls.files = r13_predecessor(snapshot(ROOT / "skills/ui-ux-skill"))
-        cls.release_binding = json.loads((ROOT / "evals/r12-release-version.json").read_text(encoding="utf-8"))
+        cls.release_binding = load_json(ROOT / "evals/r12-release-version.json")
         cls.current_version = "3.6.0"  # r13_predecessor verified this exact historical view.
         cls.prompts = {m[1]: m[2].strip() + "\n" for m in re.finditer(
             r"^## (B\d{2})[^\n]*\n(.*?)(?=^## |\Z)",
@@ -94,8 +94,8 @@ class R12Behavior(unittest.TestCase):
         self.assertNotEqual(self.report["candidate"]["files"]["VERSION"], self.files["VERSION"])
 
     def test_final_independent_task_evidence(self):
-        record = json.loads((HERE / "r12-task-result.json").read_text(encoding="utf-8"))
-        runtime = json.loads((HERE / "evidence/r12-browser-results.json").read_text(encoding="utf-8"))
+        record = load_json(HERE / "r12-task-result.json")
+        runtime = load_json(HERE / "evidence/r12-browser-results.json")
         self.assertEqual(record["method"], "independent-rendered-ui-task")
         self.assertEqual(record["raw_input_sha256"], digest(canonical(HERE / "R12_TASK.md")))
         self.assertEqual(record["fixture_hashes"], runtime["fixture_hashes"])

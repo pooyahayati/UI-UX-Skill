@@ -13,9 +13,9 @@ Use an existing Docker installation and set random **synthetic**
 environment. Do not commit them. Inspect available images and ports first.
 
 ```sh
-docker compose -f evals/fixtures/wordpress-settings/compose.yaml up -d
-docker exec uiux-wps-specimen-current-1 php /fixture/bootstrap.php
-docker exec uiux-wps-specimen-minimum-1 php /fixture/bootstrap.php
+docker compose -p uiux-r16-wps -f evals/fixtures/wordpress-settings/compose.yaml up -d
+docker exec uiux-r16-wps-current-1 php /fixture/bootstrap.php
+docker exec uiux-r16-wps-minimum-1 php /fixture/bootstrap.php
 ```
 
 Core downloads come from WordPress.org into fresh fixture volumes. Bootstrap is
@@ -53,9 +53,12 @@ Using an already available Node/Playwright and Chromium-family browser runtime:
 node evals/wordpress-settings/test_model.cjs
 # Set WPS_EVIDENCE_DIR to an existing directory outside the product checkout.
 # WPS_BROWSER_CHANNEL defaults to msedge; WPS_DOCKER defaults to docker.
+node evals/wordpress-settings/test_r16_browser.cjs
 node evals/wordpress-settings/run_browser.cjs
+node evals/wordpress-settings/run_validation.cjs
 node evals/wordpress-settings/run_discovery.cjs
 python -B -X utf8 evals/wordpress-settings/test_contracts.py
+python -B -X utf8 evals/wordpress-settings/test_r13_evidence.py
 ```
 
 The browser runner reads the synthetic login credential privately from the owned
@@ -69,12 +72,14 @@ retained under the dedicated evaluation suite. Structural/model checks do not
 replace real-admin observation. See [design criteria](DESIGN.md) and
 [actual execution](../../wordpress-settings/EXECUTION.md).
 
-Run browser suites sequentially: both reset their owned synthetic option.
+Run the browser suites sequentially with distinct output folders. Each resets
+only its owned synthetic option.
 `run_discovery.cjs --settings-only` deliberately omits the workspace observation;
 it cannot stand in for full acceptance. The full runner binds fixture, guide,
 runner and capture hashes, actual host/assets and local date/UTC instant. Native
 control label association and label-click behavior are checked alongside search
-focus. Current acceptance is in the [R12 record](../../../docs/R12_EXECUTION.md).
+focus. See [R16 runtime acceptance](../../../docs/R16_EXECUTION.md#r165) and
+the [historical R12 record](../../../docs/R12_EXECUTION.md).
 
 Stop or remove only this Compose project's containers/volumes when finished;
 verify ownership before removing synthetic data. The old compatibility host is

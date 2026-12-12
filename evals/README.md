@@ -11,7 +11,7 @@ python3 scripts/validate_eval_fixtures.py
 python3 scripts/prepare_eval_run.py existing-safe-improvement --output <new-external-run-directory>
 ```
 
-Preparation produces an isolated fixture copy, `RUN.json` and `PROMPT.txt`. It does not run a model. Use a fresh permitted session with only the case prompt, candidate Skill and named raw inputs; never supply authored walkthroughs, prior findings or expected invariants as an answer key.
+Preparation prints the path to `evaluator/` with `PROMPT.txt` and, where applicable, the allowlisted raw files in `fixture/`. Give a fresh session access only to that subtree and the candidate Skill. Keep the parent directory, reviewer-only `RUN.json`, repository, prior findings and other runs inaccessible. Preparation does not sandbox or run a model. Existing historical results are not fresh independent evaluations. Rerun affected cases in isolation before using them to claim current model quality.
 
 Record host/model/date, actual candidate revision, explicit/implicit trigger, per-case/per-invariant outcomes, concrete evidence and limitations. Use [RESULT_TEMPLATE.md](RESULT_TEMPLATE.md) and [result.schema.json](result.schema.json).
 
@@ -81,6 +81,10 @@ The [3.6.1 metadata bridge](r13-release-version.json) verifies the complete
 VERSION-only successor and the exact retained final R13 reports. Current CI
 supplies it explicitly; the ordinary CLI still rejects a version/source mismatch.
 This is release compatibility, not a new model or browser evaluation.
+
+The [3.7.2 release record](r16-release-version.json) binds the portable tree to
+the [3.7.1 record](r15-release-version.json) and the separate icon and WordPress
+runs. Only the portable VERSION changes. No model evaluation was repeated.
 
 ## Inputs versus examples
 

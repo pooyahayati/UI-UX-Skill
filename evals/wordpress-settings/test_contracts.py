@@ -17,6 +17,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from evidence_json import load_json
 EXPECTED = {f"WP-{i:02d}" for i in range(1, 15)} | {f"ISO-{i:02d}" for i in range(1, 6)}
 BEHAVIOR = {
     "references/products/wordpress-plugin.md", "references/products/wordpress/settings.md",
@@ -117,16 +119,16 @@ def motion_source_baseline(baseline, delta):
 
 
 def active_source_baseline():
-    baseline = json.loads((HERE / "baseline.json").read_text(encoding="utf-8"))
-    shadcn = json.loads((ROOT / "evals/shadcn/source-delta.json").read_text(encoding="utf-8"))
-    motion = json.loads((ROOT / "evals/motion/source-delta.json").read_text(encoding="utf-8"))
-    license_delta = json.loads((HERE / "r11-license-delta.json").read_text(encoding="utf-8"))
+    baseline = load_json(HERE / "baseline.json")
+    shadcn = load_json(ROOT / "evals/shadcn/source-delta.json")
+    motion = load_json(ROOT / "evals/motion/source-delta.json")
+    license_delta = load_json(HERE / "r11-license-delta.json")
     updated = license_source_baseline(motion_source_baseline(current_source_baseline(baseline, shadcn), motion), license_delta)
     sys.path.insert(0, str(ROOT / "scripts"))
     from r13_source_binding import r13_predecessor
     r13_predecessor()  # Verify exact full source scope before updating protected expectations.
     for series in ("r13", "r14"):
-        delta = json.loads((ROOT / f"evals/{series}-source.json").read_text(encoding="utf-8"))
+        delta = load_json(ROOT / f"evals/{series}-source.json")
         for name, binding in delta["changes"].items():
             key = "skills/ui-ux-skill/" + name
             if key in updated["protected_skill_hashes"]:
@@ -253,7 +255,40 @@ def supported_host_errors(report, expected_surfaces):
     return errors
 
 
-def discovery_metadata_errors(report):
+def historical_runner(name):
+    if name in {"run_discovery.cjs", "run_validation.cjs", "run_browser.cjs"}:
+        return HERE / "evidence/r13/runners" / name
+    return HERE / name
+
+
+def persian_capture_errors(row, *, historical):
+    """Historical label probes prove only the recorded face, not Regular body text."""
+    fonts, family = row.get("renderedFonts"), row.get("font")
+    if (row.get("regular") is not True or row.get("bold") is not True or
+            not isinstance(family, str) or family.split(",")[0].strip(" \"'") != "Vazirmatn" or
+            not isinstance(fonts, dict)):
+        return ["Missing Persian font readiness, family or rendered evidence"]
+    selectors = {"#wps-root h1": "Vazirmatn-Bold"}
+    if historical:
+        if row.get("variant") in {"workspace-connection", "workspace-failed"}:
+            selectors["#wps-root .wps-section p"] = "Vazirmatn-Regular"
+        else:
+            selectors["#wps-root label"] = "Vazirmatn-Bold"
+    else:
+        selectors["#wps-root .wps-intro"] = "Vazirmatn-Regular"
+    if set(fonts) != set(selectors):
+        return ["Missing or unexpected Persian font selectors"]
+    for selector, face in selectors.items():
+        records = fonts[selector]
+        if not isinstance(records, list) or not any(
+                isinstance(r, dict) and r.get("familyName") == "Vazirmatn" and r.get("isCustomFont") is True
+                and r.get("postScriptName") == face and type(r.get("glyphCount")) is int and r["glyphCount"] > 0
+                for r in records):
+            return [f"Missing rendered Persian font {face} on {selector}"]
+    return []
+
+
+def discovery_metadata_errors(report, *, historical=True):
     """Full discovery producer contract, not a requirement on legacy runners."""
     errors = []
     if (report.get("complete") is not True or report.get("scope") != "full R12 discovery and workspace"
@@ -280,6 +315,8 @@ def discovery_metadata_errors(report):
     for name, row in zip(names, captures):
         if name not in matrix: continue
         service, language, width, height, variant, state = matrix[name]
+        if language == "fa":
+            errors.extend(persian_capture_errors(row, historical=historical))
         if (row.get("service") != service or row.get("language") != language or row.get("variant") != variant
                 or row.get("viewport") != {"width": width, "height": height} or row.get("state") != state
                 or row.get("theme") != "light" or row.get("direction") != ("rtl" if language == "fa" else "ltr")
@@ -288,7 +325,7 @@ def discovery_metadata_errors(report):
     return errors
 
 
-def validation_metadata_errors(report):
+def validation_metadata_errors(report, *, historical=True):
     errors = []
     if (report.get("complete") is not True or report.get("scope") != "R13 section and submitted-value error ownership"
             or report.get("omitted_observations") != []):
@@ -304,6 +341,8 @@ def validation_metadata_errors(report):
         return errors + ["R13 validation capture matrix missing, duplicate or out of scope"]
     for row in captures:
         service, language, width = expected[row["file"]]
+        if language == "fa":
+            errors.extend(persian_capture_errors(row, historical=historical))
         if (row.get("service") != service or row.get("language") != language
                 or row.get("viewport") != {"width": width, "height": 1000}
                 or row.get("variant") != "discovery" or row.get("state") != "saved"
@@ -313,7 +352,7 @@ def validation_metadata_errors(report):
     return errors
 
 
-def legacy_viewport_errors(rows):
+def legacy_viewport_errors(rows, *, historical=True):
     """Validate the existing run_browser producer, not universal product defaults."""
     errors = []
     for row in rows:
@@ -333,6 +372,11 @@ def legacy_viewport_errors(rows):
             continue
         font = detail.get("font")
         fonts = detail.get("rendered_fonts")
+        if not historical:
+            if detail.get("direction") != "rtl" or detail.get("overflow") is not False:
+                errors.append(f"Invalid current viewport {name}")
+            errors.extend(persian_capture_errors({**detail, "renderedFonts": fonts}, historical=False))
+            continue
         valid = (detail.get("direction") == "rtl" and detail.get("overflow") is False
                  and detail.get("regular") is True and detail.get("bold") is True
                  and isinstance(font, str) and font.split(",")[0].strip(" \"'") == "Vazirmatn"
@@ -348,7 +392,7 @@ def legacy_viewport_errors(rows):
     return errors
 
 
-def r12_runtime_errors(report, behavior, fixture, runner_sha256, expected_ids):
+def r12_runtime_errors(report, behavior, fixture, runner_sha256, expected_ids, *, historical=True):
     """Check fresh runtime evidence against the exact successor and runner."""
     errors = []
     try:
@@ -386,11 +430,11 @@ def r12_runtime_errors(report, behavior, fixture, runner_sha256, expected_ids):
     if any(row.get("method") != "real-admin-browser" for row in rows):
         errors.append("Runtime observation method must be real-admin-browser")
     if expected_ids == R12_DISCOVERY_IDS:
-        errors.extend(discovery_metadata_errors(report))
+        errors.extend(discovery_metadata_errors(report, historical=historical))
     elif expected_ids == R13_VALIDATION_IDS:
-        errors.extend(validation_metadata_errors(report))
+        errors.extend(validation_metadata_errors(report, historical=historical))
     elif expected_ids == R12_REGRESSION_IDS:
-        errors.extend(legacy_viewport_errors(rows))
+        errors.extend(legacy_viewport_errors(rows, historical=historical))
     return errors
 
 
@@ -411,11 +455,28 @@ def r13_fixture_successor(parent, delta):
     return {**parent, "app.js": binding["sha256"]}
 
 
+def r16_fixture_successor(parent, delta):
+    """Keep earlier reports bound to their actual inputs, then verify the live fixture."""
+    changes = delta.get("changes")
+    if (delta.get("schema_version") != 1 or delta.get("normalization") != "git-lf"
+            or delta.get("decision") != "docs/R16_EXECUTION.md#authority"
+            or delta.get("parent") != hashlib.sha256(canonical_bytes(HERE / "r13-fixture-delta.json")).hexdigest()
+            or not isinstance(changes, dict) or set(changes) != {"app.js", "wps-specimen.php", "style.css"}):
+        raise ValueError("Invalid R16 fixture scope or parent")
+    successor = parent.copy()
+    for name, binding in changes.items():
+        if (binding.get("previous_sha256") != parent[name] or binding.get("sha256") == parent[name]
+                or not re.fullmatch(r"[a-f0-9]{64}", str(binding.get("sha256", "")))):
+            raise ValueError("Invalid R16 fixture binding")
+        successor[name] = binding["sha256"]
+    return successor
+
+
 class WPSContracts(unittest.TestCase):
     def test_historical_evaluation_content_unchanged(self):
-        baseline = json.loads((HERE / "baseline.json").read_text(encoding="utf-8"))
+        baseline = load_json(HERE / "baseline.json")
         for rel, binding in baseline["protected_evaluation_content"].items():
-            content = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+            content = load_json(ROOT / rel)
             for field in binding["exclude_release_fields"]:
                 content.pop(field)
             data = json.dumps(content, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
@@ -425,9 +486,9 @@ class WPSContracts(unittest.TestCase):
         self.assertEqual(isolation_errors(ROOT / "skills/ui-ux-skill", active_source_baseline()), [])
 
     def test_successor_scope_rejects_wrong_parent_extra_paths_and_missing_changes(self):
-        baseline = json.loads((HERE / "baseline.json").read_text(encoding="utf-8"))
+        baseline = load_json(HERE / "baseline.json")
         before = copy.deepcopy(baseline)
-        delta = json.loads((ROOT / "evals/shadcn/source-delta.json").read_text(encoding="utf-8"))
+        delta = load_json(ROOT / "evals/shadcn/source-delta.json")
         current = current_source_baseline(baseline, delta)
         self.assertEqual(baseline, before)
         for name, digest in before["protected_skill_hashes"].items():
@@ -448,7 +509,7 @@ class WPSContracts(unittest.TestCase):
         self.assertEqual(isolation_errors(ROOT / "skills/ui-ux-skill", baseline), [])
         changed = set()
         for rel in ["evals/shadcn/source-delta.json", "evals/motion/source-delta.json", "evals/wordpress-settings/r11-license-delta.json"]:
-            changed.update(json.loads((ROOT / rel).read_text(encoding="utf-8"))["changes"])
+            changed.update(load_json(ROOT / rel)["changes"])
         for name in changed:
             mismatched = copy.deepcopy(baseline)
             mismatched["protected_skill_hashes"][name] = "0" * 64
@@ -456,11 +517,11 @@ class WPSContracts(unittest.TestCase):
             self.assertEqual(errors, ["Protected resource changed: " + name.removeprefix("skills/ui-ux-skill/")])
 
     def test_motion_successor_preserves_parent_and_rejects_scope_or_chain_changes(self):
-        original = json.loads((HERE / "baseline.json").read_text(encoding="utf-8"))
-        shadcn = json.loads((ROOT / "evals/shadcn/source-delta.json").read_text(encoding="utf-8"))
+        original = load_json(HERE / "baseline.json")
+        shadcn = load_json(ROOT / "evals/shadcn/source-delta.json")
         baseline = current_source_baseline(original, shadcn)
         before = copy.deepcopy(baseline)
-        delta = json.loads((ROOT / "evals/motion/source-delta.json").read_text(encoding="utf-8"))
+        delta = load_json(ROOT / "evals/motion/source-delta.json")
         updated = motion_source_baseline(baseline, delta)
         self.assertEqual(baseline, before)
         for name, digest in before["protected_skill_hashes"].items():
@@ -484,7 +545,7 @@ class WPSContracts(unittest.TestCase):
     def test_license_successor_rejects_extra_missing_content_and_reapplication(self):
         baseline = active_source_baseline()
         baseline["protected_skill_hashes"].pop("skills/ui-ux-skill/LICENSE")
-        delta = json.loads((HERE / "r11-license-delta.json").read_text(encoding="utf-8"))
+        delta = load_json(HERE / "r11-license-delta.json")
         before = copy.deepcopy(baseline)
         updated = license_source_baseline(baseline, delta)
         self.assertEqual(baseline, before)
@@ -516,7 +577,7 @@ class WPSContracts(unittest.TestCase):
             self.assertTrue(isolation_errors(root, baseline))
 
     def test_raw_inputs_cover_required_scenarios(self):
-        inputs = json.loads((ROOT / "evals/fixtures/wordpress-settings/briefs.json").read_text(encoding="utf-8"))["briefs"]
+        inputs = load_json(ROOT / "evals/fixtures/wordpress-settings/briefs.json")["briefs"]
         self.assertEqual({row["id"] for row in inputs}, EXPECTED)
         self.assertEqual(len(inputs), len(EXPECTED))
         self.assertTrue(all(row.get("request") for row in inputs))
@@ -532,7 +593,7 @@ class WPSContracts(unittest.TestCase):
                 callers.append(path.relative_to(skill).as_posix())
         self.assertEqual(callers, ["references/products/wordpress/settings.md"])
         # Registry must not expose the nested guide as a global/preloaded resource.
-        registry = json.loads((skill / "product-types.json").read_text(encoding="utf-8"))
+        registry = load_json(skill / "product-types.json")
         wordpress = next(p for p in registry["products"] if p["id"] == "wordpress-plugin")
         self.assertEqual(wordpress["required_references"], ["references/products/wordpress-plugin.md"])
 
@@ -571,14 +632,20 @@ class WPSContracts(unittest.TestCase):
     def test_recorded_outcomes(self):
         report = HERE / "RESULTS.json"
         self.assertTrue(report.is_file(), "Required WPS acceptance report is missing")
-        result = json.loads(report.read_text(encoding="utf-8"))
+        result = load_json(report)
         self.assertEqual(report_errors(result), [])
         self.assertEqual(set(result["candidate_skill_hashes"]), BEHAVIOR)
-        r11 = json.loads((HERE / "r11-fixture-delta.json").read_text(encoding="utf-8"))
-        r12 = json.loads((HERE / "r12-source-fixture-delta.json").read_text(encoding="utf-8"))
+        r11 = load_json(HERE / "r11-fixture-delta.json")
+        r12 = load_json(HERE / "r12-source-fixture-delta.json")
         behavior, expected_fixture = r12_successor(
             result["candidate_skill_hashes"], fixture_successor(result["fixture_hashes"], r11), r12)
-        expected_fixture = r13_fixture_successor(expected_fixture, json.loads((HERE / "r13-fixture-delta.json").read_text(encoding="utf-8")))
+        expected_fixture = r13_fixture_successor(expected_fixture, load_json(HERE / "r13-fixture-delta.json"))
+        delta = load_json(HERE / "r16-fixture-delta.json")
+        for bad in [{**delta, "parent": "0"*64}, {**delta, "changes": {}},
+                    {**delta, "changes": {**delta["changes"], "unrelated.css": {}}}]:
+            with self.assertRaises(ValueError):
+                r16_fixture_successor(expected_fixture, bad)
+        expected_fixture = r16_fixture_successor(expected_fixture, delta)
         sys.path.insert(0, str(ROOT / "scripts"))
         from r13_source_binding import r13_predecessor
         released = r13_predecessor()
@@ -589,8 +656,8 @@ class WPSContracts(unittest.TestCase):
         self.assertEqual(expected_fixture, actual)
 
     def test_r11_fixture_successor_rejects_missing_extra_and_wrong_parent(self):
-        historical = json.loads((HERE / "RESULTS.json").read_text(encoding="utf-8"))["fixture_hashes"]
-        delta = json.loads((HERE / "r11-fixture-delta.json").read_text(encoding="utf-8"))
+        historical = load_json(HERE / "RESULTS.json")["fixture_hashes"]
+        delta = load_json(HERE / "r11-fixture-delta.json")
         before = copy.deepcopy(historical)
         current = fixture_successor(historical, delta)
         self.assertEqual(before, historical)
@@ -605,11 +672,11 @@ class WPSContracts(unittest.TestCase):
                 fixture_successor(historical, bad)
 
     def test_r11_runtime_evidence_remains_bound_to_its_historical_fixture(self):
-        historical = json.loads((HERE / "RESULTS.json").read_text(encoding="utf-8"))["fixture_hashes"]
-        delta = json.loads((HERE / "r11-fixture-delta.json").read_text(encoding="utf-8"))
-        browser = json.loads((HERE / "evidence/r11-browser-results.json").read_text(encoding="utf-8"))
+        historical = load_json(HERE / "RESULTS.json")["fixture_hashes"]
+        delta = load_json(HERE / "r11-fixture-delta.json")
+        browser = load_json(HERE / "evidence/r11-browser-results.json")
         self.assertEqual(browser["recorded_on"], "2026-10-16")
-        self.assertEqual(browser["runner_sha256"], hashlib.sha256(canonical_bytes(HERE / "run_browser.cjs")).hexdigest())
+        self.assertEqual(browser["runner_sha256"], hashlib.sha256(canonical_bytes(historical_runner("run_browser.cjs"))).hexdigest())
         self.assertEqual(browser["fixture_hashes"], fixture_successor(historical, delta))
         self.assertEqual(browser["javascript_errors"], [])
         self.assertEqual(browser["console_warnings"], [])
@@ -627,7 +694,7 @@ class WPSContracts(unittest.TestCase):
             self.assertEqual(hashlib.sha256(canonical_bytes(HERE / name)).hexdigest(), digest, name)
 
     def test_r12_captures_bind_actual_images(self):
-        report = json.loads((HERE / "evidence/r12-browser-results.json").read_text(encoding="utf-8"))
+        report = load_json(HERE / "evidence/r12-browser-results.json")
         captures = report["captures"]
         self.assertEqual(len(captures), 11)
         names = [capture["file"] for capture in captures]
@@ -639,22 +706,22 @@ class WPSContracts(unittest.TestCase):
             self.assertFalse(capture["overflow"])
 
     def test_r12_runtime_records_bind_the_actual_successor_and_runners(self):
-        historical = json.loads((HERE / "RESULTS.json").read_text(encoding="utf-8"))
-        r11 = json.loads((HERE / "r11-fixture-delta.json").read_text(encoding="utf-8"))
-        delta = json.loads((HERE / "r12-source-fixture-delta.json").read_text(encoding="utf-8"))
+        historical = load_json(HERE / "RESULTS.json")
+        r11 = load_json(HERE / "r11-fixture-delta.json")
+        delta = load_json(HERE / "r12-source-fixture-delta.json")
         behavior, fixture = r12_successor(historical["candidate_skill_hashes"],
                                           fixture_successor(historical["fixture_hashes"], r11), delta)
         for record, runner, ids in (
             ("r12-browser-results.json", "run_discovery.cjs", R12_DISCOVERY_IDS),
             ("r12-regression-results.json", "run_browser.cjs", R12_REGRESSION_IDS),
         ):
-            report = json.loads((HERE / "evidence" / record).read_text(encoding="utf-8"))
+            report = load_json(HERE / "evidence" / record)
             self.assertEqual(r12_runtime_errors(report, behavior, fixture,
-                                               hashlib.sha256(canonical_bytes(HERE / runner)).hexdigest(), ids), [], record)
+                                               hashlib.sha256(canonical_bytes(historical_runner(runner))).hexdigest(), ids), [], record)
 
     def test_runtime_record_matches_accepted_outcomes(self):
-        result = json.loads((HERE / "RESULTS.json").read_text(encoding="utf-8"))
-        browser = json.loads((HERE / "evidence/browser-results.json").read_text(encoding="utf-8"))
+        result = load_json(HERE / "RESULTS.json")
+        browser = load_json(HERE / "evidence/browser-results.json")
         self.assertEqual(browser["javascript_errors"], [])
         self.assertEqual(browser["console_warnings"], [])
         self.assertEqual(browser["fixture_hashes"], result["fixture_hashes"])
@@ -723,8 +790,8 @@ class WPSContracts(unittest.TestCase):
 
 class R12SuccessorContracts(unittest.TestCase):
     def setUp(self):
-        historical = json.loads((HERE / "RESULTS.json").read_text(encoding="utf-8"))
-        r11 = json.loads((HERE / "r11-fixture-delta.json").read_text(encoding="utf-8"))
+        historical = load_json(HERE / "RESULTS.json")
+        r11 = load_json(HERE / "r11-fixture-delta.json")
         self.behavior = historical["candidate_skill_hashes"]
         self.wps_fixture = historical["fixture_hashes"]
         self.fixture = fixture_successor(self.wps_fixture, r11)
@@ -781,7 +848,7 @@ class R12SuccessorContracts(unittest.TestCase):
         runner_hash = "c" * 64
         for ids in (R12_DISCOVERY_IDS, R12_REGRESSION_IDS):
             report = {
-                **json.loads((HERE / "evidence/r12-browser-results.json").read_text(encoding="utf-8")),
+                **load_json(HERE / "evidence/r12-browser-results.json"),
                 "schema_version": 1, "recorded_on": "2026-11-01", "runner_sha256": runner_hash,
                 "behavior_hashes": behavior, "fixture_hashes": fixture,
                 "javascript_errors": [], "console_warnings": [],
@@ -789,7 +856,7 @@ class R12SuccessorContracts(unittest.TestCase):
                                  for name in sorted(ids)],
             }
             if ids == R12_REGRESSION_IDS:
-                legacy = json.loads((HERE / "evidence/r12-regression-results.json").read_text(encoding="utf-8"))
+                legacy = load_json(HERE / "evidence/r12-regression-results.json")
                 report["observations"].extend(copy.deepcopy(row) for row in legacy["observations"]
                                               if row["id"] in LEGACY_VIEWPORT_IDS)
             self.assertEqual(r12_runtime_errors(report, behavior, fixture, runner_hash, ids), [])
@@ -828,10 +895,10 @@ if __name__ == "__main__":
     parser.add_argument("--current-source", action="store_true", help="Include the authorized post-WPS source deltas; default checks the original WPS checkpoint")
     args, rest = parser.parse_known_args()
     if args.skill_root or args.check_report:
-        baseline = json.loads((HERE / "baseline.json").read_text(encoding="utf-8"))
+        baseline = load_json(HERE / "baseline.json")
         if args.current_source:
             baseline = active_source_baseline()
-        failures = isolation_errors(args.skill_root, baseline) if args.skill_root else report_errors(json.loads(args.check_report.read_text(encoding="utf-8")))
+        failures = isolation_errors(args.skill_root, baseline) if args.skill_root else report_errors(load_json(args.check_report))
         for failure in failures:
             print(failure, file=sys.stderr)
         raise SystemExit(bool(failures))

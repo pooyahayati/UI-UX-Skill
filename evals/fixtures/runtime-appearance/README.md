@@ -73,6 +73,8 @@ from artwork; only back/closed-disclosure semantics are direction-mirrored.
   revisions, saves privately, and still requires separate publication. Cancel
   keeps saved/local state. A new conflict or unknown write outcome preserves
   inputs and requires a refreshed comparison before another recovery save.
+  Closing the dialog returns focus to the review button. If a post-save refresh
+  keeps it disabled, focus returns once enabled unless the user moved elsewhere.
 - Rollback preserves saved and unsaved draft inputs and uses the same recovery
   path. Discard/reset remain deliberate alternatives, not prerequisites for
   recovery. Full browser navigation can still lose unsaved inputs after its
@@ -111,8 +113,8 @@ bounded strict decoder, so corruption cannot bypass the fallback contract.
 | `/draft` | GET | authenticated owner only; private `{draftRevision, baseRevision, config}` or null |
 | `/draft` | PUT | `{config, baseRevision, draftRevision}`; compare-and-save |
 | `/draft` | DELETE | `{draftRevision}`; compare-and-discard |
-| `/previews` | POST | `{config}`; validate/resolve only, no persistence |
-| `/publications` | POST | `{draftRevision}`; consumes saved complete draft |
+| `/previews` | POST | `{config}` resolves a private preview. An exact saved draft also gets a session-only `draftRevision` and `previewToken`. No database write. |
+| `/publications` | POST | `{draftRevision, previewToken}` consumes the matching saved draft after the owner reviews and confirms. New previews replace the session receipt. This proves server resolution, not human approval. |
 | `/resets` | POST | `{draftRevision, baseRevision}`; private defaults draft |
 | `/rollbacks` | POST | `{revision, baseRevision}`; append prior valid config |
 | `/history` | GET | owner only, `?limit=20&before=<revision>`; max 50, newest first |

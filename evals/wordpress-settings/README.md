@@ -1,6 +1,16 @@
 # WordPress settings evaluation
 
-## R13 current evidence
+## R16 runtime evidence
+
+The [current reports](evidence/r16/) cover discovery, validation and regression
+on the [bounded fixture successor](r16-fixture-delta.json). The runners use the
+isolated `uiux-r16-wps` Compose project. See the [reproduction steps](../fixtures/wordpress-settings/README.md).
+Persian captures check rendered glyphs on the heading and introductory text.
+The R12/R13 discovery D07 label probes established font availability and the
+recorded faces only. They did not prove regular body text on those four screens.
+The [original runners](evidence/r13/runners/) remain bound to historical results.
+
+## R13 historical evidence
 
 The [R13 execution record](../../docs/R13_EXECUTION.md) separates error-ownership
 runtime checks, evidence-validator mutations and independent guidance responses.

@@ -59,7 +59,8 @@
             if (previous) { setErrors(old => Object.fromEntries(Object.entries(old).filter(([key]) => {
                 const section = Object.keys(previous).find(name => Object.hasOwn(previous[name], key));
                 return section && previous[section][key] === value[section][key] &&
-                    (key !== "credential" || previous.advanced.credentialAction === value.advanced.credentialAction);
+                    (key !== "credential" || previous.advanced.credentialAction === value.advanced.credentialAction) &&
+                    (key !== "email" || value.delivery.enabled);
             }))); }
         };
         const receiveConflict = (value) => { setConflict(value); setResolutions({}); setStatus("conflict"); };
@@ -107,15 +108,22 @@
         }
         useEffect(() => { load(true); }, []);
         function edit(section, key, value) {
-            updateDraft({...draftRef.current, [section]: {...draftRef.current[section], [key]: value}});
+            const next = {...draftRef.current[section], [key]: value};
+            if (key === "credentialAction" && value !== "replace") { next.credential = ""; }
+            updateDraft({...draftRef.current, [section]: next});
             setResolutions({});
         }
         async function submit(section, reset = false) {
             if (inFlight.current || !server || status === "unknown" || conflict) { return; }
-            const uiValues = M.copy(draftRef.current[section]), values = M.copy(uiValues);
+            const uiValues = M.copy(draftRef.current[section]);
+            // Only active fields cross the wire. Retain the snapshot locally for late replies.
+            const values = reset ? {} : M.copy(uiValues);
             delete values.credentialConfigured;
-            const sent = {operation: reset ? "reset" : "save", section, values, uiValues, revision: server.revision,
+            if (section === "delivery" && !values.enabled) { delete values.email; }
+            if (section === "advanced" && values.credentialAction !== "replace") { delete values.credential; }
+            const payload = {operation: reset ? "reset" : "save", section, values, revision: server.revision,
                 requestId: crypto.randomUUID(), fault};
+            const sent = {section, uiValues, requestId: payload.requestId};
             // Every field key belongs to one section in this specimen. A request
             // may replace only that section's errors, never another draft's.
             const sectionErrors = (old, fields = {}) => {
@@ -125,7 +133,7 @@
             };
             inFlight.current = true; setBusy(true); setStatus("saving"); setDialog(null);
             try {
-                const reply = await request(sent);
+                const reply = await request(payload);
                 updateDraft(M.acknowledge(draftRef.current, sent, reply)); setServer(reply); pending.current = null; setStatus("saved");
                 setErrors(old => sectionErrors(old));
             } catch (error) {
@@ -136,10 +144,11 @@
                     // Late validation describes the submitted value, not edits
                     // made while awaiting the response. Ignore foreign keys too.
                     Object.keys(fields).forEach(key => {
-                        if (!Object.hasOwn(uiValues, key) || draftRef.current[section][key] !== uiValues[key]) { delete fields[key]; }
+                        if (!Object.hasOwn(values, key) || draftRef.current[section][key] !== uiValues[key]) { delete fields[key]; }
                     });
                     // A later keep/remove choice no longer has a replacement field.
                     if (draftRef.current.advanced.credentialAction !== "replace") { delete fields.credential; }
+                    if (!draftRef.current.delivery.enabled) { delete fields.email; }
                     setStatus("rejected");
                     // Permission/nonce/transport rejection is not revalidation.
                     setErrors(old => detail.code === "validation" ? sectionErrors(old, fields) : old);
@@ -217,7 +226,7 @@
                 h("div", {className: "wps-fields"}, input("advanced", "endpoint", "endpoint", "endpointHelp", {className: "wps-technical"}),
                     h("p", null, t(draft.advanced.credentialConfigured ? "configured" : "absent")),
                     h(SelectControl, {...controlStyle, id: "wps-credentialAction", label: t("secretAction"), value: draft.advanced.credentialAction, options: ["keep", "replace", "remove"].map(value => ({value, label: t(value)})), onChange: value => edit("advanced", "credentialAction", value)}),
-                    draft.advanced.credentialAction === "replace" ? input("advanced", "credential", "secret", "absent", {type: "password", autoComplete: "new-password"}) : null,
+                    draft.advanced.credentialAction === "replace" ? input("advanced", "credential", "secret", draft.advanced.credentialConfigured ? "configured" : "absent", {type: "password", autoComplete: "new-password"}) : null,
                     h("div", {className: "wps-actions"}, save("advanced", "saveAdvanced"))))));
         }
         nodes.push(h("details", {key: "review", className: "wps-review"}, h("summary", null, t("review")), h(SelectControl, {...controlStyle, label: t("fault"), value: fault,

@@ -3,6 +3,8 @@
 #wps-root { --wps-space: 24px; --wps-surface: #fff; --wps-ink: #1d2327; --wps-muted: #50575e; --wps-border: #c3c4c7; --wps-focus: #2271b1; --wps-radius: 8px; max-inline-size: 880px; color: var(--wps-ink); font-size: 16px; line-height: 1.7; }
 #wps-root[lang="fa"], #wps-root[lang="fa"] *, .wps-modal-fa, .wps-modal-fa * { font-family: Vazirmatn, sans-serif; font-synthesis: none; letter-spacing: normal; }
 #wps-root h1 { font-size: 24px; line-height: 1.6; margin-block: 16px 8px; }
+#wps-root[lang="fa"] h1 { font-weight: 700; }
+#wps-root[lang="fa"] .wps-intro { font-weight: 400; }
 #wps-root h2 { font-size: 19px; line-height: 1.6; margin-block: 0 16px; }
 #wps-root .wps-intro { max-inline-size: 68ch; margin-block-end: 24px; }
 #wps-root .wps-section { background: var(--wps-surface); border: 1px solid var(--wps-border); border-radius: var(--wps-radius); padding: var(--wps-space); margin-block-end: var(--wps-space); }

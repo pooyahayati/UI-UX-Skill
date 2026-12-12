@@ -18,6 +18,9 @@ jobs:
       - name: Release metadata validation
         run: python3 scripts/validate_release.py
 
+      - name: Release source and remote tag regressions (disposable Git remotes)
+        run: python3 scripts/test_release_guard.py
+
       - name: Roadmap policy regression tests
         run: python3 scripts/test_roadmap_policy.py
 
@@ -99,6 +102,7 @@ jobs:
           python3 scripts/test_r15_evidence.py
           python3 scripts/test_r15_runtime.py
           python3 scripts/test_r15_release_binding.py
+          python3 scripts/test_r16_release_binding.py
           python3 scripts/r15_evaluation.py
           python3 scripts/test_r14_release_binding.py
           python3 scripts/test_r13_release_binding.py
@@ -109,7 +113,10 @@ jobs:
         run: |
           python3 scripts/prepare_eval_run.py existing-safe-improvement --output "$RUNNER_TEMP/uiux-eval"
           test -f "$RUNNER_TEMP/uiux-eval/RUN.json"
-          test -f "$RUNNER_TEMP/uiux-eval/fixture/README.md"
+          test -f "$RUNNER_TEMP/uiux-eval/evaluator/PROMPT.txt"
+          test -f "$RUNNER_TEMP/uiux-eval/evaluator/fixture/src/index.html"
+          test ! -f "$RUNNER_TEMP/uiux-eval/evaluator/fixture/README.md"
+          test ! -f "$RUNNER_TEMP/uiux-eval/evaluator/RUN.json"
 
       - name: Package release artifacts
         run: python3 scripts/package_release.py --output dist

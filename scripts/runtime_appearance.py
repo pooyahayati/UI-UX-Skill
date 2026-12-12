@@ -468,7 +468,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise AppearanceError(403, "CSRF_REJECTED", "Write validation token is missing or invalid.")
         return session
 
-    def body(self, fields):
+    def body(self, fields, optional=()):
         if self.headers.get("Transfer-Encoding"):
             raise AppearanceError(400, "INVALID_BODY", "Transfer encoding is not supported.")
         if self.headers.get_content_type() != "application/json":
@@ -485,7 +485,7 @@ class Handler(BaseHTTPRequestHandler):
                                parse_constant=lambda value: (_ for _ in ()).throw(ValueError(value)))
         except (ValueError, UnicodeError, RecursionError):
             raise AppearanceError(400, "INVALID_JSON", "Provide valid JSON without duplicate keys.")
-        if type(value) is not dict or set(value) != set(fields):
+        if type(value) is not dict or set(value) - set(optional) != set(fields):
             raise invalid("Unsupported or missing request fields.")
         return value
 
@@ -553,11 +553,24 @@ class Handler(BaseHTTPRequestHandler):
                     body = self.body({"draftRevision"})
                     result = store.discard(tenant, actor, body["draftRevision"])
             elif resource == "previews":
+                session.pop("preview", None)
                 body = self.body({"config"})
                 config = validate(body["config"])
                 result = {"source": "private-preview", "config": config, "tokens": resolve(config)}
+                draft = store.draft(tenant, actor)
+                if draft and draft["config"] == config:
+                    # Session is already scoped to a single tenant and owner.
+                    # Store.publish atomically rejects discarded/replaced draft identities.
+                    receipt = (draft["draftRevision"], secrets.token_urlsafe(32))
+                    session["preview"] = receipt
+                    result.update(draftRevision=receipt[0], previewToken=receipt[1])
             elif resource == "publications":
-                body = self.body({"draftRevision"})
+                body = self.body({"draftRevision"}, optional={"previewToken"})
+                receipt = session.get("preview")
+                token = body.get("previewToken")
+                if (not receipt or receipt[0] != body["draftRevision"] or not isinstance(token, str)
+                        or not secrets.compare_digest(receipt[1].encode(), token.encode())):
+                    raise AppearanceError(409, "PREVIEW_REQUIRED", "Preview this saved draft again before publishing.")
                 result = store.publish(tenant, actor, body["draftRevision"])
             elif resource == "resets":
                 body = self.body({"baseRevision", "draftRevision"})

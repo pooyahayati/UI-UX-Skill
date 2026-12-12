@@ -20,7 +20,7 @@ def r14_predecessor(actual=None, binding=None, *, root=ROOT):
     """Verify the entire descendant and expose the exact released 3.6.1 tree."""
     if actual is None:
         actual = snapshot(root / "skills/ui-ux-skill")
-    if actual.get("VERSION") in {version_digest("3.7.0"), version_digest("3.7.1")}:
+    if actual.get("VERSION") in {version_digest("3.7.0"), version_digest("3.7.1"), version_digest("3.7.2")}:
         from r14_release_binding import r14_release_predecessor
         actual = r14_release_predecessor(actual, root=root)
     if binding is None:

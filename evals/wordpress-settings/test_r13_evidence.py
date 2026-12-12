@@ -1,16 +1,86 @@
 """Current R13 runtime successor; historical R12 acceptance remains separate."""
 import copy
 import hashlib
-import json
+import re
+from pathlib import Path
+from unittest.mock import patch
 import unittest
-from test_contracts import HERE, ROOT, canonical_bytes, r13_fixture_successor, r12_runtime_errors, discovery_metadata_errors, R12_DISCOVERY_IDS, R12_REGRESSION_IDS
+from test_contracts import load_json, historical_runner, HERE, ROOT, canonical_bytes, r13_fixture_successor, r12_runtime_errors, discovery_metadata_errors, R12_DISCOVERY_IDS, R12_REGRESSION_IDS
 
 
 def read(name):
-    return json.loads((HERE / name).read_text(encoding="utf-8"))
+    return load_json(HERE / name)
 
 
 class R13Evidence(unittest.TestCase):
+    def test_strict_reader_rejects_duplicate_outcomes(self):
+        for name in ("evidence/r13/discovery/r12-browser-results.json",
+                     "evidence/r13/validation/r13-validation-results.json",
+                     "evidence/r13/regression/r13-regression-results.json"):
+            raw = (HERE / name).read_text(encoding="utf-8")
+            for value in ("failed", "passed"):
+                altered = re.sub(r'"status"\s*:\s*"passed"', f'"status":"{value}", "status":"passed"', raw, count=1)
+                self.assertNotEqual(altered, raw)
+                with patch.object(Path, "read_text", return_value=altered):
+                    with self.assertRaisesRegex(ValueError, "Duplicate JSON field: status"):
+                        read(name)
+
+    def test_current_producer_weights_images_and_source(self):
+        from test_contracts import r16_fixture_successor, R13_VALIDATION_IDS, BEHAVIOR
+        parent = read("evidence/r12-browser-results.json")["fixture_hashes"]
+        fixture = r16_fixture_successor(r13_fixture_successor(parent, read("r13-fixture-delta.json")),
+                                        read("r16-fixture-delta.json"))
+        behavior = {path: hashlib.sha256(canonical_bytes(ROOT / "skills/ui-ux-skill" / path)).hexdigest()
+                    for path in BEHAVIOR}
+        for folder, filename, ids in (
+                ("discovery", "r12-browser-results.json", R12_DISCOVERY_IDS),
+                ("validation", "r13-validation-results.json", R13_VALIDATION_IDS)):
+            base = HERE / "evidence/r16" / folder
+            runner = hashlib.sha256(canonical_bytes(HERE / f"run_{folder}.cjs")).hexdigest()
+            report = load_json(base / filename)
+            def check(data):
+                return r12_runtime_errors(data, behavior, fixture, runner, ids, historical=False)
+            self.assertEqual(check(report), [])
+            self.assertGreaterEqual(report["recorded_on"], "2026-12-13")
+            for row in report["captures"]:
+                self.assertEqual(hashlib.sha256((base / row["file"]).read_bytes()).hexdigest(), row["sha256"])
+            for field, value in (("postScriptName", "Vazirmatn-Bold"), ("isCustomFont", 1),
+                                 ("glyphCount", 0), ("glyphCount", True), ("familyName", "Arial")):
+                broken = copy.deepcopy(report)
+                capture = next(c for c in broken["captures"] if c["language"] == "fa")
+                capture["renderedFonts"]["#wps-root .wps-intro"][0][field] = value
+                self.assertTrue(check(broken), field)
+            broken = copy.deepcopy(report)
+            capture = next(c for c in broken["captures"] if c["language"] == "fa")
+            capture["renderedFonts"]["#wps-root h1"][0]["postScriptName"] = "Vazirmatn-Regular"
+            self.assertTrue(check(broken))
+            self.assertTrue(check({**report, "runner_sha256": "0"*64}))
+            self.assertTrue(check({**report, "fixture_hashes": parent}))
+
+        base = HERE / "evidence/r16/regression"
+        report = load_json(base / "browser-results.json")
+        self.assertEqual([v["core"] for v in report["versions"]], ["7.1.3", "6.8"])
+        self.assertTrue(all(v["active_plugins"] == ["wps-specimen/wps-specimen.php"] for v in report["versions"]))
+        self.assertNotIn("behavior_hashes", report)
+        runner = hashlib.sha256(canonical_bytes(HERE / "run_browser.cjs")).hexdigest()
+        # This producer tests the plugin alone. Do not invent a guide binding.
+        self.assertEqual(r12_runtime_errors(report, None, fixture, runner, R12_REGRESSION_IDS, historical=False), [])
+        hashes = load_json(base / "captures.json")
+        self.assertEqual(len(hashes), 11)
+        self.assertEqual(hashes, {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in base.glob("*.png")})
+
+    def test_both_persian_capture_producers_reject_missing_or_contradictory_evidence(self):
+        from test_contracts import R13_VALIDATION_IDS
+        for filename, ids in (("discovery/r12-browser-results.json", R12_DISCOVERY_IDS),
+                              ("validation/r13-validation-results.json", R13_VALIDATION_IDS)):
+            report = read("evidence/r13/" + filename)
+            for key, value in (("font", "Arial"), ("regular", 1), ("bold", False), ("renderedFonts", {}),
+                               ("renderedFonts", {"#wps-root h1": [None]})):
+                broken = copy.deepcopy(report)
+                next(c for c in broken["captures"] if c["language"] == "fa")[key] = value
+                self.assertTrue(r12_runtime_errors(broken, report["behavior_hashes"], report["fixture_hashes"],
+                                                    report["runner_sha256"], ids), (filename, key))
+
     def test_error_ownership_producer_metadata_mutations(self):
         from test_contracts import R13_VALIDATION_IDS
         original = read("evidence/r13/validation/r13-validation-results.json")
@@ -97,11 +167,11 @@ class R13Evidence(unittest.TestCase):
         ):
             report = read(f"evidence/r13/{folder}/{filename}")
             self.assertEqual(r12_runtime_errors(report, prior["behavior_hashes"], fixture,
-                hashlib.sha256(canonical_bytes(HERE / runner)).hexdigest(), expected), [])
+                hashlib.sha256(canonical_bytes(historical_runner(runner))).hexdigest(), expected), [])
             if folder == "regression":
                 raw = HERE / "evidence/r13/regression/browser-results.json"
                 self.assertEqual(report["provenance"]["raw_sha256"], hashlib.sha256(canonical_bytes(raw)).hexdigest())
-                for key, value in json.loads(raw.read_text(encoding="utf-8")).items(): self.assertEqual(report[key], value)
+                for key, value in load_json(raw).items(): self.assertEqual(report[key], value)
             for capture in report.get("captures", []):
                 self.assertEqual(hashlib.sha256((HERE / "evidence/r13" / folder / capture["file"]).read_bytes()).hexdigest(), capture["sha256"])
                 self.assertFalse(capture["overflow"])

@@ -83,7 +83,63 @@ async function adoptValidatedPeer() {
     assert.equal(field(a, "Report endpoint").props["aria-invalid"], undefined);
     assert.equal(links(a).length, 0);
 }
+async function inactiveValues() {
+    const service = validatingHost(), fetch = service.fetch, payloads = [];
+    service.fetch = (url, options) => {
+        const body = JSON.parse(options.body);
+        if (body.operation !== "load") payloads.push(body);
+        return fetch(url, options);
+    };
+    const ui = await mount(service, "discovery");
+    const email = "Recipient email address for scheduled reports";
+    await ui.change("Enable email delivery", true);
+    await ui.change(email, "");
+    await ui.change("Enable email delivery", false);
+    await ui.click("Save delivery");
+    assert.deepEqual(payloads.at(-1).values, {enabled: false});
+    assert.equal(service.state.settings.delivery.email, "stored@example.test");
+    assert.equal(ui.value(email), "stored@example.test");
+    await ui.change("Enable email delivery", true);
+    await ui.change(email, "new@example.test");
+    await ui.click("Save delivery");
+    assert.equal(service.state.settings.delivery.email, "new@example.test");
+    for (const action of ["keep", "remove"]) {
+        await ui.change("Credential action", "replace");
+        await ui.change("Replacement credential", "x".repeat(257));
+        await ui.change("Credential action", action);
+        await ui.change("Report endpoint", "https://example.test/" + action);
+        await ui.click("Save technical settings");
+        assert.equal(ui.state, "saved");
+        assert.deepEqual(payloads.at(-1).values, {endpoint: "https://example.test/" + action, credentialAction: action});
+        assert.ok(!JSON.stringify(payloads.at(-1)).includes("x".repeat(257)));
+        assert.equal(service.state.settings.advanced.endpoint, "https://example.test/" + action);
+    }
+    await ui.change("Credential action", "replace");
+    assert.equal(ui.value("Replacement credential"), "");
+    await ui.change("Replacement credential", "synthetic-marker");
+    await ui.click("Save technical settings");
+    assert.equal(JSON.stringify(payloads.at(-1)).split("synthetic-marker").length, 2);
+    assert.ok(payloads.every(p => !Object.hasOwn(p, "uiValues")));
+    await ui.change("Credential action", "replace");
+    assert.match(field(ui, "Replacement credential").props.help, /A value is stored/);
+}
+async function lateDisabledEmail() {
+    let resume;
+    const gate = new Promise(resolve => { resume = resolve; });
+    const service = validatingHost(gate), ui = await mount(service, "discovery");
+    await ui.change("Enable email delivery", true);
+    await ui.change("Recipient email address for scheduled reports", "invalid");
+    const pending = ui.click("Save delivery");
+    await ui.change("Enable email delivery", false);
+    resume(); await pending;
+    assert.deepEqual(links(ui), []);
+    await ui.click("Save delivery");
+    assert.equal(service.state.settings.delivery.email, "stored@example.test");
+}
 (async () => {
+    await inactiveValues();
+    await lateDisabledEmail();
+    console.log("PASS: inactive fields, local snapshots, explicit replacements and late email errors");
     const failures = [];
     for (const [name, check] of [["section ownership", retainIndependentErrors], ["obsolete delayed error", () => lateResponse(true)], ["unchanged delayed rejection", () => lateResponse(false)], ["denied retry", deniedRetry], ["adopt validated peer", adoptValidatedPeer]]) {
         try { await check(); console.log("PASS: " + name); }

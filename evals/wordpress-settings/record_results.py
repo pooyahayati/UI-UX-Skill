@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import zipfile
 
-from test_contracts import ROOT, HERE, BEHAVIOR, canonical_bytes, isolation_errors, report_errors
+from test_contracts import load_json, ROOT, HERE, BEHAVIOR, canonical_bytes, isolation_errors, report_errors
 
 
 def digest(path):
@@ -21,12 +21,12 @@ def main():
     args = parser.parse_args()
     if args.output.exists():
         raise ValueError("Choose a fresh report output")
-    browser = json.loads(args.browser.read_text(encoding="utf-8"))
+    browser = load_json(args.browser)
     fixture = ROOT / browser["fixture"]
     fixture_hashes = {p.relative_to(fixture).as_posix(): digest(p) for p in fixture.rglob("*") if p.is_file()}
     if browser.get("fixture_hashes") != fixture_hashes or browser["javascript_errors"] or browser["console_warnings"]:
         raise ValueError("Browser evidence is stale or contains unresolved errors/warnings")
-    baseline = json.loads((HERE / "baseline.json").read_text(encoding="utf-8"))
+    baseline = load_json(HERE / "baseline.json")
     packages = []
     for archive in sorted(args.packages.glob("*.zip")):
         with zipfile.ZipFile(archive) as zipped:
