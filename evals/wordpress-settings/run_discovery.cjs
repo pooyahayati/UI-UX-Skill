@@ -322,7 +322,7 @@ async function workspaceChecks(browser) {
         assert.equal(await page.locator("#wps-email").inputValue(), "draft-r12@example.test");
         await page.goBack(); await focusIs(page, "heading-general");
         assert.equal(await page.locator("#wps-title").inputValue(), "R12 retained title draft");
-        await page.locator("#wps-root summary").click(); await page.getByLabel("Test request behavior").selectOption("delay");
+        await page.locator("#wps-root .wps-review summary").click(); await page.getByLabel("Test request behavior").selectOption("delay");
         let releaseSave;
         const holdSave = new Promise(resolve => { releaseSave = resolve; });
         await page.route("**/admin-ajax.php?action=wps_specimen", async route => {
@@ -392,7 +392,8 @@ async function workspaceChecks(browser) {
         const errorLink = page.getByRole("button", {name: "Review error: Report endpoint", exact: true});
         await errorLink.focus(); await page.keyboard.press("Enter"); await focusIs(page, "wps-endpoint");
         assert.equal(await page.locator("#wps-endpoint").isVisible(), true);
-        assert.equal(new URL(page.url()).hash, "#wps-section-advanced");
+        assert.equal(new URL(page.url()).hash, "#wps-field-endpoint");
+        assert.equal(await nav(page, "Technical connection settings").getAttribute("aria-current"), "page");
         assert.equal(await page.locator("#wps-endpoint").inputValue(), "http://invalid-r12.example.test");
         assert.deepEqual(await savedState(page), beforeInvalid);
         const retainedEndpoint = "https://retained-credential-error.example.test/hook";

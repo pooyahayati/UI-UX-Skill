@@ -1,0 +1,478 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-20",
+  "recorded_at": "2026-12-20T09:42:08.012Z",
+  "scope": "R13 section and submitted-value error ownership",
+  "complete": true,
+  "omitted_observations": [],
+  "runner_sha256": "627b8b05410d15690e7265567632cb7f043c5a5b09f028a5a308cd325b92df22",
+  "fixture_hashes": {
+    "app.js": "82ca26ecba5edd247f16ec562bafb40915d0b65db2dbc2ca31c65b072a702a1f",
+    "discovery.js": "5e8df2cfffd7af377b37e8eebfa8d268713719666ff88a3b2c2c370828b50c3d",
+    "fonts/OFL.txt": "e6f4ce7b6c830d5a25a4f8ac777c267cd7d3c180bc2a7150ca57cbb9b280c4b7",
+    "fonts/Vazirmatn-Bold.ttf": "f635fdbea28f265de395ba83b4b1570dcf2f58d13c65469e61903b1c2d2ae723",
+    "fonts/Vazirmatn-Regular.ttf": "b69fd4c680b8f3f225feabcc655a2c585d97627b8f5f5c0f9985e894069f3a56",
+    "index.asset.php": "99febbac2778bedf2e7c0d7e878b26cbf5d2893393c62f12730cf2662399a16f",
+    "model.js": "6d2401235f027608ae6896d55fea72c9af3eddc56c2947329ced473e35022ae5",
+    "style.css": "97646db57d9d52b306161353a536084da74315aef4494a8687c1a449275e84fd",
+    "workspace.js": "dea3a370f16f14c0c332869919a0441e4230140fdfa1ddcbd982f6acc4e023d5",
+    "wps-specimen.php": "cc40356b2a345e47cc8907f2da5b05d1bd122581dc0c46921d45495aa7302cda"
+  },
+  "behavior_hashes": {
+    "references/products/wordpress-plugin.md": "2018161c4621a4709cda95ceaed7d9295050da736196ba7bc4d562beae1b7f0e",
+    "references/products/wordpress/components.md": "aee2578533fb07dfc9b8c8955b9e8ceef7b8fdcb5bf480ee6a8c0c29ae9c310c",
+    "references/products/wordpress/settings.md": "06c341810d68e217d39fc5349f623052482b4d3452d1c0029639f20af9805f71"
+  },
+  "browser": "159.0.4402.72",
+  "compatibility": [
+    {
+      "service": "current",
+      "base": "http://127.0.0.1:8790",
+      "core": "7.1.3",
+      "php": "8.3.35",
+      "plugins": [
+        "wps-specimen/wps-specimen.php"
+      ],
+      "asset_metadata": {
+        "dependencies": [
+          "wp-components",
+          "wp-element"
+        ],
+        "version": "0.2.0"
+      },
+      "asset_metadata_kind": "maintained no-build dependency record, not generated build evidence",
+      "exports": {
+        "TextControl": true,
+        "ToggleControl": true,
+        "SelectControl": true,
+        "Button": true,
+        "Notice": true,
+        "Modal": true,
+        "Spinner": true,
+        "PanelBody": true,
+        "SearchControl": true
+      },
+      "scripts": [
+        {
+          "id": "wp-element-js",
+          "src": "http://127.0.0.1:8790/wp-includes/js/dist/element.min.js?ver=4a4370b2b349066fd440"
+        },
+        {
+          "id": "wp-components-js-translations",
+          "src": ""
+        },
+        {
+          "id": "wp-components-js",
+          "src": "http://127.0.0.1:8790/wp-includes/js/dist/components.min.js?ver=9b751f17060211272a5c"
+        },
+        {
+          "id": "wps-model-js",
+          "src": "http://127.0.0.1:8790/wp-content/plugins/wps-specimen/model.js?ver=0.2.0"
+        },
+        {
+          "id": "wps-discovery-js",
+          "src": "http://127.0.0.1:8790/wp-content/plugins/wps-specimen/discovery.js?ver=0.2.0"
+        },
+        {
+          "id": "wps-app-js-extra",
+          "src": ""
+        },
+        {
+          "id": "wps-app-js",
+          "src": "http://127.0.0.1:8790/wp-content/plugins/wps-specimen/app.js?ver=0.2.0"
+        }
+      ],
+      "styles": [
+        {
+          "id": "",
+          "href": "http://127.0.0.1:8790/wp-admin/load-styles.php?c=0&dir=rtl&load%5Bchunk_0%5D=dashicons,admin-bar,common,forms,admin-menu,dashboard,list-tables,edit,revisions,media,themes,about,nav-menus,wp-pointer,widgets&load%5Bchunk_1%5D=,site-icon,l10n,wp-base-styles,wp-tooltip,buttons,wp-auth-check,wp-theme,wp-components,wp-commands&ver=7.1.3",
+          "loadedRules": 4175,
+          "handles": [
+            "dashicons",
+            "admin-bar",
+            "common",
+            "forms",
+            "admin-menu",
+            "dashboard",
+            "list-tables",
+            "edit",
+            "revisions",
+            "media",
+            "themes",
+            "about",
+            "nav-menus",
+            "wp-pointer",
+            "widgets",
+            "",
+            "site-icon",
+            "l10n",
+            "wp-base-styles",
+            "wp-tooltip",
+            "buttons",
+            "wp-auth-check",
+            "wp-theme",
+            "wp-components",
+            "wp-commands"
+          ]
+        },
+        {
+          "id": "wps-style-css",
+          "href": "http://127.0.0.1:8790/wp-content/plugins/wps-specimen/style.css?ver=0.2.0",
+          "loadedRules": 74,
+          "handles": []
+        }
+      ],
+      "actualOwnedLanguage": "en",
+      "hostLanguage": "fa-IR",
+      "actualRootDirection": "ltr"
+    },
+    {
+      "service": "minimum",
+      "base": "http://127.0.0.1:8791",
+      "core": "6.8",
+      "php": "8.3.35",
+      "plugins": [
+        "wps-specimen/wps-specimen.php"
+      ],
+      "asset_metadata": {
+        "dependencies": [
+          "wp-components",
+          "wp-element"
+        ],
+        "version": "0.2.0"
+      },
+      "asset_metadata_kind": "maintained no-build dependency record, not generated build evidence",
+      "exports": {
+        "TextControl": true,
+        "ToggleControl": true,
+        "SelectControl": true,
+        "Button": true,
+        "Notice": true,
+        "Modal": true,
+        "Spinner": true,
+        "PanelBody": true,
+        "SearchControl": true
+      },
+      "scripts": [
+        {
+          "id": "wps-model-js",
+          "src": "http://127.0.0.1:8791/wp-content/plugins/wps-specimen/model.js?ver=0.2.0"
+        },
+        {
+          "id": "wp-element-js",
+          "src": "http://127.0.0.1:8791/wp-includes/js/dist/element.min.js?ver=a4eeeadd23c0d7ab1d2d"
+        },
+        {
+          "id": "wp-components-js-translations",
+          "src": ""
+        },
+        {
+          "id": "wp-components-js",
+          "src": "http://127.0.0.1:8791/wp-includes/js/dist/components.min.js?ver=787a8a74848a09b31e37"
+        },
+        {
+          "id": "wps-discovery-js",
+          "src": "http://127.0.0.1:8791/wp-content/plugins/wps-specimen/discovery.js?ver=0.2.0"
+        },
+        {
+          "id": "wps-app-js-extra",
+          "src": ""
+        },
+        {
+          "id": "wps-app-js",
+          "src": "http://127.0.0.1:8791/wp-content/plugins/wps-specimen/app.js?ver=0.2.0"
+        }
+      ],
+      "styles": [
+        {
+          "id": "",
+          "href": "http://127.0.0.1:8791/wp-admin/load-styles.php?c=0&dir=rtl&load%5Bchunk_0%5D=dashicons,admin-bar,common,forms,admin-menu,dashboard,list-tables,edit,revisions,media,themes,about,nav-menus,wp-pointer,widgets&load%5Bchunk_1%5D=,site-icon,l10n,buttons,wp-auth-check,wp-components&ver=6.8",
+          "loadedRules": 3936,
+          "handles": [
+            "dashicons",
+            "admin-bar",
+            "common",
+            "forms",
+            "admin-menu",
+            "dashboard",
+            "list-tables",
+            "edit",
+            "revisions",
+            "media",
+            "themes",
+            "about",
+            "nav-menus",
+            "wp-pointer",
+            "widgets",
+            "",
+            "site-icon",
+            "l10n",
+            "buttons",
+            "wp-auth-check",
+            "wp-components"
+          ]
+        },
+        {
+          "id": "wps-style-css",
+          "href": "http://127.0.0.1:8791/wp-content/plugins/wps-specimen/style.css?ver=0.2.0",
+          "loadedRules": 74,
+          "handles": []
+        }
+      ],
+      "actualOwnedLanguage": "en",
+      "hostLanguage": "fa-IR",
+      "actualRootDirection": "ltr"
+    },
+    {
+      "service": "current",
+      "base": "http://127.0.0.1:8790",
+      "core": "7.1.3",
+      "php": "8.3.35",
+      "plugins": [
+        "wps-specimen/wps-specimen.php"
+      ],
+      "asset_metadata": {
+        "dependencies": [
+          "wp-components",
+          "wp-element"
+        ],
+        "version": "0.2.0"
+      },
+      "asset_metadata_kind": "maintained no-build dependency record, not generated build evidence",
+      "exports": {
+        "TextControl": true,
+        "ToggleControl": true,
+        "SelectControl": true,
+        "Button": true,
+        "Notice": true,
+        "Modal": true,
+        "Spinner": true,
+        "PanelBody": true,
+        "SearchControl": true
+      },
+      "scripts": [
+        {
+          "id": "wp-element-js",
+          "src": "http://127.0.0.1:8790/wp-includes/js/dist/element.min.js?ver=4a4370b2b349066fd440"
+        },
+        {
+          "id": "wp-components-js-translations",
+          "src": ""
+        },
+        {
+          "id": "wp-components-js",
+          "src": "http://127.0.0.1:8790/wp-includes/js/dist/components.min.js?ver=9b751f17060211272a5c"
+        },
+        {
+          "id": "wps-model-js",
+          "src": "http://127.0.0.1:8790/wp-content/plugins/wps-specimen/model.js?ver=0.2.0"
+        },
+        {
+          "id": "wps-discovery-js",
+          "src": "http://127.0.0.1:8790/wp-content/plugins/wps-specimen/discovery.js?ver=0.2.0"
+        },
+        {
+          "id": "wps-app-js-extra",
+          "src": ""
+        },
+        {
+          "id": "wps-app-js",
+          "src": "http://127.0.0.1:8790/wp-content/plugins/wps-specimen/app.js?ver=0.2.0"
+        }
+      ],
+      "styles": [
+        {
+          "id": "",
+          "href": "http://127.0.0.1:8790/wp-admin/load-styles.php?c=0&dir=rtl&load%5Bchunk_0%5D=dashicons,admin-bar,common,forms,admin-menu,dashboard,list-tables,edit,revisions,media,themes,about,nav-menus,wp-pointer,widgets&load%5Bchunk_1%5D=,site-icon,l10n,wp-base-styles,wp-tooltip,buttons,wp-auth-check,wp-theme,wp-components,wp-commands&ver=7.1.3",
+          "loadedRules": 4175,
+          "handles": [
+            "dashicons",
+            "admin-bar",
+            "common",
+            "forms",
+            "admin-menu",
+            "dashboard",
+            "list-tables",
+            "edit",
+            "revisions",
+            "media",
+            "themes",
+            "about",
+            "nav-menus",
+            "wp-pointer",
+            "widgets",
+            "",
+            "site-icon",
+            "l10n",
+            "wp-base-styles",
+            "wp-tooltip",
+            "buttons",
+            "wp-auth-check",
+            "wp-theme",
+            "wp-components",
+            "wp-commands"
+          ]
+        },
+        {
+          "id": "wps-style-css",
+          "href": "http://127.0.0.1:8790/wp-content/plugins/wps-specimen/style.css?ver=0.2.0",
+          "loadedRules": 74,
+          "handles": []
+        }
+      ],
+      "actualOwnedLanguage": "fa",
+      "hostLanguage": "fa-IR",
+      "actualRootDirection": "rtl"
+    }
+  ],
+  "captures": [
+    {
+      "file": "r13-errors-current-en-1440.png",
+      "sha256": "0b68563f744fc1d07cb9adafb204f9a4664fbac316f1a67e2fb06bd2f99ec56a",
+      "language": "en",
+      "variant": "discovery",
+      "service": "current",
+      "theme": "light",
+      "modalSettlement": null,
+      "capturePolicy": "Wait for finite owned-modal animations and stable geometry; modal captures use the actual viewport, other pages use full-page. Screenshot finite animations disabled; animation aesthetics not evaluated.",
+      "direction": "ltr",
+      "font": "Tahoma, Arial, sans-serif",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "overflow": false,
+      "state": "saved",
+      "hostDirection": "rtl",
+      "toolbar": true,
+      "menu": true,
+      "hostNotices": 1,
+      "regular": true,
+      "bold": true
+    },
+    {
+      "file": "r13-errors-minimum-en-390.png",
+      "sha256": "a4e7931327247248058002091079055ff2942e9592de86b129c8bd0b70b42378",
+      "language": "en",
+      "variant": "discovery",
+      "service": "minimum",
+      "theme": "light",
+      "modalSettlement": null,
+      "capturePolicy": "Wait for finite owned-modal animations and stable geometry; modal captures use the actual viewport, other pages use full-page. Screenshot finite animations disabled; animation aesthetics not evaluated.",
+      "direction": "ltr",
+      "font": "Tahoma, Arial, sans-serif",
+      "viewport": {
+        "width": 390,
+        "height": 1000
+      },
+      "overflow": false,
+      "state": "saved",
+      "hostDirection": "rtl",
+      "toolbar": true,
+      "menu": true,
+      "hostNotices": 1,
+      "regular": true,
+      "bold": true
+    },
+    {
+      "file": "r13-errors-current-fa-390.png",
+      "sha256": "c87a0c297fe6b28ce9731b03a57c039c6d4b7c423385b932c0b2a383f6ca8993",
+      "language": "fa",
+      "variant": "discovery",
+      "service": "current",
+      "theme": "light",
+      "modalSettlement": null,
+      "capturePolicy": "Wait for finite owned-modal animations and stable geometry; modal captures use the actual viewport, other pages use full-page. Screenshot finite animations disabled; animation aesthetics not evaluated.",
+      "direction": "rtl",
+      "font": "Vazirmatn, sans-serif",
+      "viewport": {
+        "width": 390,
+        "height": 1000
+      },
+      "overflow": false,
+      "state": "saved",
+      "hostDirection": "rtl",
+      "toolbar": true,
+      "menu": true,
+      "hostNotices": 1,
+      "regular": true,
+      "bold": true,
+      "renderedFonts": {
+        "#wps-root h1": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Bold",
+            "isCustomFont": true,
+            "glyphCount": 13
+          }
+        ],
+        "#wps-root .wps-intro": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Regular",
+            "isCustomFont": true,
+            "glyphCount": 67
+          }
+        ]
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "ERR-retained-current-en",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Rejected endpoint remains unsaved, invalid and reachable after authoritative title save, search, section and browser-back navigation; helper text and focus verified."
+    },
+    {
+      "id": "ERR-delayed-corrected-current-en",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Newer HTTPS draft survives delayed rejection without stale field error, section reveal or focus jump; server endpoint unchanged."
+    },
+    {
+      "id": "ERR-delayed-unchanged-current-en",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Unchanged rejected HTTP draft receives field error and reveal/focus; server endpoint unchanged."
+    },
+    {
+      "id": "ERR-retained-minimum-en",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Rejected endpoint remains unsaved, invalid and reachable after authoritative title save, search, section and browser-back navigation; helper text and focus verified."
+    },
+    {
+      "id": "ERR-delayed-corrected-minimum-en",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Newer HTTPS draft survives delayed rejection without stale field error, section reveal or focus jump; server endpoint unchanged."
+    },
+    {
+      "id": "ERR-delayed-unchanged-minimum-en",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Unchanged rejected HTTP draft receives field error and reveal/focus; server endpoint unchanged."
+    },
+    {
+      "id": "ERR-retained-current-fa",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Rejected endpoint remains unsaved, invalid and reachable after authoritative title save, search, section and browser-back navigation; helper text and focus verified."
+    },
+    {
+      "id": "ERR-delayed-corrected-current-fa",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Newer HTTPS draft survives delayed rejection without stale field error, section reveal or focus jump; server endpoint unchanged."
+    },
+    {
+      "id": "ERR-delayed-unchanged-current-fa",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Unchanged rejected HTTP draft receives field error and reveal/focus; server endpoint unchanged."
+    }
+  ],
+  "javascript_errors": [],
+  "console_warnings": []
+}

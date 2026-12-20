@@ -8,6 +8,34 @@ deliberately and retain the new compatibility evidence.
 
 ## Start
 
+For the R17 comparison use a fresh, isolated project and the additional
+[override](compose.r17.yaml) to select 7.2. The commands below this section
+retain 7.1.3 for compatibility. Both use the same local ports, so run one
+project at a time. Set the three synthetic passwords described below, load
+official fa_IR admin translations on both hosts and keep the evidence folder
+outside the source tree. No production data is needed.
+
+```sh
+docker compose -p uiux-r17-eval -f evals/fixtures/wordpress-settings/compose.yaml -f evals/fixtures/wordpress-settings/compose.r17.yaml up -d
+docker exec uiux-r17-eval-current-1 php /fixture/bootstrap.php --persian
+docker exec uiux-r17-eval-minimum-1 php /fixture/bootstrap.php --persian
+node evals/wordpress-settings/r17_checks.cjs 5
+node evals/wordpress-settings/r17_measure.cjs after
+node evals/wordpress-settings/r17_zoom.cjs
+node evals/wordpress-settings/r17_tasks.cjs
+python -B -X utf8 evals/wordpress-settings/test_r17_evidence.py
+```
+
+The browser commands use installed Edge and Playwright. Set WPS_EVIDENCE_DIR
+to a fresh directory. The zoom check uses a temporary extension in a disposable
+browser context. Run the measurement with `before` only against an isolated
+copy with the original plugin from 6bdf174 and the same R17 harness. Do not
+replace a working plugin. Each run resets only synthetic settings. Keep the
+same host, translations, browser and cache conditions. See the [comparison
+protocol](../../../docs/R17_EXECUTION.md#comparison-protocol).
+
+### Compatibility hosts
+
 Use an existing Docker installation and set random **synthetic**
 `WPS_DB_PASSWORD`, `WPS_DB_ROOT_PASSWORD`, and `WPS_ADMIN_PASSWORD` in your process
 environment. Do not commit them. Inspect available images and ports first.

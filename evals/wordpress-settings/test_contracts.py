@@ -127,7 +127,7 @@ def active_source_baseline():
     sys.path.insert(0, str(ROOT / "scripts"))
     from r13_source_binding import r13_predecessor
     r13_predecessor()  # Verify exact full source scope before updating protected expectations.
-    for series in ("r13", "r14"):
+    for series in ("r13", "r14", "r17"):
         delta = load_json(ROOT / f"evals/{series}-source.json")
         for name, binding in delta["changes"].items():
             key = "skills/ui-ux-skill/" + name
@@ -653,7 +653,13 @@ class WPSContracts(unittest.TestCase):
             self.assertEqual(released[rel], digest)
         fixture = ROOT / "evals/fixtures/wordpress-settings/plugin"
         actual = {p.relative_to(fixture).as_posix(): hashlib.sha256(p.read_bytes() if p.suffix == ".ttf" else canonical_bytes(p)).hexdigest() for p in fixture.rglob("*") if p.is_file()}
-        self.assertEqual(expected_fixture, actual)
+        from r17_source_binding import source_record
+        from release_version_binding import tree_digest
+        binding = source_record()["fixture"]
+        self.assertEqual(tree_digest(expected_fixture), binding["before"])
+        self.assertEqual(tree_digest(actual), binding["after"])
+        self.assertEqual(expected_fixture, load_json(HERE / "evidence/r17/before/report.json")["fixture"])
+        self.assertEqual(actual, load_json(HERE / "evidence/r17/after/report.json")["fixture"])
 
     def test_r11_fixture_successor_rejects_missing_extra_and_wrong_parent(self):
         historical = load_json(HERE / "RESULTS.json")["fixture_hashes"]

@@ -1,0 +1,5 @@
+# Isolated comparison only. The default file retains the 7.1.3 regression host.
+services:
+  current:
+    environment:
+      WPS_CORE_VERSION: "7.2"

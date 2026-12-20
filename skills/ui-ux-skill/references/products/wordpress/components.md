@@ -53,6 +53,23 @@ chrome or weaken accessibility. A modern component alone is not a usable page.
 
 ## Compatibility and assets
 
+### Runtime decision table
+
+Checked the no-build admin context on WordPress 6.8 and 7.2 on 2026-12-20.
+An observed export establishes availability on that page only. Match your own
+product's supported hosts and inspect actual scripts and styles before use.
+
+| Need | Public surface and assets | Observed choice and fallback |
+| --- | --- | --- |
+| Ordinary settings | `wp-components` JS and CSS, `wp-element` JS | Both hosts offer TextControl, ToggleControl, Button and Notice. Keep semantic headings. Card, CardHeader and CardBody are available for genuinely distinct tasks. |
+| Find or choose | SearchControl, Navigator, ComboboxControl, FormTokenField in the same component package | Exports present on both. Use search for several topics, plain navigation and a labeled select for short known lists. Verify advanced control behavior separately. |
+| Quick destination | Existing [command palette](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-commands/) and `wp-commands` script/style | useCommand available on 7.2 here. On 6.8 the page has no palette. Keep search and deep links. Never load an editor to add a shortcut. |
+| Local theme | `@wordpress/theme` ThemeProvider with matching theme styles and optional `@wordpress/admin-ui` getAdminThemeColors | Provider observed only on 7.2. No verified shared color helper across hosts. Keep scoped product tokens. Never set a document-wide provider. |
+| Experimental disclosure | Verify public status and matching assets of `@wordpress/ui` Tabs or CollapsibleCard before considering either | No shared tested global. Use headings, simple navigation or native details. No package install for appearance. |
+
+Use the official component reference or an already approved Design System MCP
+lookup for component questions. Neither is an application dependency.
+
 Derive the minimum WordPress/PHP versions from the product. Record each selected
 control, important props, minimum/current host versions, source verification date
 and actual runtime result. Check the matching core implementation when current

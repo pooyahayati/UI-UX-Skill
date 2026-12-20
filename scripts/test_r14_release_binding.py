@@ -12,7 +12,8 @@ from r14_release_binding import r14_release_predecessor,BEFORE
 class R14Release(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.files=snapshot(ROOT/'skills/ui-ux-skill')
+        from r17_source_binding import r17_predecessor
+        cls.files=r17_predecessor(snapshot(ROOT/'skills/ui-ux-skill'))
         cls.binding=json.loads((ROOT/'evals/r14-release-version.json').read_text())
         cls.name='evals/ui-foundations/r14-result.json'
         cls.result=json.loads((ROOT/cls.name).read_text())

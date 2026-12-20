@@ -1,8 +1,43 @@
 # WordPress settings evaluation
 
-## R16 runtime evidence
+## R17 WordPress Admin Design System
 
-The [current reports](evidence/r16/) cover discovery, validation and regression
+The [implementation record](../../docs/R17_EXECUTION.md) separates the
+[before](evidence/r17/before/report.json) and [after](evidence/r17/after/report.json)
+comparison from [native browser zoom](evidence/r17/native/report.json),
+[interaction checks](evidence/r17/checks.json) and [package verification](evidence/r17/packages.json).
+The [raw cases](R17_CASES.json) are separate from implementation notes,
+answer reviews and browser results. Run one request per fresh context.
+
+The [reviewed responses](r17-behavior.json) bind raw requests and answer
+files to the extracted Skill. Use a fresh context with the verified candidate
+and only the chosen request. The [execution review](../../docs/R17_EXECUTION.md#decision-review)
+records the checks, observed limits and actual answers. The R17 evidence test
+uses the existing result validator on this scoped inventory.
+
+The separate [local diagnostic](r17-local-diagnostic.json) **failed** on
+selected excerpts. It is not the independent acceptance run. To inspect its
+two stateless requests, use [the offline prompt builder](r17_prompts.py).
+Supply the exact product ID from the first response to the second call.
+The stored diagnostic records model identity and parameters. The route and
+answer limits were 40 and 1450 generated tokens. No inference is run in CI.
+
+```sh
+python -B -X utf8 evals/wordpress-settings/r17_prompts.py short
+python -B -X utf8 evals/wordpress-settings/r17_prompts.py short --route wordpress-plugin
+python -B -X utf8 evals/wordpress-settings/test_r17_evidence.py
+```
+
+The 6.8 and 7.1.3 compatibility reruns cover [discovery](evidence/r17/discovery/r12-browser-results.json),
+[field ownership](evidence/r17/validation/r13-validation-results.json)
+and [regressions](evidence/r17/browser/browser-results.json).
+The [successor](../r17-source.json) binds the three changed guides, two runner
+revisions and both plugin snapshots. The [R17 tests](test_r17_evidence.py)
+check accepted records offline. They cannot rerun a model or browser.
+
+## R16 historical evidence
+
+The [R16 reports](evidence/r16/) cover discovery, validation and regression
 on the [bounded fixture successor](r16-fixture-delta.json). The runners use the
 isolated `uiux-r16-wps` Compose project. See the [reproduction steps](../fixtures/wordpress-settings/README.md).
 Persian captures check rendered glyphs on the heading and introductory text.

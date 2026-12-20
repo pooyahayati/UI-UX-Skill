@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "normalization": "git-lf",
+  "decision": "docs/R17_EXECUTION.md#authority",
+  "parent_sha256": "85c0c8311c6c49d3a696598a18d2abb11e35dbf6e11177e467d6722147a2d50b",
+  "candidate_sha256": "1a809b3bb165c50e624efc65a44fb3a00dcde8489defdb50a5899f26192b5adc",
+  "changes": {
+    "references/products/wordpress/components.md": {
+      "previous_sha256": "e9efae2aa870a6bd6d75b00bdff48a2d952dd2ed801d6f2e6bc42f878854a909",
+      "sha256": "aee2578533fb07dfc9b8c8955b9e8ceef7b8fdcb5bf480ee6a8c0c29ae9c310c"
+    },
+    "references/products/wordpress/settings.md": {
+      "previous_sha256": "60ed330b406722685da569b5c2520c95b885f131cbec4b84f2cea5130c0ee12b",
+      "sha256": "06c341810d68e217d39fc5349f623052482b4d3452d1c0029639f20af9805f71"
+    },
+    "references/products/wordpress-plugin.md": {
+      "previous_sha256": "cb0d53638e97badd9ec1991fbd52be1b1c9366d4e7fef30e2bc68ed7709a1b73",
+      "sha256": "2018161c4621a4709cda95ceaed7d9295050da736196ba7bc4d562beae1b7f0e"
+    }
+  },
+  "runner": {
+    "run_discovery.cjs": {
+      "previous_sha256": "6bc99ab9b8573f848fdfba1a435d05920cd8a70003db06ef5a24b8aa3d4ef701",
+      "sha256": "d5e1936359aceae0d829ab3519a9452feee742db767983167e382c6d661c7327"
+    },
+    "run_validation.cjs": {
+      "previous_sha256": "693c0a2ce6327de8eb82a2ffe0e6451d0fa25fc8ec5c6571fc8af1c055d929a8",
+      "sha256": "627b8b05410d15690e7265567632cb7f043c5a5b09f028a5a308cd325b92df22"
+    }
+  },
+  "fixture": {
+    "before": "26a99a329a08bae63dd7c8b77ee89ae86d5592a1906bf2da354ae1bfbcee40ce",
+    "after": "24cea0041736ce7d4632c98bba10d776cec7e32a0cf1ae1e83f4227ef2970c62"
+  }
+}

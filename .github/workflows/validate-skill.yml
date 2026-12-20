@@ -30,6 +30,7 @@ jobs:
           python3 evals/wordpress-settings/test_r12_behavior.py
           python3 evals/wordpress-settings/test_r13_evidence.py
           python3 evals/wordpress-settings/test_r14_evidence.py
+          python3 evals/wordpress-settings/test_r17_evidence.py
           python3 evals/wordpress-settings/test_r13_behavior.py
           node evals/wordpress-settings/test_model.cjs
           node evals/wordpress-settings/test_conflict.cjs

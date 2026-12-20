@@ -4,6 +4,34 @@ Use this local rule pack when the active product route includes `wordpress-plugi
 
 These are UI/UX rules. They do not replace WordPress security, sanitization, validation, nonce, or capability checks.
 
+## Short settings reference
+
+For a small form, put the heading and a one-line consequence above the inputs.
+Use this reading order on both desktop and mobile.
+
+| Region | Example and verification |
+| --- | --- |
+| Task | Report delivery → persistent toggle label → destination and retention help → Save delivery. Show an editable destination only when in scope. |
+| Independent edit | Report title → text input → format hint or specific correction → Save report. Use a single save only when storage is actually atomic. |
+| Status | Name what changed. Keep modified sections identifiable. Announce saving, confirmed, rejected or unknown outcomes. Retry with other edits intact. |
+
+Map approved handbook values to local roles. A starting reference is a content
+column up to 880px, 560px for fields, 24/19/16/14px for heading, group,
+label/body and help. Use a 22px narrow heading, 1.6–1.8 line height, 8px
+label gap, 16px between controls and 24px between groups. Reduce padding to
+16px at narrow widths. Start-align text, keep labels above text inputs,
+allow long translations to wrap, isolate technical values and put the primary
+action directly below its group. Use a quiet one-pixel border or whitespace
+for separation. Do not put unrelated commits in one action row.
+
+Bind semantic ink, surface, separator, action, error and focus colors to
+approved values on the owned root. Scope portal styles separately. When
+a supported provider adds value, mount it locally with verified admin colors
+and test the same task without it. Preserve forced colors, keyboard focus and
+host styles. Only existing appearance permissions can override allowed roles.
+Test long labels, described errors, busy and failure, correct and reload, then
+compare the neighboring admin page. Record verified tokens in `DESIGN.md`.
+
 ## Settings component activation
 
 For new design or an explicitly authorized redesign of a plugin-owned settings
@@ -41,6 +69,32 @@ Do not invent an application-like settings shell merely because custom component
 A custom application-like UI is justified only when configuration itself is a substantial workflow that benefits from richer interaction.
 
 ## Settings information architecture
+
+### Direct destinations
+
+Show one labeled SearchControl, result labels with their task context and
+one navigation layer above the active group. Three peer topics can use
+ordinary current-page buttons with real history. Evaluate Navigator for
+true drill-down, tabs for peers only with the full keyboard pattern, a
+ComboboxControl for long choices or FormTokenField for several allowed values.
+Do not let free tokens introduce unknown IDs. Use native details for optional
+instructions, outside the path to prerequisites and errors.
+
+Build a single permitted directory from the server-authorized screen. Each
+entry has a stable public destination, group, label, safe help and aliases.
+Resolve the same entry for a local result, direct fragment and optional
+command. Check authorization at entry and again on read/write. Reject unknown
+or removed destinations without hints, counts or draft data. Never reflect a
+query or user value into a URL. An example maps callback and webhook to
+the connection address. A disabled recipient leads to delivery instructions.
+
+If a host command palette is already active, register a small number of
+frequent destinations on the relevant page with public `useCommand` and
+stable namespaced IDs. Close the palette first, then move focus after its
+return handler. Clean up when eligibility changes. Keep shortcuts owned by
+WordPress. Test loss of palette, back/forward, direct opens and denied roles.
+For cross-page jumps, guard pending work before leaving. A hidden validation
+error must remain reachable without discarding other drafts.
 
 Group settings by user intent, consequence, and frequency.
 

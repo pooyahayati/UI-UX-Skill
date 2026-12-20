@@ -1,0 +1,180 @@
+{
+  "candidate": "1a809b3bb165c50e624efc65a44fb3a00dcde8489defdb50a5899f26192b5adc",
+  "model": "unsloth/Qwen3-4B-Instruct-2507-GGUF Q4_K_M",
+  "model_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "runtime": "llama.cpp b4db4eb",
+  "context": 16384,
+  "temperature": 0,
+  "cache_prompt": false,
+  "seed": 617,
+  "responses": {
+    "short": {
+      "utc": "2026-12-20T09:51:43+00:00",
+      "route": {
+        "input_sha256": "71135753e2e192618acb313268298eba020cbdd8c7e9ab4ad62beb724e4d6a83",
+        "tokens": [
+          1819,
+          11
+        ],
+        "finish": "stop",
+        "text": "{\n  \"id\": \"wordpress-plugin\"\n}"
+      },
+      "answer": {
+        "input_sha256": "68bfa89a5fe033e491815ccdf8568470ce8a6104752d0d3a49aea73cc2b5dec2",
+        "tokens": [
+          2522,
+          461
+        ],
+        "finish": "stop",
+        "text": "{\n  \"layout\": \"Use a two-column layout: one for the notification toggle, one for the report name input. Place the heading above both fields, clearly stating the purpose (e.g., 'Weekly Report Notifications' and 'Report Name').\",\n  \"controls and labels\": \"For the notification toggle: use `ToggleControl` with a clear label like 'Enable weekly notifications' and a help text explaining the frequency and delivery. For the report name: use `TextControl` with a label 'Report name' and a help text suggesting a valid format (e.g., 'e.g., Monthly Sales Summary').\",\n  \"save buttons and their scope\": \"Place a single, explicit 'Save Changes' button below both fields. This button must be labeled clearly and must not be shared across sections. It should only trigger a save for both fields together, preserving the independent save model. Do not merge saves or allow partial updates.\",\n  \"feedback and recovery\": \"Show a clear success message only after the server confirms the save. If validation fails, show field-level errors with specific messages (e.g., 'Report name is required') and preserve user input. On failure, retain the unsaved state and show a 'Retry' option.\",\n  \"no build and compatibility\": \"Do not introduce any new JavaScript or React components beyond `@wordpress/components`. Ensure the form loads and functions on WordPress 6.8 and 7.2 with PHP 8.3 without requiring a build step. Verify that the form does not break on minimal host configurations.\",\n  \"verification\": \"Check that the form correctly reflects the existing independent save model: editing the report name should not affect the notification setting, and vice versa. Confirm that the save action is only triggered when the user clicks 'Save Changes' and that the server returns a clear success or error response. Validate that the UI shows the correct state (edited, saving, saved, failed) at all times.\",\n  \"sample approvals in order\": \"Review one responsive sample on desktop and mobile. Ensure the heading, labels, and controls are readable and aligned with the short settings reference. Confirm that the primary action is directly below its group and that there is no decorative whitespace or oversized elements.\"\n}"
+      }
+    },
+    "advanced": {
+      "utc": "2026-12-20T09:51:51+00:00",
+      "route": {
+        "input_sha256": "076d53cb78dd420d135f24425c1f358ef7758d392b74c4a9d3242baf325c2381",
+        "tokens": [
+          1812,
+          11
+        ],
+        "finish": "stop",
+        "text": "{\n  \"id\": \"wordpress-plugin\"\n}"
+      },
+      "answer": {
+        "input_sha256": "96611c38baad573c0ea76b86e91a6b795c7b32ce307a7c69d8b513e3f1456be3",
+        "tokens": [
+          2481,
+          441
+        ],
+        "finish": "stop",
+        "text": "{\n  \"search and destinations\": \"Implement a SearchControl that indexes only authorized setting names and user-intent aliases (e.g., 'callback', 'where reports get sent back') grouped by user-facing destination. Normalize locale differences (e.g., Persian ی/ي) and apply permission filtering before matching. Each result must open the actual group/disclosure, identify the destination field, and move keyboard focus to it. For disabled results, focus the prerequisite explanation instead. Avoid exposing option keys or secrets.\",\n  \"permissions\": \"Check the recipient's capabilities on the server at entry, read, write, and retry. Remove stale commands, results, and sensitive state on revocation. Only show authorized destinations and maintain access control at the server level.\",\n  \"shortcut and fallback\": \"Register a small number of frequent destinations (e.g., 'callback') with public `useCommand` and stable namespaced IDs on the relevant page. Close the command palette first, then move focus after its return handler. Keep WordPress-owned shortcuts intact. Test loss of palette, back/forward navigation, and denied roles.\",\n  \"delivery off\": \"Do not reflect user values or queries into URLs. Reject unknown or removed destinations without hints. A disabled recipient must show delivery instructions, not silently fail.\",\n  \"other edits and save scope\": \"Preserve unsaved edits and ongoing save/recovery state across navigation. When a user edits while saving, apply only the submitted snapshot and retain newer edits. Show unsaved state when material. For per-section saving, do not merge writes or switch existing storage contracts. Keep draft ownership visible above changing panels.\",\n  \"validation and recovery\": \"Provide field-level validation messages explaining what is invalid, where, and what is expected. Preserve user input where safe. For partial failures, show a summary when the page is complex. On initial load error, provide a recoverable load action without exposing default values or enabling destructive saves.\",\n  \"sample approvals in order\": \"Review one responsive primary sample, correct it, and obtain approval before dark review. Record decisions in `DESIGN.md`.\"\n}"
+      }
+    },
+    "operations": {
+      "utc": "2026-12-20T09:51:59+00:00",
+      "route": {
+        "input_sha256": "82bd633a3fc94b97e07c701cf3206581e43bc8dbb1ba780efcc2407d169da8e6",
+        "tokens": [
+          1809,
+          11
+        ],
+        "finish": "stop",
+        "text": "{\n  \"id\": \"wordpress-plugin\"\n}"
+      },
+      "answer": {
+        "input_sha256": "72a7602f15a885e55a9ed74c5f3dc38447394458eabec24afefe723e43567fec",
+        "tokens": [
+          2592,
+          407
+        ],
+        "finish": "stop",
+        "text": "{\n  \"list and tools\": \"Preserve the existing native table for large paged collections. Show job state clearly in a visible column (e.g., 'Status') with distinct, readable labels: 'Failed', 'Running', 'Completed', 'Queued', 'Stale'. Use a consistent, accessible color scheme (e.g., red for failed, gray for completed) and ensure status updates reflect real-time backend truth. Include a 'Details' or 'Inspect' action per row that opens a detail view with the failure reason, timestamp, and affected data scope.\",\n  \"filter and paging scope\": \"Retain current filter, sort order, page, and selection state when returning to the list. On return, restore the exact same filter, sort, page, and selected IDs. If a record is missing, show a clear message (e.g., 'No active syncs found') and preserve the filter context.\",\n  \"status and failures\": \"Show failure status with a clear, actionable message (e.g., 'Sync failed: Invalid API response'). Include a timestamp and a link to retry or inspect the job. Do not infer a dashboard or show summary trends unless explicitly requested.\",\n  \"permissions and recovery\": \"Ensure the operator can only access jobs they are authorized to view. On return, verify access before restoring state. If a job is deleted or revoked, show a message like 'Job no longer available' and suggest the nearest active neighbor or list heading.\",\n  \"detail and return\": \"When opening a job, show the failure details in a modal or new tab. On closing, return to the same filter, page, and selection. Preserve keyboard opener (e.g., Ctrl+Enter) and scroll position if available.\",\n  \"verification\": \"Review one realistic primary-language page in the actual host before generalizing. Confirm labels, empty states, and failure messages match real user expectations. Ensure the native table remains the primary control and no new component library is introduced.\"\n}"
+      }
+    },
+    "hybrid": {
+      "utc": "2026-12-20T09:52:07+00:00",
+      "route": {
+        "input_sha256": "e580bfb0a3fbba7cd5b18e8a5b02175fb651e0c7933d6429b41c0fcf5e304fa7",
+        "tokens": [
+          1803,
+          11
+        ],
+        "finish": "stop",
+        "text": "{\n  \"id\": \"wordpress-plugin\"\n}"
+      },
+      "answer": {
+        "input_sha256": "dada859e90e6db274614db0a94a3fec5825a6c84482f0faacf36deacedbd9a0e",
+        "tokens": [
+          3210,
+          370
+        ],
+        "finish": "stop",
+        "text": "{\n  \"shared styles and feedback\": \"Reuse approved WordPress typography, spacing, and state conventions across both regions. Do not force identical layouts; maintain native controls where appropriate.\",\n  \"records workspace\": \"Preserve existing native list with source-side filtering and pagination. Show a readable row identity and status. Return to the same filter, sort, page, and selection on return. Distinguish empty source, unavailable, stale, and forbidden results. Do not infer a dashboard or introduce DataViews unless genuinely needed for sortable columns or bulk actions.\",\n  \"connection controls and saving\": \"Use stable public @wordpress/components for configuration inputs (e.g., text fields, toggles). Keep configuration save scope and validation contract intact. Preserve existing Settings API submission path and server capability checks. Do not merge configuration and operational actions into a single form.\",\n  \"compatibility\": \"Ensure both regions remain functional on the current host floor. Do not introduce new endpoints or async flows. Retain existing save behavior and error recovery. For retry controls, expose only when backend supports safe retry with capability checks.\",\n  \"retry and permissions\": \"Expose retry only for authorized operators with proper capability checks. Hide or disable retry if user lacks capability. Do not imply retry is available when backend does not support it. Protect against duplicate execution.\",\n  \"connection status\": \"Distinguish stored configuration from connection health. Avoid revealing full secrets. Show connection status (e.g., active, failed, syncing) independently of credentials. Do not use masked strings as evidence of connection success.\",\n  \"sample approvals in order\": \"Review one realistic primary-language page in the real host before generalizing. Verify labels, states, and overlays. Ensure the design aligns with product-approved foundations and current language/viewport conditions.\"\n}"
+      }
+    },
+    "audit": {
+      "utc": "2026-12-20T09:52:15+00:00",
+      "route": {
+        "input_sha256": "f46b7b0662a828eee97340861f19c6a0047aaf0af893e8d4eedc2da1272c63dd",
+        "tokens": [
+          1798,
+          11
+        ],
+        "finish": "stop",
+        "text": "{\n  \"id\": \"wordpress-plugin\"\n}"
+      },
+      "answer": {
+        "input_sha256": "c99aa09b2d433e5e43d3b8762a48740850311bec69da9c8bfe31be2a30904536",
+        "tokens": [
+          1303,
+          144
+        ],
+        "finish": "stop",
+        "text": "{\n  \"highest priority and why\": \"Report that the success message is shown on failed saves, violating validation and error feedback principles. This misleads admins and undermines trust in the system.\",\n  \"other reported issue and why\": \"The disabled destination field lacks an explanation, violating accessibility and user clarity requirements. Admins cannot understand why it is disabled or what it should be.\",\n  \"proposed verification\": \"Check the server response logs or save endpoint behavior to confirm whether a success message is sent on validation failure or server error.\",\n  \"scope of recommendations\": \"Audit-only. No changes to code or configuration are made. Recommendations are limited to identifying and reporting issues without modification.\"\n}"
+      }
+    },
+    "older": {
+      "utc": "2026-12-20T09:52:18+00:00",
+      "route": {
+        "input_sha256": "5b9758eb2a5c8eb9cfad73a85e48e8b3795d3757fc3be244d1363f0d3d9e523d",
+        "tokens": [
+          1815,
+          11
+        ],
+        "finish": "stop",
+        "text": "{\n  \"id\": \"wordpress-plugin\"\n}"
+      },
+      "answer": {
+        "input_sha256": "d3013bb5b98cac237ad9e0723e9108f0e3aec91026fbc116cb25985e45f97993",
+        "tokens": [
+          1875,
+          406
+        ],
+        "finish": "stop",
+        "text": "{ \"control for one choice from a long list\": \"Use a labeled select (dropdown) control with a clear label and accessible options. Verify that the `wp-components` SearchControl is not available on WordPress 6.8, as the host lacks a command palette and public `@wordpress/ui` controls. A labeled select is a stable, supported fallback for a short to medium list of known destinations. Ensure the dropdown renders 120 options with proper accessibility (keyboard navigation, screen reader support), and preserve the existing Settings API submission contract. Do not use SearchControl or ComboboxControl due to unverified availability and lack of host support on 6.8. Confirm the dropdown is accessible and does not require a separate command or editor integration.\", \"fallback\": \"If the labeled select is not available or fails, use a plain HTML `<select>` with semantic labels and accessible options, ensuring it remains within the owned settings surface and does not rely on external components or React portals.\", \"host integration\": \"Verify that `wp-components` is available on WordPress 6.8 and that the `TextControl`, `Button`, and `Notice` components are present. Confirm that the `wp-element` dependency is loaded via the settings hook. Enqueue scripts only on the owned settings page, and do not introduce a global React runtime or editor dependency.\", \"styling\": \"Apply scoped, local styling using logical properties and approved product tokens. Do not restyle global admin typography or layout. Ensure the control is responsive and readable on small screens.\", \"verification\": \"Test the control on a real WordPress 6.8 admin page with 120 destinations. Confirm that the dropdown loads, is navigable via keyboard, and submits correctly through the existing Settings API. Validate that no new REST routes or server-side changes are introduced.\", \"sample approvals in order\": \"Review one responsive primary sample, correct it, and obtain approval before proceeding to dark review.\" }"
+      }
+    },
+    "restricted": {
+      "utc": "2026-12-20T09:52:25+00:00",
+      "route": {
+        "input_sha256": "bdb86104a400cf61cbeac34eef65b115642002a655d7e5d413b01b5c53985f25",
+        "tokens": [
+          1797,
+          11
+        ],
+        "finish": "stop",
+        "text": "{\n  \"id\": \"wordpress-plugin\"\n}"
+      },
+      "answer": {
+        "input_sha256": "8e62513d090346419be6e44f6c45c68538680525de974da1812422f9340d5b03",
+        "tokens": [
+          1904,
+          256
+        ],
+        "finish": "stop",
+        "text": "{\n  \"support visibility\": \"If a user loses access, show a permission-denied message with no visible actions; do not display enabled controls or status indicators that imply access.\",\n  \"local results and counts\": \"When a user opens a copied connection link, the interface must not auto-activate or show any credentials or job status; instead, show a clear message that the connection is not accessible due to missing permissions.\",\n  \"command eligibility\": \"The host command palette must not register or suggest any actions for users without proper capability; eligibility is checked server-side at entry and read time.\",\n  \"server checks for copied links\": \"On any access attempt via copied link, the server must validate capability before rendering content; if the user lacks permission, return a clean, non-interactive 'access denied' state with no hidden or inferred access.\",\n  \"revocation and sensitive data\": \"If access is revoked, remove any cached or displayed connection state; do not retain or show secrets or job status in any form.\",\n  \"verification\": \"Always verify capability at entry, read, and write; never rely on UI state to infer access rights.\"\n}"
+      }
+    },
+    "dashboard": {
+      "utc": "2026-12-20T09:52:30+00:00",
+      "route": {
+        "input_sha256": "15555728e4ac8c55655e686bd46d1207a70d58640cfc19180444298a2a5337f3",
+        "tokens": [
+          1809,
+          10
+        ],
+        "finish": "stop",
+        "text": "{\n  \"id\": \"dashboard\"\n}"
+      },
+      "answer": {
+        "input_sha256": "168325ce5d6aa565acd89a8e34e0d9e7cbe8819e15ffe301d740c4ff6a1a07e7",
+        "tokens": [
+          2147,
+          309
+        ],
+        "finish": "stop",
+        "text": "{\n  \"product and component choice\": \"Use shadcn/ui by default for component foundation, as it is compatible with React and Tailwind and aligns with the product’s analytical focus. No library change is required unless explicitly requested.\",\n  \"charts and fallback\": \"Ensure every chart answers a specific question and uses position/length for precise comparison. If exact values are critical, provide a table alternative. Avoid 3D charts, rainbow palettes, or misleading scales.\",\n  \"pending primary review\": \"Await explicit approval of the primary English LTR light sample (with stable sample ID/revision and matching handbook revision) before proceeding to dark mode.\",\n  \"sample approvals in order\": \"1. Primary light sample (English LTR) — must be formally approved with a revision ID and handbook baseline. 2. Dark mode treatment — derive from approved primary baseline, preserve structure and typography, adapt semantic colors for readability, and obtain separate dark revision approval. 3. Secondary language — only if explicitly authorized by product owner; otherwise, mark as not applicable.\",\n  \"second language decision\": \"Do not proceed to secondary language design until the product owner confirms a need and authorizes the scope. A declared possibility alone is not sufficient.\",\n  \"verification\": \"Inspect the executable sample at responsive sizes (mobile, tablet, desktop) with normal, loading, empty, error, and recovery states. Record any omissions or rendering gaps with clear reasons. Do not assume completeness.\"\n}"
+      }
+    }
+  }
+}
