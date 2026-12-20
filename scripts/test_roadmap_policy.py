@@ -685,5 +685,19 @@ class R17RoadmapTests(unittest.TestCase):
             self.assertTrue(any(reason in issue for issue in validate_current_roadmap(altered)), reason)
 
 
+class R18RoadmapTests(unittest.TestCase):
+    def test_completed_scope_and_authority(self):
+        live = (ROOT / "ROADMAP.md").read_text(encoding="utf-8")
+        self.assertEqual(validate_current_roadmap(live), [])
+        for altered in (
+            live.replace("Completed R18 packages | 6 of 6", "Completed R18 packages | 5 of 6"),
+            live.replace("docs/R18_EXECUTION.md#authority", "docs/R17_EXECUTION.md#authority"),
+            live.replace("Accepted R18.5", "Accepted R18.4"),
+            R13RoadmapTests.row(live, "R18.2", "Reopened"),
+            R13RoadmapTests.row(live, "R18.6", "Completed", "Not recorded"),
+        ):
+            self.assertTrue(validate_current_roadmap(altered))
+
+
 if __name__ == "__main__":
     unittest.main()

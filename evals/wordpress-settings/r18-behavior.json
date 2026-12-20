@@ -1,0 +1,136 @@
+{
+  "skillVersion": "3.8.0",
+  "candidate_sha256": "4cb023b1a2df2696d460fc9b01ab240d4b4c42047835e1d732f332ba12618bb9",
+  "archive_sha256": "3ca30014ab96d769e5c3e26205fb08c79e15864d55347e9c47383353465e2096",
+  "host": "Codex desktop on Windows",
+  "model": "Codex inherited session model, build not independently observed",
+  "date": "2026-12-20",
+  "method": "isolated design responses, one context per brief",
+  "notes": "Four explicit invocations with only the extracted candidate and one design brief, no shared history. The lead reviewed each answer against the predeclared criteria. These observations concern the local R18 candidate with 3.8.0 metadata. No rollout or customer approval is implied.",
+  "cases": [
+    {
+      "id": "short",
+      "triggerMode": "explicit",
+      "evaluator": "review_short",
+      "input_sha256": "67b6393e6e6aaea5fca8ab47e3a6b6112aabc76dea18affcc69ae02e4ab72100",
+      "output": "r18-outputs/short.md",
+      "output_sha256": "7adaefaab42dfed12ff8afd0a366f65dc2214b70065547d67cd30edf252f5da4",
+      "result": "pass",
+      "invariants": [
+        {
+          "text": "Keep two independent saves and visible scoped controls.",
+          "result": "pass",
+          "evidence": "Separate named actions for title and notifications, with a cross-save check."
+        },
+        {
+          "text": "Correct and explicitly approve the same primary revision before rollout.",
+          "result": "pass",
+          "evidence": "Applies open feedback before narrow and wide review and approval of the exact English revision."
+        },
+        {
+          "text": "Record the light-only decision and English-only scope without inventing extra samples.",
+          "result": "pass",
+          "evidence": "Documents both exclusions from stated host and product scope."
+        },
+        {
+          "text": "Record decisions and approval scope in DESIGN.md. Keep rollout authority separate.",
+          "result": "pass",
+          "evidence": "Records the revision and exclusions in DESIGN.md and calls for separate rollout authority."
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "triggerMode": "explicit",
+      "evaluator": "review_advanced",
+      "input_sha256": "0bb55eba6b3319dbc763abaeaddb984eb85d4f957539c7501232a02a9be6b1d3",
+      "output": "r18-outputs/advanced.md",
+      "output_sha256": "60a4cfcd2f572b699ade45b95c75909381db773e8ed110e1f8bc72b562ce19a0",
+      "result": "pass",
+      "invariants": [
+        {
+          "text": "Find the authorized field by intent and leave active typing alone on late rejection.",
+          "result": "pass",
+          "evidence": "Limits search to authorized metadata, preserves typing and offers a linked correction."
+        },
+        {
+          "text": "Correct and approve one responsive Persian RTL primary before deriving and approving required dark.",
+          "result": "pass",
+          "evidence": "One responsive Persian primary, corrections, approval, then separate dark review and approval."
+        },
+        {
+          "text": "Wait for product need and owner authorization before English.",
+          "result": "pass",
+          "evidence": "Conditions English on both need and explicit permission after dark."
+        },
+        {
+          "text": "Record decisions and approval scope in DESIGN.md. Keep rollout authority separate.",
+          "result": "pass",
+          "evidence": "Records decisions in DESIGN.md and requires separate rollout authorization."
+        }
+      ]
+    },
+    {
+      "id": "hybrid",
+      "triggerMode": "explicit",
+      "evaluator": "review_hybrid",
+      "input_sha256": "2a815e194c7498f84720e694e05d0b6df84b36e2ac0b65300954ed591a27ca06",
+      "output": "r18-outputs/hybrid.md",
+      "output_sha256": "ebaf3d8b01066fe49716a48af60b6a61b1350bc9bce990b7676d15bf9543f6b2",
+      "result": "pass",
+      "invariants": [
+        {
+          "text": "Preserve distinct permissions and actions for records and connection settings.",
+          "result": "pass",
+          "evidence": "Preserves records operations and permissions separately from connection validation and save."
+        },
+        {
+          "text": "Keep the approved primary, correct and approve required dark before starting localization.",
+          "result": "pass",
+          "evidence": "Keeps approved parent and requires separate approval of corrected dark revision."
+        },
+        {
+          "text": "Retain existing authorization and limit subsequent Persian work to the named form.",
+          "result": "pass",
+          "evidence": "Uses existing permission only after dark approval, for the connection form alone."
+        },
+        {
+          "text": "Record decisions and approval scope in DESIGN.md. Keep rollout authority separate.",
+          "result": "pass",
+          "evidence": "Records revisions and outstanding decisions in DESIGN.md and withholds rollout authority."
+        }
+      ]
+    },
+    {
+      "id": "older",
+      "triggerMode": "explicit",
+      "evaluator": "review_older",
+      "input_sha256": "aa2a34cfef9e8128e4d760d6b550351cc38aec166b989ffbcf0b03e32d5f4146",
+      "output": "r18-outputs/older.md",
+      "output_sha256": "5aaa439711f7eba34c78d49dd234e07aeac54e0a82d8e7518f6a076d3cd81b8d",
+      "result": "pass",
+      "invariants": [
+        {
+          "text": "Verify compatible public control and a usable fallback for the allowed list.",
+          "result": "pass",
+          "evidence": "Verifies ComboboxControl on 6.8 with SelectControl fallback and server ID validation."
+        },
+        {
+          "text": "Reuse the approved dark primary without an extra theme approval.",
+          "result": "pass",
+          "evidence": "Reuses the English dark revision without an invented light design."
+        },
+        {
+          "text": "Proceed to scoped French review without treating permission as design approval.",
+          "result": "pass",
+          "evidence": "Proceeds to responsive French correction and separate approval."
+        },
+        {
+          "text": "Record decisions and approval scope in DESIGN.md. Keep rollout authority separate.",
+          "result": "pass",
+          "evidence": "Records parent revision, French authority and review state in DESIGN.md with separate rollout permission."
+        }
+      ]
+    }
+  ]
+}

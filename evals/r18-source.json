@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "normalization": "git-lf",
+  "decision": "docs/R18_EXECUTION.md#authority",
+  "parent_sha256": "3cb872aee6d321d9f5f5d1b448f5bdc1aac53452508d3218cae80e9f62015808",
+  "candidate_sha256": "4cb023b1a2df2696d460fc9b01ab240d4b4c42047835e1d732f332ba12618bb9",
+  "changes": {
+    "references/products/wordpress/settings.md": {
+      "previous_sha256": "06c341810d68e217d39fc5349f623052482b4d3452d1c0029639f20af9805f71",
+      "sha256": "e9d0179ed349103371e74f58b4d0d68bac550666b3a443eefd2650d415bee8ea"
+    }
+  },
+  "fixture": {
+    "before": "24cea0041736ce7d4632c98bba10d776cec7e32a0cf1ae1e83f4227ef2970c62",
+    "after": "9927a31221262e02fd82028fb7f935d46b33505f7ca27c32dbe29763732bd170",
+    "changes": {
+      "app.js": {
+        "previous_sha256": "82ca26ecba5edd247f16ec562bafb40915d0b65db2dbc2ca31c65b072a702a1f",
+        "sha256": "3f914f2fd1ee37873995c7fdce1bef01abe082d28935e9240ab1ca1781d7c964"
+      },
+      "discovery.js": {
+        "previous_sha256": "5e8df2cfffd7af377b37e8eebfa8d268713719666ff88a3b2c2c370828b50c3d",
+        "sha256": "50239bf6836116e1984c30f940f0bc1b16a7f61d163a2266eab8e949fd656a33"
+      },
+      "index.asset.php": {
+        "previous_sha256": "99febbac2778bedf2e7c0d7e878b26cbf5d2893393c62f12730cf2662399a16f",
+        "sha256": "6da7e26c56ba043507099a7ea209ed527bfc051f4760afe801c650a30ef98186"
+      },
+      "model.js": {
+        "previous_sha256": "6d2401235f027608ae6896d55fea72c9af3eddc56c2947329ced473e35022ae5",
+        "sha256": "4aef864ea6a34fa8482d97b710070bee6c79fce5b8f3aeeadb012e828ca48448"
+      },
+      "style.css": {
+        "previous_sha256": "97646db57d9d52b306161353a536084da74315aef4494a8687c1a449275e84fd",
+        "sha256": "04713285fecafb083e74737e62269d87a839ba91fa96a6fd4c0cbb79f4ef5bac"
+      },
+      "wps-specimen.php": {
+        "previous_sha256": "cc40356b2a345e47cc8907f2da5b05d1bd122581dc0c46921d45495aa7302cda",
+        "sha256": "92e71f1e9df79c8d28d006683db775eb9e7a954c32024ede41f0b4c72631662a"
+      }
+    }
+  },
+  "runner": {
+    "r17_checks.cjs": {
+      "previous_sha256": "a092fc887279eb899a8475ec50aff60e8f119fb6226644b10d49ea0c7e0901e6",
+      "sha256": "b213c4620bc5d1570863ca6d251c65528467b44bedd4344e282942b0625be3b5"
+    },
+    "run_validation.cjs": {
+      "previous_sha256": "627b8b05410d15690e7265567632cb7f043c5a5b09f028a5a308cd325b92df22",
+      "sha256": "2b02b47598913fe82e1c01ad7d59e51c8dbf49318833116228064021734e6e39"
+    },
+    "run_discovery.cjs": {
+      "previous_sha256": "d5e1936359aceae0d829ab3519a9452feee742db767983167e382c6d661c7327",
+      "sha256": "bbc667e4e1b57071692b9957d93eed1c73d77ddfd64489b07e12462fd87b4e45"
+    },
+    "run_browser.cjs": {
+      "previous_sha256": "a420bf7c6dd946cba6df66ed9a116c6b025f74c9d61d4cb216c71de564457b2e",
+      "sha256": "a6d3d878aa6c976da151c973265b83420cbe8cf21f36c90e6ab16951cfe3aed8"
+    }
+  }
+}

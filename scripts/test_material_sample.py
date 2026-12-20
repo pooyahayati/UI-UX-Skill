@@ -154,6 +154,38 @@ class MaterialSampleTests(unittest.TestCase):
         self.assertEqual(self.validate(), [])
         self.data["approval"] = None; self.assertTrue(self.validate())
 
+    def test_localization_needs_an_approved_theme_even_when_html_matches(self):
+        self.light_only_secondary()
+        self.assertEqual(self.validate(), [])
+        localized = self.data["secondary"]["identity"]
+        localized["theme"] = "dark"
+        self.write_page("secondary.html", localized)
+        self.assertIn("secondary theme is outside the approved scope", self.validate())
+        self.proposed_dark()
+        self.data["dark"]["status"] = "approved"
+        self.data["dark"]["approval"] = self.hypothetical_approval(self.data["dark"]["identity"])
+        self.data["secondary"]["parent"] = deepcopy(self.data["dark"]["identity"])
+        self.assertEqual(self.validate(), [])
+
+    def test_primary_dark_does_not_authorize_an_unseen_light_translation(self):
+        self.identity["theme"] = self.data["theme"] = "dark"
+        self.stage_hypothetical()
+        self.data["approval"] = self.hypothetical_approval(self.identity)
+        self.data["dark"] = {"status":"covered-by-primary", "parent":deepcopy(self.identity)}
+        self.add_secondary(self.identity)
+        self.data["secondary"]["identity"]["theme"] = "light"
+        self.write_page("secondary.html", self.data["secondary"]["identity"])
+        self.assertIn("secondary theme is outside the approved scope", self.validate())
+
+    def test_excluded_or_proposed_secondary_cannot_claim_approval(self):
+        for status in ("not-applicable", "proposed"):
+            if status == "proposed":
+                self.light_only_secondary()
+            for value in (self.hypothetical_approval(self.identity), True, False, {}):
+                with self.subTest(status=status, value=value):
+                    self.data["secondary"]["approval"] = value
+                    self.assertIn("secondary status cannot carry approval", self.validate())
+
     def test_native_assets_foundation_consumption_and_ids_resolve(self):
         parser = References(); parser.feed((SAMPLE / self.data["entry"]).read_text(encoding="utf-8"))
         self.assertEqual(len(parser.ids), len(set(parser.ids)))

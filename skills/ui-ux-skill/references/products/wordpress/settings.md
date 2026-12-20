@@ -88,6 +88,13 @@ or removed destinations without hints, counts or draft data. Never reflect a
 query or user value into a URL. An example maps callback and webhook to
 the connection address. A disabled recipient leads to delivery instructions.
 
+Exercise loss of access during a save and during outcome recovery. Distinguish
+confirmed capability loss from an expired nonce or transport failure. On
+revocation unmount affected controls and commands, clear restricted drafts,
+pending snapshots and results, block stale callbacks and announce a safe
+destination. Keep separately authorized work. Require renewed authorization
+before restoring any removed surface.
+
 If a host command palette is already active, register a small number of
 frequent destinations on the relevant page with public `useCommand` and
 stable namespaced IDs. Close the palette first, then move focus after its
@@ -114,6 +121,12 @@ secrets, entered values or metadata hidden by capabilities. Apply permission
 filtering before matching/counting, and enforce the same capability on the server.
 Normalize appropriate locale differences for matching only: Persian ی/ي, ک/ك,
 diacritics and spaces/half-spaces; keep the displayed label/value unchanged.
+Build the index from the same localized labels used by the controls, including
+the full label when the result uses a shorter name. Match multiple words within
+one permitted destination and test actual task phrases such as “where reports
+get sent back”. In each supported language, search every displayed destination
+label and verify the resulting field or prerequisite. Also test terms spanning
+different destinations, ambiguous matches and permission changes.
 
 A result must open the actual group/disclosure and identify the destination field,
 not merely show a matching snippet. Move keyboard focus to that field; when it is
@@ -127,9 +140,12 @@ Section changes, search and back navigation must preserve unsaved edits and ongo
 save/recovery state. Keep draft ownership above the changing panel; use only stable
 non-sensitive destination identifiers in URLs, not values or credentials. Do not
 add browser storage for draft persistence without its own approved privacy contract.
-Reveal late validation errors in hidden groups, focus the actual invalid field and
-retain other edits. Keep save scope, unsaved status, uncertain outcomes and conflict
-recovery visible across navigation; a new search must not dismiss those states.
+Show a persistent, linked summary for late validation errors in hidden groups.
+Focus the invalid control automatically only if the user is still waiting at
+the original submission. Once they move on, preserve focus, active group, query,
+history and newer edits. On explicit error selection reveal the control or
+its prerequisite and move focus there. Keep save scope, unsaved status,
+uncertain outcomes and conflict recovery visible across navigation.
 
 Test actual tasks with raw wording rather than telling reviewers the destination.
 Record success, wrong turns and help needed; compare measured time/steps with a
@@ -176,6 +192,16 @@ discoverable and its scope is explicit. Inspect overlays outside the app root to
 Component-library use does not establish visual approval. Do not invent a plugin
 dark mode or appearance panel for this settings task.
 
+For design or redesign advice include the next review decision for this product,
+even on a short form or a settings region within a hybrid. Follow the
+[sample approval sequence](../../design-foundation-workflow.md#phase-1--one-primary-design-feedback-approval).
+Correct and approve one responsive primary revision. Then review required dark
+separately, reuse an approved primary dark treatment, or document the evidence
+for a light-only scope. Start a needed secondary layout only after that decision
+and owner authorization for the named surface. Reuse an existing authorization
+within scope. Record revisions, decisions and pending reviews in `DESIGN.md`.
+Visual acceptance and rollout permission are separate.
+
 ## Defaults and inherited values
 
 Users should understand whether a value is:
@@ -219,6 +245,16 @@ Capture the submitted revision and disable unintended duplicate requests. If the
 user edits while saving, apply a returned acknowledgement only to its submitted
 snapshot; retain newer edits and the unsaved indicator. Guard meaningful unsaved
 navigation according to the actual product save model.
+
+Track the keys actually sent separately from the form snapshot. If a previously
+omitted field becomes active before acknowledgement or recovery, preserve its
+unsent value. Test both direct and lost replies, a still-disabled field and an
+explicit reset. A reset owns its named scope only.
+
+Keep pending, failed and modified sections identifiable across navigation.
+Name each affected section in persistent feedback and associate its status with
+its navigation item. Saving a different group cannot dismiss a transport failure
+or clear an outstanding correction. Reconcile uncertainty before accepting retries.
 
 For per-section saving, merge/submit according to the existing storage contract:
 omitted fields must not erase other sections, and other unsaved section drafts

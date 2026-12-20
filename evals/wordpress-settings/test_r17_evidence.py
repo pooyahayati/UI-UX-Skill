@@ -14,6 +14,8 @@ from release_version_binding import content_digest, tree_digest
 from validate_eval_result import validate_result
 from r17_source_binding import GUIDES, PARENT, r17_predecessor, source_record
 from r17_release_binding import r17_release_predecessor
+from r18_release_binding import r18_release_predecessor
+from r18_source_binding import fixture_predecessor, r18_predecessor, runner_predecessor
 
 DATA = HERE / "evidence/r17"
 HOSTS = {"current": "7.2", "minimum": "6.8"}
@@ -89,7 +91,8 @@ class R17Evidence(unittest.TestCase):
     def setUpClass(cls):
         cls.before = load_json(DATA / "before/report.json")
         cls.after = load_json(DATA / "after/report.json")
-        cls.files = r17_release_predecessor(snapshot(ROOT / "skills/ui-ux-skill"))
+        candidate = r18_release_predecessor(snapshot(ROOT / "skills/ui-ux-skill"))
+        cls.files = r17_release_predecessor(r18_predecessor(candidate))
 
     def test_exact_record_and_candidate(self):
         index = {p.relative_to(DATA).as_posix(): content_digest(load_json(p)) if p.suffix == ".json" else sha(p)
@@ -103,6 +106,7 @@ class R17Evidence(unittest.TestCase):
                 r17_predecessor({**self.files, key: "0" * 64})
         directory = ROOT / "evals/fixtures/wordpress-settings/plugin"
         fixture = {p.relative_to(directory).as_posix(): sha(p) for p in directory.rglob("*") if p.is_file()}
+        fixture = fixture_predecessor(fixture)
         self.assertEqual(self.after["fixture"], fixture)
         self.assertEqual({phase: tree_digest(data["fixture"])
                           for phase, data in (("before", self.before), ("after", self.after))},
@@ -136,7 +140,7 @@ class R17Evidence(unittest.TestCase):
         checks = load_json(DATA / "checks.json")
         for report, name in ((zoom, "r17_zoom.cjs"), (checks, "r17_checks.cjs")):
             self.assertEqual(report["fixture"], self.after["fixture"])
-            self.assertEqual(report["producer"], sha(HERE / name))
+            self.assertEqual(report["producer"], runner_predecessor(name, sha(HERE / name)))
         self.assertEqual(len(zoom["cases"]), len(CASES))
         self.assertEqual({(r["host"], r["view"]) for r in zoom["cases"]}, CASES)
         for row in zoom["cases"]:
@@ -234,7 +238,8 @@ class R17Evidence(unittest.TestCase):
                 ("validation", "r13-validation-results.json", R13_VALIDATION_IDS)):
             report = load_json(DATA / folder / name)
             guides = None if folder == "browser" else {k: self.files[k] for k in GUIDES}
-            runner = sha(HERE / f"run_{folder}.cjs")
+            name = f"run_{folder}.cjs"
+            runner = runner_predecessor(name, sha(HERE / name))
             self.assertEqual(r12_runtime_errors(report, guides, self.after["fixture"], runner, ids,
                                                 historical=False), [])
             for image in report.get("captures", []):

@@ -57,6 +57,7 @@ async function mount(service, variant = "multi") {
     render(); for (const effect of effects) effect(); await flush();
     return {
         get state() { return root.dataset.state; },
+        flush,
         get tree() { return tree; },
         async change(label, value) { find(n => n.props.label === label).props.onChange(value); await flush(); },
         async click(text) { const node = find(n => n.type === "Button" && n.children.includes(text));

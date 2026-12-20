@@ -2,8 +2,8 @@
   "schema_version": 1,
   "scope": "historical-structural-compatibility-only",
   "recordedVersion": "3.5.0",
-  "currentManifestVersion": "3.8.0",
+  "currentManifestVersion": "3.8.1",
   "recordSha256": "6060b966d99c41ce36b2fb34ddc3f9ebf69572c0edf34ac46bfe69a491547f2b",
-  "manifestSha256": "ea8d3a17bfbefa36687d2dcd76ac039c4a247b854ed66136882027aa5b3da016",
+  "manifestSha256": "2f1396c7f6a5eefd04e8b75cb3e0dd7e345a7bf07d3158f05fb949806052b835",
   "notes": "The historical result remains unchanged, including its original evaluation/version limitations. This sidecar asserts structural compatibility with the current case inventory, not fresh model, runtime, browser or owner approval. Fresh R11 selected behavior evidence is recorded separately in evals/ui-foundations."
 }

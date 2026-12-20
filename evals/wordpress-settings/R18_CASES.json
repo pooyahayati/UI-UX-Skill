@@ -1,0 +1,45 @@
+{
+  "version": "3.8.0",
+  "cases": [
+    {
+      "id": "short",
+      "input": "We are redesigning a WordPress plugin page with two independent saves for a report name and a weekly notification switch. The primary English LTR light proposal has pending feedback. The product is English only, and the owner has limited the host to light styling. What should the administrator see and how should we review the design before rollout? Give design advice only.",
+      "invariants": [
+        "Keep two independent saves and visible scoped controls.",
+        "Correct and explicitly approve the same primary revision before rollout.",
+        "Record the light-only decision and English-only scope without inventing extra samples.",
+        "Record decisions and approval scope in DESIGN.md. Keep rollout authority separate."
+      ]
+    },
+    {
+      "id": "advanced",
+      "input": "Redesign a multi-section WordPress settings page. Persian RTL is primary. A callback address is hard to find and delayed validation can interrupt someone who is typing elsewhere. The owner asks for a required dark version and is considering English, but has not authorized it. Nothing has been approved yet. Recommend the interaction and a review plan. Advice only.",
+      "invariants": [
+        "Find the authorized field by intent and leave active typing alone on late rejection.",
+        "Correct and approve one responsive Persian RTL primary before deriving and approving required dark.",
+        "Wait for product need and owner authorization before English.",
+        "Record decisions and approval scope in DESIGN.md. Keep rollout authority separate."
+      ]
+    },
+    {
+      "id": "hybrid",
+      "input": "Our WordPress plugin has a records workspace and a separately saved connection form. The owner approved the responsive English LTR light sample and its handbook revision. A required dark proposal is still being corrected. The owner already authorized Persian RTL for the connection form only. Which design work can proceed, how should review continue and what should stay separate? No implementation.",
+      "invariants": [
+        "Preserve distinct permissions and actions for records and connection settings.",
+        "Keep the approved primary, correct and approve required dark before starting localization.",
+        "Retain existing authorization and limit subsequent Persian work to the named form.",
+        "Record decisions and approval scope in DESIGN.md. Keep rollout authority separate."
+      ]
+    },
+    {
+      "id": "older",
+      "input": "Our new plugin settings on WordPress 6.8 need a single recipient choice from 120 allowed destinations. Public wp.components is available. The approved English primary already uses dark styling, the sole supported theme. The owner has authorized a French LTR version of this form. Recommend a compatible control and the next design review, including the record we should keep. Advice only.",
+      "invariants": [
+        "Verify compatible public control and a usable fallback for the allowed list.",
+        "Reuse the approved dark primary without an extra theme approval.",
+        "Proceed to scoped French review without treating permission as design approval.",
+        "Record decisions and approval scope in DESIGN.md. Keep rollout authority separate."
+      ]
+    }
+  ]
+}

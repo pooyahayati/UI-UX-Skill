@@ -1,5 +1,34 @@
 # WordPress settings evaluation
 
+## R18 audit corrections
+
+See the [local execution record](../../docs/R18_EXECUTION.md) and
+[predeclared cases](R18_CASES.json). Run these checks from the repository root.
+
+```sh
+node evals/wordpress-settings/test_r18.cjs
+node evals/wordpress-settings/test_discovery.cjs
+python -B -X utf8 evals/wordpress-settings/test_r18_evidence.py
+python -B -X utf8 scripts/test_material_sample.py
+node scripts/test_runtime_recovery.mjs
+```
+
+For fresh browser observations follow the [isolated host instructions](../fixtures/wordpress-settings/README.md).
+Set `WPS_R18=1` and use the exact disposable project names below. Run one
+matrix at a time because they share loopback ports. Install the matching
+official Persian admin language pack, bootstrap the administrator with
+`--persian` and leave the second account in English. Use a fresh external
+`WPS_EVIDENCE_DIR` per runner. The scripts reset synthetic settings. The
+revocation check temporarily demotes the synthetic second administrator.
+
+| Compose project | Host files | Browser runners in this directory |
+| --- | --- | --- |
+| `uiux-r18-audit` | `compose.yaml` and `compose.r17.yaml` | `r18_browser.cjs`, `run_discovery.cjs`, `run_validation.cjs`, `r17_checks.cjs 5`, `r17_zoom.cjs` |
+| `uiux-r18-reg` | `compose.yaml` | `run_browser.cjs` |
+
+Use the [R18 source record](../r18-source.json) to distinguish the local
+candidate from 3.8.0. Preserve earlier evidence when re-running the suite.
+
 ## R17 WordPress Admin Design System
 
 The [implementation record](../../docs/R17_EXECUTION.md) separates the

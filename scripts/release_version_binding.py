@@ -14,7 +14,7 @@ FROM_VERSION = "3.5.1"
 TO_VERSION = "3.6.0"
 
 # Routing only. Each successor must still pass its exact source and evidence checks.
-R14_SUCCESSORS = frozenset({"3.7.0", "3.7.1", "3.7.2", "3.8.0"})
+R14_SUCCESSORS = frozenset({"3.7.0", "3.7.1", "3.7.2", "3.8.0", "3.8.1"})
 
 
 def content_digest(value):

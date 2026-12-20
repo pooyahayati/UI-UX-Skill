@@ -36,7 +36,7 @@ function behaviorHashes() {
 const initialFixture = fixtureHashes(), initialBehavior = behaviorHashes(), runnerHash = sha(__filename);
 const record = (id, detail) => observations.push({id, status: "passed", method: "real-admin-browser", detail});
 const baseFor = service => service === "current" ? "http://127.0.0.1:8790" : "http://127.0.0.1:8791";
-const containerFor = service => "uiux-r16-wps-" + service + "-1";
+const containerFor = service => (process.env.WPS_R18 === "1" ? "uiux-r18-audit-" : "uiux-r16-wps-") + service + "-1";
 const password = service => execFileSync(docker, ["exec", containerFor(service), "printenv", "WPS_ADMIN_PASSWORD"], {encoding: "utf8"}).trim();
 const waitState = (page, state) => page.locator("#wps-root[data-state=" + state + "]").waitFor();
 async function login(context, service, user = "wps-admin") {
@@ -169,7 +169,8 @@ async function inspectCompatibility(page, service) {
             actualRootDirection: getComputedStyle(document.getElementById("wps-root")).direction};
     });
     assert.ok(Object.values(details.exports).every(Boolean), "Public component export absent on " + service);
-    assert.ok(details.styles.some(style => (style.id === "wp-components-css" || style.handles.includes("wp-components")) && style.loadedRules > 0), "Missing loaded native components stylesheet");
+    const componentsId = await page.evaluate(() => document.documentElement.dir === "rtl" ? "wp-components-rtl-css" : "wp-components-css");
+    assert.ok(details.styles.some(style => (style.id === componentsId || style.handles.includes("wp-components")) && style.loadedRules > 0), "Missing loaded native components stylesheet");
     assert.ok(details.styles.some(style => style.id === "wps-style-css"), "Missing scoped fixture stylesheet");
     const version = JSON.parse(execFileSync(docker, ["exec", containerFor(service), "php", "-r",
         "require '/var/www/html/wp-load.php'; echo json_encode(array('core'=>get_bloginfo('version'),'php'=>PHP_VERSION,'plugins'=>get_option('active_plugins')));"], {encoding: "utf8"}));
@@ -237,9 +238,15 @@ async function inspectCompatibility(page, service) {
                     await section("advanced");
                     assert.equal(await endpoint.getAttribute("aria-invalid"), null);
                     assert.equal(await endpoint.inputValue(), "https://corrected-r13.example.test");
-                } else { await focusIs(page, "wps-endpoint"); assert.equal(await endpoint.getAttribute("aria-invalid"), "true"); }
+                } else {
+                    await focusIs(page, "wps-search");
+                    assert.equal(await endpoint.isVisible(), false);
+                    await root.locator(".wps-field-errors button").press("Enter");
+                    await focusIs(page, "wps-endpoint");
+                    assert.equal(await endpoint.getAttribute("aria-invalid"), "true");
+                }
                 assert.equal((await savedState(page)).settings.advanced.endpoint, before.settings.advanced.endpoint);
-                record(`ERR-delayed-${corrected ? "corrected" : "unchanged"}-${service}-${language}`, corrected ? "Newer HTTPS draft survives delayed rejection without stale field error, section reveal or focus jump; server endpoint unchanged." : "Unchanged rejected HTTP draft receives field error and reveal/focus; server endpoint unchanged.");
+                record(`ERR-delayed-${corrected ? "corrected" : "unchanged"}-${service}-${language}`, corrected ? "Newer HTTPS draft survives delayed rejection without stale field error, section reveal or focus jump; server endpoint unchanged." : "Unchanged rejected HTTP draft preserves search focus and reveals the invalid field on explicit selection; server endpoint unchanged.");
             }
             await context.close();
         }

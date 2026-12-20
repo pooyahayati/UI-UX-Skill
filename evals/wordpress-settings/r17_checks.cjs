@@ -99,7 +99,11 @@ async function advanced(browser,p,host){
     await p.route("**/admin-ajax.php?action=wps_specimen",async route=>{await barrier;await route.continue();},{times:1});
     await button(p,"Save technical settings").click();await state(p,"saving");
     await button(p,"Report identity").click();await p.fill("#wps-title","Kept");release();
-    await state(p,"rejected");await focus(p,"#wps-endpoint");
+    await state(p,"rejected");await focus(p,"#wps-title");
+    assert.equal(await p.isVisible("#wps-endpoint"),false);
+    assert.equal(new URL(p.url()).hash,"#wps-section-general");
+    await button(p,"Review error: Report endpoint").press("Enter");
+    await focus(p,"#wps-endpoint");
     assert.equal(await p.getAttribute("#wps-endpoint","aria-invalid"),"true");
     assert.equal(await p.inputValue("#wps-title"),"Kept");
     await p.fill("#wps-endpoint","https://example.test/retry");
@@ -214,7 +218,8 @@ async function main(){
     const report={browser:browser.version(),fixture:source(),producer:hash(__filename),hosts:{}};
     try{
         for(const host of ["minimum","current"]){
-            const env=JSON.parse(execFileSync("docker",["exec","uiux-r17-eval-"+host+"-1","php","/fixture/bootstrap.php","--reset","--persian"]));
+            const project=process.env.WPS_R18==="1"?"uiux-r18-audit":"uiux-r17-eval";
+            const env=JSON.parse(execFileSync("docker",["exec",project+"-"+host+"-1","php","/fixture/bootstrap.php","--reset","--persian"]));
             assert.equal(env.core,host==="minimum"?"6.8":"7.2");
             const {p,errors,ctx}=await login(browser,host);
             const row=report.hosts[host]={env};

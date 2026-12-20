@@ -23,7 +23,8 @@ function fixtureHashes() {
     walk(folder); return hashes;
 }
 const fixtureStart = fixtureHashes();
-const password = (service) => execFileSync(docker, ["exec", "uiux-r16-wps-" + service + "-1", "printenv", "WPS_ADMIN_PASSWORD"], {encoding: "utf8"}).trim();
+const containerFor = service => (process.env.WPS_R18 === "1" ? "uiux-r18-reg-" : "uiux-r16-wps-") + service + "-1";
+const password = (service) => execFileSync(docker, ["exec", containerFor(service), "printenv", "WPS_ADMIN_PASSWORD"], {encoding: "utf8"}).trim();
 async function login(context, base, user, pass) {
     const page = await context.newPage();
     page.on("pageerror", error => errors.push(error.message));
@@ -50,6 +51,20 @@ async function api(page, data, nonceOverride) {
 }
 const waitState = (page, state) => page.locator("#wps-root[data-state=" + state + "]").waitFor();
 const record = (id, detail) => observations.push({id, status: "passed", method: "real-admin-browser", detail});
+async function captureDialog(page, name) {
+    const dialog = page.getByRole("dialog");
+    await dialog.waitFor();
+    await dialog.evaluate(async el => {
+        await document.fonts.ready;
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const overlay = el.closest(".components-modal__screen-overlay") || el;
+        await Promise.all(overlay.getAnimations({subtree:true})
+            .filter(animation => Number.isFinite(animation.effect?.getComputedTiming().endTime))
+            .map(animation => animation.finished));
+    });
+    assert.equal(await dialog.evaluate(el => getComputedStyle(el).opacity), "1");
+    await page.screenshot({path: path.join(output, name), fullPage: true});
+}
 async function conflictRegression(browser, base, pass, service) {
     const aContext = await browser.newContext({viewport: {width: 1440, height: 1100}}), bContext = await browser.newContext();
     try {
@@ -66,13 +81,14 @@ async function conflictRegression(browser, base, pass, service) {
         const opener = a.getByRole("button", {name: "Review newer values", exact: true});
         await opener.focus(); await a.keyboard.press("Enter");
         const modal = a.getByRole("dialog");
+        assert.equal(await modal.evaluate(el => getComputedStyle(el).direction), "ltr");
         assert.match(await modal.innerText(), /https:\/\/peer-one.example.test/);
         assert.equal((await modal.innerText()).includes("synthetic-conflict-only"), false);
         for (let i = 0; i < 8; i++) { await a.keyboard.press("Tab"); assert.equal(await modal.evaluate(n => n.contains(document.activeElement)), true); }
-        await a.screenshot({path: path.join(output, "conflict-" + service + "-en.png"), fullPage: true});
+        await captureDialog(a, "conflict-" + service + "-en.png");
         await a.setViewportSize({width: 390, height: 844});
         assert.equal(await modal.evaluate(n => n.scrollWidth > n.clientWidth + 1), false);
-        await a.screenshot({path: path.join(output, "conflict-" + service + "-en-390.png"), fullPage: true});
+        await captureDialog(a, "conflict-" + service + "-en-390.png");
         await a.setViewportSize({width: 1440, height: 1100});
         await a.keyboard.press("Escape");
         assert.equal(await opener.evaluate(n => n === document.activeElement), true);
@@ -112,7 +128,7 @@ async function conflictRegression(browser, base, pass, service) {
             assert.match(await modal.innerText(), /ارسال ایمیلی گزارش فعال باشد/);
             const layout = await modal.evaluate(n => ({direction: getComputedStyle(n).direction, overflow: n.scrollWidth > n.clientWidth + 1}));
             assert.equal(layout.direction, "rtl"); assert.equal(layout.overflow, false);
-            await a.screenshot({path: path.join(output, "conflict-current-fa-390.png"), fullPage: true});
+            await captureDialog(a, "conflict-current-fa-390.png");
             await modal.getByLabel("انتخاب مقدار: نشانی دریافت گزارش", {exact: true}).selectOption("local");
             await modal.getByRole("button", {name: "حفظ ویرایش با نسخهٔ جدید", exact: true}).click();
             await a.getByRole("button", {name: "ذخیرهٔ فنی", exact: true}).click(); await waitState(a, "saved");
@@ -123,7 +139,7 @@ async function conflictRegression(browser, base, pass, service) {
 }
 (async () => {
     for (const service of ["current", "minimum"]) {
-        execFileSync(docker, ["exec", "uiux-r16-wps-" + service + "-1", "php", "/fixture/bootstrap.php", "--reset"], {stdio: "pipe"});
+        execFileSync(docker, ["exec", containerFor(service), "php", "/fixture/bootstrap.php", "--reset"], {stdio: "pipe"});
     }
     const browser = await chromium.launch({channel: process.env.WPS_BROWSER_CHANNEL || "msedge", headless: true});
     try {
@@ -241,6 +257,17 @@ async function conflictRegression(browser, base, pass, service) {
         await open(page, base);
         const secondContext = await browser.newContext();
         const second = await login(secondContext, base, "wps-second", pass); await open(second, base);
+        // This account uses the host default. The Persian dialog must own its
+        // direction even when the administrator's chrome is in English.
+        await second.goto(base + "/wp-admin/options-general.php?page=wps-specimen");
+        await waitState(second, "ready");
+        await second.getByRole("button", {name: "بازنشانی بخش ارسال", exact: true}).click();
+        const localized = second.getByRole("dialog");
+        await localized.waitFor();
+        assert.equal(await localized.evaluate(el => getComputedStyle(el).direction), "rtl");
+        await second.keyboard.press("Escape");
+        await localized.waitFor({state:"hidden"});
+        await open(second, base);
         await page.locator("#wps-title").fill("First administrator");
         await page.getByRole("button", {name: "Save report", exact: true}).click(); await waitState(page, "saved");
         await second.locator("#wps-title").fill("Second administrator");
@@ -258,7 +285,7 @@ async function conflictRegression(browser, base, pass, service) {
         assert.equal((await api(page, {operation: "load"})).body.data.settings.general.title, "Second administrator");
         await secondContext.close();
         record("WP-13", "Two real admin sessions expose conflict and require deliberate rebase before saving retained intent.");
-        // An error returned after the user collapses the secondary panel must reopen it.
+        // A delayed error must respect a deliberate collapse until the user follows its link.
         await open(page, base);
         await page.getByRole("button", {name: "Technical connection settings", exact: true}).click();
         await page.locator("#wps-endpoint").fill("http://invalid.example.test");
@@ -270,10 +297,14 @@ async function conflictRegression(browser, base, pass, service) {
             } else { await route.continue(); }
         });
         await page.getByRole("button", {name: "Save technical settings", exact: true}).click(); await waitState(page, "rejected");
+        assert.equal(await page.locator("#wps-endpoint").isVisible(), false);
+        assert.equal(await page.getByRole("button", {name: "Technical connection settings", exact: true}).evaluate(el => el === document.activeElement), true);
+        await page.getByRole("button", {name: "Review error: Report endpoint", exact: true}).press("Enter");
+        await page.waitForSelector("#wps-endpoint:focus");
         assert.equal(await page.locator("#wps-endpoint").isVisible(), true);
         assert.equal(await page.locator("#wps-endpoint").getAttribute("aria-invalid"), "true");
         await page.unroute("**/admin-ajax.php?action=wps_specimen");
-        observations.find(row => row.id === "WP-05").detail += " A late validation error reopens a user-collapsed secondary panel.";
+        observations.find(row => row.id === "WP-05").detail += " A late validation error preserves a collapsed panel and its focus. Selecting the error reveals and focuses the invalid field.";
         const minContext = await browser.newContext();
         const min = await login(minContext, "http://127.0.0.1:8791", "wps-admin", password("minimum"));
         await open(min, "http://127.0.0.1:8791");
@@ -281,7 +312,7 @@ async function conflictRegression(browser, base, pass, service) {
         await min.getByRole("button", {name: "Save report", exact: true}).click(); await waitState(min, "saved");
         await min.getByRole("button", {name: "Technical connection settings", exact: true}).click();
         await min.getByRole("button", {name: "Reset delivery section", exact: true}).click(); await min.keyboard.press("Escape");
-        const versions = ["current", "minimum"].map(service => JSON.parse(execFileSync(docker, ["exec", "uiux-r16-wps-" + service + "-1", "php", "/fixture/bootstrap.php"], {encoding: "utf8"})));
+        const versions = ["current", "minimum"].map(service => JSON.parse(execFileSync(docker, ["exec", containerFor(service), "php", "/fixture/bootstrap.php"], {encoding: "utf8"})));
         assert.deepEqual(versions.map(item => item.core), ["7.1.3", "6.8"]);
         for (const version of versions) { assert.deepEqual(version.active_plugins, ["wps-specimen/wps-specimen.php"]); }
         record("WP-08", "Basic controls, save and modal run on 6.8 and 7.1.3 without Gutenberg; PHP 8.3.35.");
@@ -325,7 +356,7 @@ async function conflictRegression(browser, base, pass, service) {
             await page.keyboard.press("Tab");
             assert.equal(await modal.evaluate(dialog => dialog.contains(document.activeElement)), true);
         }
-        await page.screenshot({path: path.join(output, "persian-reset-dialog-390.png"), fullPage: true});
+        await captureDialog(page, "persian-reset-dialog-390.png");
         await page.keyboard.press("Escape"); await modal.waitFor({state: "hidden"});
         assert.equal(await reset.evaluate(button => document.activeElement === button), true);
         await page.getByRole("button", {name: "تنظیمات اتصال فنی", exact: true}).click();

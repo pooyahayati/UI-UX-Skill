@@ -1,3 +1,3 @@
 <?php
 // Maintained metadata for this no-build entry, not a fabricated generated build.
-return array('dependencies' => array('wp-components', 'wp-element'), 'version' => '0.2.0');
+return array('dependencies' => array('wp-components', 'wp-element'), 'version' => '0.2.1');

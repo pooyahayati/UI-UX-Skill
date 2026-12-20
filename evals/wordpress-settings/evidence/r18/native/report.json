@@ -1,0 +1,83 @@
+{
+  "producer": "693b89b910d5d3f6062301da5ee3f514e6c3de4659b2eece91ecc2881cdb4c8a",
+  "fixture": {
+    "app.js": "3f914f2fd1ee37873995c7fdce1bef01abe082d28935e9240ab1ca1781d7c964",
+    "discovery.js": "50239bf6836116e1984c30f940f0bc1b16a7f61d163a2266eab8e949fd656a33",
+    "fonts/OFL.txt": "e6f4ce7b6c830d5a25a4f8ac777c267cd7d3c180bc2a7150ca57cbb9b280c4b7",
+    "fonts/Vazirmatn-Bold.ttf": "f635fdbea28f265de395ba83b4b1570dcf2f58d13c65469e61903b1c2d2ae723",
+    "fonts/Vazirmatn-Regular.ttf": "b69fd4c680b8f3f225feabcc655a2c585d97627b8f5f5c0f9985e894069f3a56",
+    "index.asset.php": "6da7e26c56ba043507099a7ea209ed527bfc051f4760afe801c650a30ef98186",
+    "model.js": "4aef864ea6a34fa8482d97b710070bee6c79fce5b8f3aeeadb012e828ca48448",
+    "style.css": "04713285fecafb083e74737e62269d87a839ba91fa96a6fd4c0cbb79f4ef5bac",
+    "workspace.js": "dea3a370f16f14c0c332869919a0441e4230140fdfa1ddcbd982f6acc4e023d5",
+    "wps-specimen.php": "92e71f1e9df79c8d28d006683db775eb9e7a954c32024ede41f0b4c72631662a"
+  },
+  "cases": [
+    {
+      "host": "minimum",
+      "view": "simple",
+      "zoom": 2,
+      "width": 707,
+      "scale": 2,
+      "overflow": false,
+      "unobscured": true,
+      "file": "minimum-simple-browser.png",
+      "sha256": "5e937a0a0b1efdd446853b446966b300d14a9084e591434d2c7c24a236ad2ab5"
+    },
+    {
+      "host": "minimum",
+      "view": "discovery",
+      "zoom": 2,
+      "width": 707,
+      "scale": 2,
+      "overflow": false,
+      "unobscured": true,
+      "file": "minimum-discovery-browser.png",
+      "sha256": "1bf3f5de667f48b437da8056f5dadeaefe630a0f6ca22c701ca07afb8ca5ef2b"
+    },
+    {
+      "host": "minimum",
+      "view": "workspace",
+      "zoom": 2,
+      "width": 707,
+      "scale": 2,
+      "overflow": false,
+      "unobscured": true,
+      "file": "minimum-workspace-browser.png",
+      "sha256": "acb6b17d7a5af5c0f15d178abff4778bb34315730967b3d9918afe17b1f48d8a"
+    },
+    {
+      "host": "current",
+      "view": "simple",
+      "zoom": 2,
+      "width": 707,
+      "scale": 2,
+      "overflow": false,
+      "unobscured": true,
+      "file": "current-simple-browser.png",
+      "sha256": "5173d86ad2221e03b2e97c6d48a57612ae651d3f74566b24f0b920563c79c7ba"
+    },
+    {
+      "host": "current",
+      "view": "discovery",
+      "zoom": 2,
+      "width": 707,
+      "scale": 2,
+      "overflow": false,
+      "unobscured": true,
+      "file": "current-discovery-browser.png",
+      "sha256": "d07f7517ea47163f5072585ea364f3a4b83c7c071fb929b74ea15040c5bdcd19"
+    },
+    {
+      "host": "current",
+      "view": "workspace",
+      "zoom": 2,
+      "width": 707,
+      "scale": 2,
+      "overflow": false,
+      "unobscured": true,
+      "file": "current-workspace-browser.png",
+      "sha256": "bb67288363d9ec35952c212812f1a8371d5f2571d365a891480dd11400e32e44"
+    }
+  ]
+}

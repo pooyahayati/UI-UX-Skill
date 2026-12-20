@@ -32,6 +32,7 @@ class R13Evidence(unittest.TestCase):
                                         read("r16-fixture-delta.json"))
         from behavior_evaluation import snapshot
         from r17_source_binding import r17_predecessor, source_record
+        from r18_source_binding import runner_predecessor
         previous = r17_predecessor(snapshot(ROOT / "skills/ui-ux-skill"))
         behavior = {path: previous[path] for path in BEHAVIOR}
         for folder, filename, ids in (
@@ -40,7 +41,8 @@ class R13Evidence(unittest.TestCase):
             base = HERE / "evidence/r16" / folder
             name = f"run_{folder}.cjs"
             binding = source_record()["runner"][name]
-            self.assertEqual(hashlib.sha256(canonical_bytes(HERE / name)).hexdigest(), binding["sha256"])
+            actual_sha = hashlib.sha256(canonical_bytes(HERE / name)).hexdigest()
+            self.assertEqual(runner_predecessor(name, actual_sha), binding["sha256"])
             runner = binding["previous_sha256"]
             report = load_json(base / filename)
             def check(data):
@@ -67,7 +69,7 @@ class R13Evidence(unittest.TestCase):
         self.assertEqual([v["core"] for v in report["versions"]], ["7.1.3", "6.8"])
         self.assertTrue(all(v["active_plugins"] == ["wps-specimen/wps-specimen.php"] for v in report["versions"]))
         self.assertNotIn("behavior_hashes", report)
-        runner = hashlib.sha256(canonical_bytes(HERE / "run_browser.cjs")).hexdigest()
+        runner = runner_predecessor("run_browser.cjs", hashlib.sha256(canonical_bytes(HERE / "run_browser.cjs")).hexdigest())
         # This producer tests the plugin alone. Do not invent a guide binding.
         self.assertEqual(r12_runtime_errors(report, None, fixture, runner, R12_REGRESSION_IDS, historical=False), [])
         hashes = load_json(base / "captures.json")

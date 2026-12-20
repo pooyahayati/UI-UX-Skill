@@ -4,19 +4,21 @@
     const {TextControl, ToggleControl, SelectControl, Button, Notice, Modal, Spinner, PanelBody, SearchControl} = wp.components;
     const M = WPSModel, cfg = WPSConfig, fa = cfg.lang === "fa";
     const words = {
+        ...M.fieldLabels,
         longTitle: ["عنوانی که در ابتدای گزارش‌های هفتگی تیم نمایش داده می‌شود", "Title shown at the top of the team’s weekly reports"],
         deliveryHelp: ["با غیرفعال کردن ارسال، نشانی گیرنده حفظ می‌شود.", "Turning delivery off keeps the stored recipient address."],
         titleError: ["عنوانی بین ۱ تا ۸۰ نویسه وارد کنید.", "Enter a title between 1 and 80 characters."],
         heading: ["تنظیمات گزارش", "Report settings"], intro: ["عنوان گزارش و شیوهٔ ارسال را تنظیم کنید. هر بخش جداگانه ذخیره می‌شود.", "Set the report identity and delivery. Each section saves independently."],
         search: ["جست‌وجوی تنظیمات", "Search settings"], searchHelp: ["نام تنظیم یا عبارتی مثل «گیرنده» و «وب‌هوک» را بنویسید.", "Search a setting name or intent, such as recipient or webhook."],
+        denied: ["دسترسی شما به این تنظیمات لغو شد. برای بررسی دوبارهٔ دسترسی، صفحه را بازخوانی کنید.", "Access to these settings was revoked. Reload the page to check access again."],
         noResults: ["تنظیمی پیدا نشد. عبارت کوتاه‌تری بنویسید یا از بخش‌های زیر استفاده کنید.", "No setting found. Try a shorter phrase or use the sections below."],
         clearSearch: ["پاک کردن جست‌وجو", "Clear search"], sections: ["بخش‌های تنظیمات", "Settings sections"], results: ["نتیجه", "results"],
         synthetic: ["نمونهٔ آزمایشی با داده‌های ساختگی؛ به سرویس بیرونی متصل نمی‌شود.", "Synthetic test specimen; no external service is contacted."],
-        general: ["مشخصات گزارش", "Report identity"], title: ["عنوان گزارش", "Report title"], titleHelp: ["عنوانی کوتاه و مشخص، حداکثر ۸۰ نویسه.", "A clear title, up to 80 characters."],
-        delivery: ["ارسال گزارش", "Report delivery"], enabled: ["ارسال ایمیلی گزارش فعال باشد", "Enable email delivery"], email: ["نشانی ایمیل دریافت‌کنندهٔ گزارش‌های دوره‌ای", "Recipient email address for scheduled reports"],
+        general: ["مشخصات گزارش", "Report identity"], titleHelp: ["عنوانی کوتاه و مشخص، حداکثر ۸۰ نویسه.", "A clear title, up to 80 characters."],
+        delivery: ["ارسال گزارش", "Report delivery"],
         emailHelp: ["گزارش به این نشانی ارسال خواهد شد؛ در این نمونه هیچ ایمیلی ارسال نمی‌شود.", "Delivery uses this address; the specimen sends no email."], dependency: ["برای تغییر نشانی، ارسال ایمیلی را فعال کنید. نشانی ذخیره‌شده حذف نمی‌شود.", "Enable email delivery to edit the address. Its stored value is retained."],
-        advanced: ["تنظیمات اتصال فنی", "Technical connection settings"], endpoint: ["نشانی دریافت گزارش", "Report endpoint"], endpointHelp: ["نشانی امن با پیشوند HTTPS؛ این نمونه فقط مقدار را ذخیره می‌کند.", "An HTTPS URL; this specimen only stores the value."],
-        secretAction: ["مقدار حساس", "Credential action"], keep: ["حفظ مقدار ذخیره‌شده", "Keep stored value"], replace: ["جایگزینی مقدار", "Replace value"], remove: ["حذف مقدار حساس", "Remove credential"], secret: ["مقدار جایگزین", "Replacement credential"],
+        advanced: ["تنظیمات اتصال فنی", "Technical connection settings"], endpointHelp: ["نشانی امن با پیشوند HTTPS؛ این نمونه فقط مقدار را ذخیره می‌کند.", "An HTTPS URL; this specimen only stores the value."],
+        keep: ["حفظ مقدار ذخیره‌شده", "Keep stored value"], replace: ["جایگزینی مقدار", "Replace value"], remove: ["حذف مقدار حساس", "Remove credential"], secret: ["مقدار جایگزین", "Replacement credential"],
         configured: ["یک مقدار ذخیره شده است؛ این وضعیت به معنی اتصال موفق نیست.", "A value is stored; this does not confirm service health."], absent: ["مقداری ذخیره نشده است.", "No value is stored."],
         saveGeneral: ["ذخیرهٔ گزارش", "Save report"], saveDelivery: ["ذخیرهٔ ارسال", "Save delivery"], saveAdvanced: ["ذخیرهٔ فنی", "Save technical settings"],
         unsaved: ["تغییرات ذخیره‌نشده دارید.", "You have unsaved changes."], saved: ["مقادیر ارسال‌شده با تأیید سرور ذخیره شدند.", "Submitted values were confirmed saved by the server."],
@@ -66,14 +68,43 @@
         const discovery = cfg.variant === "discovery", simple = cfg.variant === "simple";
         const fromLocation = () => direct()?.group || ["general", "delivery", "advanced"].find(key => location.hash === "#wps-section-" + key) || "general";
         const [activeSection, setActiveSection] = useState(fromLocation), [query, setQuery] = useState("");
-        const [focusTarget, setFocusTarget] = useState(() => direct() ? "wps-" + direct().id : null);
+        const [focusRequest, requestFocus] = useState(() => direct() ? {id:"wps-" + direct().id} : null);
+        const fulfilled = useRef(null);
+        const setFocusTarget = id => requestFocus({id});
         const [server, setServer] = useState(null), [draft, setDraft] = useState(null), [status, setStatus] = useState("loading");
         const [busy, setBusy] = useState(false), [errors, setErrors] = useState({}), [fault, setFault] = useState("none");
         const [conflict, setConflict] = useState(null), [dialog, setDialog] = useState(null);
         const [resolutions, setResolutions] = useState({});
         const [advancedOpen, setAdvancedOpen] = useState(false);
         const [saveScope, setSaveScope] = useState(null);
+        const [rejections, setRejections] = useState({});
+        function clearRejection(section) {
+            setRejections(old => {
+                const next = {...old};
+                delete next[section];
+                return next;
+            });
+        }
         const draftRef = useRef(null), inFlight = useRef(false), pending = useRef(null);
+        const revoked = useRef(false);
+        const activity = useRef(0);
+        useEffect(() => {
+            const moved = () => { activity.current++; };
+            window.addEventListener("focusin", moved);
+            return () => window.removeEventListener("focusin", moved);
+        }, []);
+        function denyAccess() {
+            // All specimen settings share manage_options. A fresh authorized
+            // bootstrap is required to restore the directory and its commands.
+            revoked.current = true;
+            pending.current = null;
+            draftRef.current = null;
+            setDraft(null); setServer(null); setConflict(null); setResolutions({});
+            setDialog(null); setErrors({}); setRejections({}); setSaveScope(null);
+            setQuery(""); setAdvancedOpen(false); setStatus("denied");
+            setFocusTarget("wps-denied");
+            if (location.hash.startsWith("#wps-")) { history.replaceState(null, "", "#"); }
+        }
         const updateDraft = (value) => {
             const previous = draftRef.current;
             draftRef.current = value; setDraft(value);
@@ -87,10 +118,13 @@
             }))); }
         };
         const receiveConflict = (value) => { setConflict(value); setResolutions({}); setStatus("conflict"); };
-        const dirty = server && draft ? ["general", "delivery", "advanced"].some(s => M.dirty(draft, server, s)) : false;
+        const modified = server && draft ? ["general", "delivery", "advanced"].filter(s => M.dirty(draft, server, s)) : [];
+        const dirty = modified.length > 0;
         useEffect(() => {
             if (!discovery) { return; }
             const back = () => {
+                if (revoked.current) return;
+                activity.current++;
                 setActiveSection(fromLocation()); setQuery("");
                 setFocusTarget(direct() ? "wps-" + direct().id : "heading-" + fromLocation());
             };
@@ -98,29 +132,37 @@
             return () => window.removeEventListener("popstate", back);
         }, []);
         useEffect(() => {
-            if (!focusTarget || !draft) { return; }
+            if (!focusRequest || fulfilled.current === focusRequest || (!draft && !revoked.current)) return;
+            const focusTarget = focusRequest.id;
+            if (revoked.current && focusTarget !== "wps-denied") return;
             const destination = document.getElementById(focusTarget === "wps-email" && !draft.delivery.enabled ? "wps-email-dependency" : focusTarget);
             const target = focusTarget === "wps-enabled" ? destination?.querySelector("input[type=checkbox]") : destination;
-            if (target && !target.disabled) { target.focus(); target.scrollIntoView({block: "nearest"}); setFocusTarget(null); }
-        }, [focusTarget, activeSection, advancedOpen, draft]);
-        function navigate(group, field, replace = false) {
+            if (target && !target.disabled) {
+                // Claim synchronously, before focus events can schedule another render.
+                fulfilled.current = focusRequest;
+                target.focus(); target.scrollIntoView({block: "nearest"});
+            }
+        }, [focusRequest, activeSection, advancedOpen, draft]);
+        function navigate(group, field) {
+            if (revoked.current) return;
+            activity.current++;
             setActiveSection(group);
-            const entry = !replace && destinations.find(item => item.group === group && item.id === field);
+            const entry = destinations.find(item => item.group === group && item.id === field);
             const fragment = entry ? "#wps-field-" + entry.id : "#wps-section-" + group;
             if (discovery && location.hash !== fragment) {
-                history[replace ? "replaceState" : "pushState"](null, "", fragment);
+                history.pushState(null, "", fragment);
             }
             if (group === "advanced") { setAdvancedOpen(true); }
             setFocusTarget(field ? (field === "email" && !draftRef.current.delivery.enabled ? "wps-email-dependency" : "wps-" + field) : "heading-" + group);
             setQuery("");
         }
         useEffect(() => {
-            const guard = (event) => { if (dirty || status === "unknown") { event.preventDefault(); event.returnValue = ""; } };
+            const guard = (event) => { if (dirty || status === "unknown" || status === "saving") { event.preventDefault(); event.returnValue = ""; } };
             window.addEventListener("beforeunload", guard);
             return () => window.removeEventListener("beforeunload", guard);
         }, [dirty, status]);
         async function load(initial = false) {
-            if (inFlight.current) { return; }
+            if (revoked.current || inFlight.current) { return; }
             inFlight.current = true; setBusy(true);
             if (!server) { setStatus("loading"); }
             try {
@@ -131,11 +173,16 @@
                         setServer(current); pending.current = null; setStatus("saved");
                     } else { receiveConflict(current); }
                 } else { setServer(current); updateDraft(M.draftFrom(current)); setStatus("ready"); }
-            } catch (_) { setStatus(server ? "unknown" : "load-error"); }
+            } catch (error) {
+                if (error.detail?.code === "denied") denyAccess();
+                else setStatus(server ? "unknown" : "load-error");
+            }
             finally { inFlight.current = false; setBusy(false); }
         }
         useEffect(() => { load(true); }, []);
         function edit(section, key, value) {
+            if (revoked.current) return;
+            activity.current++;
             if (status === "saved" && section === saveScope) { setStatus("ready"); }
             const next = {...draftRef.current[section], [key]: value};
             if (key === "credentialAction" && value !== "replace") { next.credential = ""; }
@@ -143,7 +190,8 @@
             setResolutions({});
         }
         async function submit(section, reset = false) {
-            if (inFlight.current || !server || status === "unknown" || conflict) { return; }
+            if (revoked.current || inFlight.current || !server || status === "unknown" || conflict) { return; }
+            const atSubmit = activity.current;
             const uiValues = M.copy(draftRef.current[section]);
             // Only active fields cross the wire. Retain the snapshot locally for late replies.
             const values = reset ? {} : M.copy(uiValues);
@@ -152,7 +200,7 @@
             if (section === "advanced" && values.credentialAction !== "replace") { delete values.credential; }
             const payload = {operation: reset ? "reset" : "save", section, values, revision: server.revision,
                 requestId: crypto.randomUUID(), fault};
-            const sent = {section, uiValues, requestId: payload.requestId};
+            const sent = {section, uiValues, sentKeys: Object.keys(values), reset, requestId: payload.requestId};
             // Every field key belongs to one section in this specimen. A request
             // may replace only that section's errors, never another draft's.
             const sectionErrors = (old, fields = {}) => {
@@ -160,6 +208,7 @@
                 Object.keys(uiValues).forEach(key => { delete next[key]; });
                 return {...next, ...fields};
             };
+            clearRejection(section);
             inFlight.current = true; setBusy(true); setSaveScope(section); setStatus("saving"); setDialog(null);
             try {
                 const reply = await request(payload);
@@ -167,8 +216,9 @@
                 setErrors(old => sectionErrors(old));
             } catch (error) {
                 const detail = error.detail || {};
-                if (detail.code === "conflict") { receiveConflict(detail.current); }
-                else if (["validation", "rejected", "denied", "nonce", "invalid_fields", "invalid_values", "invalid_request", "save_failed"].includes(detail.code)) {
+                if (detail.code === "denied") { denyAccess(); }
+                else if (detail.code === "conflict") { receiveConflict(detail.current); }
+                else if (["validation", "rejected", "nonce", "invalid_fields", "invalid_values", "invalid_request", "save_failed"].includes(detail.code)) {
                     const fields = {...(detail.fields || {})};
                     // Late validation describes the submitted value, not edits
                     // made while awaiting the response. Ignore foreign keys too.
@@ -179,13 +229,16 @@
                     if (draftRef.current.advanced.credentialAction !== "replace") { delete fields.credential; }
                     if (!draftRef.current.delivery.enabled) { delete fields.email; }
                     setStatus("rejected");
+                    setRejections(old => ({...old, [section]: true}));
                     // Permission/nonce/transport rejection is not revalidation.
                     setErrors(old => detail.code === "validation" ? sectionErrors(old, fields) : old);
                     const field = Object.keys(fields)[0];
-                    if (["endpoint", "credential"].includes(field)) { setAdvancedOpen(true); }
-                    if (discovery && field) {
-                        navigate(section, field, true);
-                    } else if (field) { setTimeout(() => document.getElementById("wps-" + field)?.focus(), 0); }
+                    // The linked error survives navigation. Only focus automatically
+                    // while the user is still waiting at the original submission.
+                    if (field && activity.current === atSubmit) {
+                        if (["endpoint", "credential"].includes(field)) { setAdvancedOpen(true); }
+                        setFocusTarget("wps-" + field);
+                    }
                 } else { pending.current = sent; setStatus("unknown"); }
             } finally { inFlight.current = false; setBusy(false); }
         }
@@ -197,11 +250,11 @@
             help: errors[key] ? (key === "title" ? t("titleError") : t("invalid") + " " + t(help)) : t(help), value: draft[section][key], onChange: value => edit(section, key, value),
             "aria-invalid": errors[key] ? "true" : undefined, ...extra});
         const save = (section, key) => button(key, () => submit(section), {variant: "primary", disabled: busy || !M.dirty(draft, server, section) || status === "unknown" || !!conflict});
-        const notice = (key, severity = "info") => {
-            const label = saveScope && ["saved", "saving", "rejected", "unknown"].includes(key) ? t(saveScope) + " · " + t(key) : t(key);
+        const notice = (key, severity = "info", scope = saveScope) => {
+            const label = scope && ["saved", "saving", "rejected", "unknown"].includes(key) ? t(scope) + " · " + t(key) : t(key);
             const marks = {saved:"✓", rejected:"!", unknown:"?", saving:"…"};
             const mark = cfg.icons === "unavailable" ? null : marks[key];
-            return h(Notice, {key, status: severity, isDismissible: false, className: "wps-status"},
+            return h(Notice, {key: key + "-" + scope, status: severity, isDismissible: false, className: "wps-status"},
                 h("span", {role:severity === "error" ? "alert" : "status"},
                     mark ? h("span", {className:"wps-mark", "aria-hidden":true}, mark) : null, label));
         };
@@ -209,6 +262,9 @@
             h("h2", {id: "heading-" + key, tabIndex: -1}, t(key)), h("div", {className: "wps-fields"}, ...children));
         root.dataset.state = status;
         root.dataset.variant = cfg.variant;
+        if (status === "denied") {
+            return h("div", {role:"alert", id:"wps-denied", tabIndex:-1}, t("denied"));
+        }
         if (!draft) { return h("div", null, h("h1", null, t("heading")), notice(status === "load-error" ? "loadFailed" : "loading", status === "load-error" ? "error" : "info"),
             status === "load-error" ? button("retry", () => load(false), {disabled: busy}) : h(Spinner)); }
         const review = conflict ? M.reconcile(draft, server, conflict, resolutions) : null;
@@ -229,19 +285,25 @@
             nodes.push(h("div", {key: "search", className: "wps-search", onKeyDown: event => {
                 if (event.key === "Escape") { setQuery(""); document.getElementById("wps-search")?.focus(); }
             }}, h("label", {id: "wps-search-label", htmlFor: "wps-search", className: "wps-search-label"}, t("search")),
-                h(SearchControl, {id: "wps-search", __nextHasNoMarginBottom: true, label: t("search"), "aria-labelledby": "wps-search-label", value: query, onChange: setQuery, "aria-describedby": "wps-search-help"}),
+                h(SearchControl, {id: "wps-search", __nextHasNoMarginBottom: true, label: t("search"), "aria-labelledby": "wps-search-label", value: query,
+                    onChange: value => { activity.current++; setQuery(value); }, "aria-describedby": "wps-search-help"}),
                 h("p", {id: "wps-search-help", className: "wps-help"}, t("searchHelp")),
                 query ? h("div", {className: "wps-search-results"},
                     h("p", {role: "status"}, results.length ? new Intl.NumberFormat(fa ? "fa" : "en").format(results.length) + " " + t("results") : t("noResults")),
                     h("ul", null, ...results.map(item => h("li", {key: item.id}, h(Button, {variant: "link", onClick: () => navigate(item.group, item.id)}, item.label), h("span", {className: "wps-help"}, item.help)))),
                     button("clearSearch", () => { setQuery(""); document.getElementById("wps-search")?.focus(); })) : null));
             nodes.push(h("nav", {key: "nav", className: "wps-section-nav", "aria-label": t("sections")}, ...["general", "delivery", "advanced"].map(key =>
-                h(Button, {key, variant: activeSection === key ? "primary" : "secondary", "aria-current": activeSection === key ? "page" : undefined, onClick: () => navigate(key)}, t(key)))));
+                h(Button, {key, variant: activeSection === key ? "primary" : "secondary", "aria-current": activeSection === key ? "page" : undefined,
+                    "aria-describedby": modified.includes(key) ? "wps-dirty-" + key : undefined, onClick: () => navigate(key)}, t(key)))));
         }
         if (status === "saving") { nodes.push(notice("saving")); }
         if (status === "saved") { nodes.push(notice("saved", "success")); }
-        if (status === "rejected") { nodes.push(notice("rejected", "error")); }
-        if (discovery && Object.keys(errors).length) {
+        for (const scope of Object.keys(rejections)) {
+            if (modified.includes(scope) || (status === "rejected" && scope === saveScope)) {
+                nodes.push(notice("rejected", "error", scope));
+            }
+        }
+        if (Object.keys(errors).length) {
             const errorDestinations = {title: ["general", "title"], enabled: ["delivery", "enabled"], email: ["delivery", "email"], endpoint: ["advanced", "endpoint"], credential: ["advanced", "secret"]};
             nodes.push(h("ul", {key: "field-errors", className: "wps-field-errors", "aria-label": fa ? "تنظیمات نیازمند اصلاح" : "Settings needing correction"},
                 ...Object.keys(errors).filter(key => errorDestinations[key]).map(key => h("li", {key},
@@ -251,7 +313,11 @@
         if (status === "unknown") { nodes.push(notice("unknown", "warning"), button("reconcile", () => load(false), {disabled: busy})); }
         if (conflict) { nodes.push(notice("conflict", "warning"), h("div", {className: "wps-actions"}, button("reviewCurrent", () => setDialog("conflict")),
             button("keepEdits", adoptConflict, {disabled: busy || review.conflicts.length > 0}))); }
-        if (dirty) { nodes.push(h("p", {key: "unsaved", className: "wps-unsaved", role: "status"}, t("unsaved"))); }
+        if (dirty) {
+            nodes.push(h("p", {key: "unsaved", className: "wps-unsaved", role: "status"}, t("unsaved"), " ",
+                ...modified.map((scope, index) => h("span", {key:scope, id:"wps-dirty-" + scope},
+                    (index ? " · " : "") + t(scope) + (rejections[scope] ? (fa ? " (ذخیره نشد)" : " (save failed)") : "")))));
+        }
         // ToggleControl owns its generated input/label pair; a custom input id
         // breaks that pair on supported hosts. Keep our destination on a wrapper.
         const toggle = h("div", {id: "wps-enabled"}, h(ToggleControl, {help: simple ? t("deliveryHelp") : undefined, __nextHasNoMarginBottom: true, label: t("enabled"), checked: draft.delivery.enabled, onChange: value => edit("delivery", "enabled", value)}));
@@ -267,7 +333,8 @@
                 h("div", {className: "wps-actions"}, save("delivery", "saveDelivery"), button("reset", () => setDialog("reset"), {disabled: busy || !!conflict || status === "unknown"}))]));
             nodes.push(h("section", {key: "technical", className: "wps-section", hidden: discovery && activeSection !== "advanced"},
                 discovery ? h("h2", {id: "heading-advanced", tabIndex: -1}, t("advanced")) : null,
-                h(discovery ? "div" : PanelBody, discovery ? {} : {title: t("advanced"), opened: advancedOpen, onToggle: setAdvancedOpen},
+                h(discovery ? "div" : PanelBody, discovery ? {} : {title: t("advanced"), opened: advancedOpen,
+                    onToggle: value => { activity.current++; setAdvancedOpen(value); }},
                 h("div", {className: "wps-fields"}, input("advanced", "endpoint", "endpoint", "endpointHelp", {className: "wps-technical"}),
                     discovery ? h("details", {className: "wps-address-help"},
                         h("summary", null, fa ? "این نشانی چه کاربردی دارد؟" : "How is this address used?"),

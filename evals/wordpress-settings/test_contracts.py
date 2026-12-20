@@ -127,7 +127,7 @@ def active_source_baseline():
     sys.path.insert(0, str(ROOT / "scripts"))
     from r13_source_binding import r13_predecessor
     r13_predecessor()  # Verify exact full source scope before updating protected expectations.
-    for series in ("r13", "r14", "r17"):
+    for series in ("r13", "r14", "r17", "r18"):
         delta = load_json(ROOT / f"evals/{series}-source.json")
         for name, binding in delta["changes"].items():
             key = "skills/ui-ux-skill/" + name
@@ -224,15 +224,24 @@ def r12_successor(behavior_parent, fixture_parent, delta):
     return tuple(updated)
 
 
-def supported_host_errors(report, expected_surfaces):
+def supported_host_errors(report, expected_surfaces, *, admin_matrix=False):
     errors = []
-    compose = (ROOT / "evals/fixtures/wordpress-settings/compose.yaml").read_text(encoding="utf-8")
+    directory = ROOT / "evals/fixtures/wordpress-settings"
+    compose = (directory / "compose.yaml").read_text(encoding="utf-8")
     hosts = {}
     for service in ("current", "minimum"):
         block = re.search(rf"^  {service}:\n(.*?)(?=^  [a-z]|^volumes:)", compose, re.M | re.S).group(1)
         hosts[service] = (re.search(r'WPS_CORE_VERSION: "([^"]+)"', block).group(1),
                           re.search(r'WPS_SITE_URL: "([^"]+)"', block).group(1),
                           re.search(r'image: wordpress:php([0-9.]+)-', block).group(1))
+    if admin_matrix:
+        # Only the admin comparison uses the override. Retained runs must
+        # continue to match the original regression host exactly.
+        overlay = (directory / "compose.r17.yaml").read_text(encoding="utf-8")
+        version = re.search(r'^  current:\n    environment:\n      WPS_CORE_VERSION: "([^"]+)"$', overlay, re.M)
+        if not version:
+            return ["Missing admin comparison host declaration"]
+        hosts["current"] = (version.group(1), *hosts["current"][1:])
     compatibility = report.get("compatibility")
     if (not isinstance(compatibility, list) or len(compatibility) != len(expected_surfaces)
             or any(not isinstance(row, dict) for row in compatibility)
@@ -288,13 +297,13 @@ def persian_capture_errors(row, *, historical):
     return []
 
 
-def discovery_metadata_errors(report, *, historical=True):
+def discovery_metadata_errors(report, *, historical=True, admin_matrix=False):
     """Full discovery producer contract, not a requirement on legacy runners."""
     errors = []
     if (report.get("complete") is not True or report.get("scope") != "full R12 discovery and workspace"
             or report.get("omitted_observations") != []):
         errors.append("Full discovery needs complete scope and no omitted observations")
-    errors.extend(supported_host_errors(report, {("current", "en"), ("minimum", "en")}))
+    errors.extend(supported_host_errors(report, {("current", "en"), ("minimum", "en")}, admin_matrix=admin_matrix))
     # State names are tied to actual producer capture destinations. General
     # ready-state alone cannot distinguish default, recipient and detail views.
     matrix = {}
@@ -325,13 +334,13 @@ def discovery_metadata_errors(report, *, historical=True):
     return errors
 
 
-def validation_metadata_errors(report, *, historical=True):
+def validation_metadata_errors(report, *, historical=True, admin_matrix=False):
     errors = []
     if (report.get("complete") is not True or report.get("scope") != "R13 section and submitted-value error ownership"
             or report.get("omitted_observations") != []):
         errors.append("Full R13 validation needs complete scope and no omitted observations")
     cells = {("current", "en", 1440), ("minimum", "en", 390), ("current", "fa", 390)}
-    errors.extend(supported_host_errors(report, {(s, l) for s, l, _ in cells}))
+    errors.extend(supported_host_errors(report, {(s, l) for s, l, _ in cells}, admin_matrix=admin_matrix))
     captures = report.get("captures")
     if not isinstance(captures, list) or len(captures) != 3 or any(not isinstance(row, dict) for row in captures):
         return errors + ["R13 validation capture matrix missing or malformed"]
@@ -392,7 +401,7 @@ def legacy_viewport_errors(rows, *, historical=True):
     return errors
 
 
-def r12_runtime_errors(report, behavior, fixture, runner_sha256, expected_ids, *, historical=True):
+def r12_runtime_errors(report, behavior, fixture, runner_sha256, expected_ids, *, historical=True, admin_matrix=False):
     """Check fresh runtime evidence against the exact successor and runner."""
     errors = []
     try:
@@ -430,9 +439,9 @@ def r12_runtime_errors(report, behavior, fixture, runner_sha256, expected_ids, *
     if any(row.get("method") != "real-admin-browser" for row in rows):
         errors.append("Runtime observation method must be real-admin-browser")
     if expected_ids == R12_DISCOVERY_IDS:
-        errors.extend(discovery_metadata_errors(report, historical=historical))
+        errors.extend(discovery_metadata_errors(report, historical=historical, admin_matrix=admin_matrix))
     elif expected_ids == R13_VALIDATION_IDS:
-        errors.extend(validation_metadata_errors(report, historical=historical))
+        errors.extend(validation_metadata_errors(report, historical=historical, admin_matrix=admin_matrix))
     elif expected_ids == R12_REGRESSION_IDS:
         errors.extend(legacy_viewport_errors(rows, historical=historical))
     return errors
@@ -655,6 +664,8 @@ class WPSContracts(unittest.TestCase):
         actual = {p.relative_to(fixture).as_posix(): hashlib.sha256(p.read_bytes() if p.suffix == ".ttf" else canonical_bytes(p)).hexdigest() for p in fixture.rglob("*") if p.is_file()}
         from r17_source_binding import source_record
         from release_version_binding import tree_digest
+        from r18_source_binding import fixture_predecessor
+        actual = fixture_predecessor(actual)
         binding = source_record()["fixture"]
         self.assertEqual(tree_digest(expected_fixture), binding["before"])
         self.assertEqual(tree_digest(actual), binding["after"])
