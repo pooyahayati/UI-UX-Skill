@@ -13,6 +13,7 @@ from r17_prompts import advise, classify, response_format
 from release_version_binding import content_digest, tree_digest
 from validate_eval_result import validate_result
 from r17_source_binding import GUIDES, PARENT, r17_predecessor, source_record
+from r17_release_binding import r17_release_predecessor
 
 DATA = HERE / "evidence/r17"
 HOSTS = {"current": "7.2", "minimum": "6.8"}
@@ -88,7 +89,7 @@ class R17Evidence(unittest.TestCase):
     def setUpClass(cls):
         cls.before = load_json(DATA / "before/report.json")
         cls.after = load_json(DATA / "after/report.json")
-        cls.files = snapshot(ROOT / "skills/ui-ux-skill")
+        cls.files = r17_release_predecessor(snapshot(ROOT / "skills/ui-ux-skill"))
 
     def test_exact_record_and_candidate(self):
         index = {p.relative_to(DATA).as_posix(): content_digest(load_json(p)) if p.suffix == ".json" else sha(p)

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "scope": "r17-release-version-only",
+  "normalization": "git-lf",
+  "decision": "docs/releases/3.8.0.md#authority",
+  "recorded_version": "3.7.2",
+  "release_version": "3.8.0",
+  "version_change": {
+    "path": "VERSION",
+    "previous_sha256": "c6985d515b3473f1ea6ec6306d74ea3cb913b64740172689a8e2b1edde3ec9fc",
+    "sha256": "88206afd2d9b56ca71466c85d1ed1421b1db0e78fa00072697918fb8a9ac54ef"
+  },
+  "candidate_before_sha256": "1a809b3bb165c50e624efc65a44fb3a00dcde8489defdb50a5899f26192b5adc",
+  "candidate_after_sha256": "3cb872aee6d321d9f5f5d1b448f5bdc1aac53452508d3218cae80e9f62015808",
+  "records": {
+    "evals/r17-source.json": "1a1929cf32aea622d2863268c33bca8d7139d7290b27c367ff590950e0ab80ea",
+    "evals/wordpress-settings/R17_CASES.json": "8ed2a68f3847e494cfaf5498b09110642c95ab0cc4f61bd40647ac111e00da28",
+    "evals/wordpress-settings/r17-behavior.json": "77620047553124f60cdb57e6b46c81c7d8ac70c88eb4b10ea59e6a00b2411a0c",
+    "evals/wordpress-settings/r17-local-diagnostic.json": "f8a399ad92acf62a1814c4177d76d9316150ba2306bc4e8316416d28d3dba38a",
+    "evals/wordpress-settings/evidence/r17/after/report.json": "cc3d3b253eb1f24119d804190e3935e458a51bbe16988e217894b62eb436af12",
+    "evals/wordpress-settings/evidence/r17/before/report.json": "81a8ba82f56f80ed8ff67bf712271639e51ff9a70b0ede141edc3054a2c110cd",
+    "evals/wordpress-settings/evidence/r17/browser/browser-results.json": "45b5e23578e77af30ecaaf7189317c60fada1a02bb2a47795a986644976604a5",
+    "evals/wordpress-settings/evidence/r17/checks.json": "d3b84f1f5fe4b6d4a341831f3aab941621151f4012943781cb43c8dc0298895e",
+    "evals/wordpress-settings/evidence/r17/discovery/r12-browser-results.json": "3af2353bedacd4d74071da058eb851fe9d14ff9076cefbf49edd89b77d1d82a8",
+    "evals/wordpress-settings/evidence/r17/native/report.json": "3d556cd52418754bc4ea1bf1a66d6e4355d0302c899b67d99fdd6b5c4fb116e4",
+    "evals/wordpress-settings/evidence/r17/packages.json": "1d1eb8437e517e26af15d7ff869c0c36e2d618de918b7b94f74d92c40c12cd9f",
+    "evals/wordpress-settings/evidence/r17/persian-tasks.json": "a241b66723a140c87b0322780e7c95ce0c9d2227a92f55fb8c7ff942307928f3",
+    "evals/wordpress-settings/evidence/r17/validation/r13-validation-results.json": "57cb3d081540cc4818022a03c683fb03fdea4deae6722756d84cfd4ca20563c5"
+  },
+  "notes": "Only VERSION changes after the three R17 guide updates. The pre-release archives, observations, independent responses and failed limited-context diagnostic retain their original scope."
+}

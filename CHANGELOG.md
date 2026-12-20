@@ -2,6 +2,13 @@
 
 User-facing release summary. Full technical and partial development notes remain in the [dated archive](docs/archive/CHANGELOG-2026-10-06.md). Current progress and acceptance evidence live in the [roadmap](ROADMAP.md), not historical pending notes.
 
+## [3.8.0] - 2026-12-20
+
+- Add a WordPress Admin Design System for plugin-owned settings, discovery and operational pages. Keep existing WordPress components, permissions and save boundaries.
+- Guide users from search, direct links and available commands to the same accessible field. Support Persian spelling variants and preserve drafts.
+- Restore filters, pagination and focus after inspecting a record. Distinguish form feedback from background job progress and respect reduced motion.
+- Document [rendered examples and verification](docs/R17_EXECUTION.md) on two WordPress versions. The Skill ships without the test plugin or additional runtime dependencies.
+
 ## [3.7.2] - 2026-12-13
 
 - Isolate evaluator inputs for all 114 cases. Exclude reviewer notes and alternate images from missing-reference cases.

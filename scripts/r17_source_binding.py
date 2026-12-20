@@ -3,7 +3,7 @@ from pathlib import Path
 
 from evidence_json import load_json
 from r16_release_binding import AFTER as PARENT
-from release_version_binding import content_digest, tree_digest
+from release_version_binding import content_digest, tree_digest, version_digest
 
 ROOT = Path(__file__).resolve().parents[1]
 BINDING = "evals/r17-source.json"
@@ -22,6 +22,9 @@ def source_record(root=ROOT):
 
 def r17_predecessor(actual, *, root=ROOT):
     """Match the full candidate before projecting any path back to R16."""
+    if isinstance(actual, dict) and actual.get("VERSION") == version_digest("3.8.0"):
+        from r17_release_binding import r17_release_predecessor
+        actual = r17_release_predecessor(actual, root=root)
     record = source_record(root)
     if not isinstance(actual, dict) or tree_digest(actual) != record["candidate_sha256"]:
         raise ValueError("R17 candidate inventory or content changed")

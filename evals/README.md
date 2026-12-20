@@ -86,6 +86,12 @@ The [3.7.2 release record](r16-release-version.json) binds the portable tree to
 the [3.7.1 record](r15-release-version.json) and the separate icon and WordPress
 runs. Only the portable VERSION changes. No model evaluation was repeated.
 
+The [R17 source record](r17-source.json) binds the three WordPress guide changes
+to 3.7.2. The [3.8.0 release record](r17-release-version.json) checks the
+subsequent version change, the complete portable tree and the retained
+[WordPress observations](../docs/R17_EXECUTION.md#r177). The 114 default
+cases are unchanged. Historical records retain their original scope.
+
 ## Inputs versus examples
 
 [cases.json](cases.json) is the current case/fixture inventory. Raw fixtures intentionally contain problems; do not alter them during evaluation. Prepare a disposable copy and obey each case's named input/phase records.

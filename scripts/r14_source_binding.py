@@ -1,7 +1,7 @@
 """Exact R14 source succession and narrowly retained R13 VERSION compatibility."""
 from evidence_json import load_json
 from behavior_evaluation import ROOT, canonical, digest, snapshot, tree_digest
-from release_version_binding import content_digest, version_digest
+from release_version_binding import R14_VERSION_DIGESTS, content_digest, version_digest
 
 PARENT = "e35cec2a8c25de1fd56800efb7f95bb724685abab1d9794519710b7e2a555f8c"
 CRITIQUE = {"references/existing-product-audit.md", "references/visual-regression.md"}
@@ -20,7 +20,7 @@ def r14_predecessor(actual=None, binding=None, *, root=ROOT):
     """Verify the entire descendant and expose the exact released 3.6.1 tree."""
     if actual is None:
         actual = snapshot(root / "skills/ui-ux-skill")
-    if actual.get("VERSION") in {version_digest("3.7.0"), version_digest("3.7.1"), version_digest("3.7.2")}:
+    if actual.get("VERSION") in R14_VERSION_DIGESTS:
         from r14_release_binding import r14_release_predecessor
         actual = r14_release_predecessor(actual, root=root)
     if binding is None:

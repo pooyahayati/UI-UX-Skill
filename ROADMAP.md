@@ -8,7 +8,7 @@ The live work queue is below. Completed work is summarized in [history](#complet
 | --- | --- |
 | Updated | 2026-12-20 |
 | Released baseline | [v3.7.2](https://github.com/pooyahayati/UI-UX-Skill/releases/tag/v3.7.2) with public assets and managed local installation verified 2026-12-13 |
-| Current workstream | R17 WordPress Admin Design System · local implementation and verification complete |
+| Current workstream | R17 WordPress Admin Design System · implementation complete, preparing 3.8.0 |
 | Acceptance | [R17 criteria and verification](docs/R17_WORDPRESS_ADMIN_DESIGN_SYSTEM.md) for three plugin-owned page patterns |
 | Completed R17 packages | 7 of 7 |
 | Active R17 package | None |
@@ -42,7 +42,7 @@ The live work queue is below. Completed work is summarized in [history](#complet
 | Next WPS package | None |
 | Execution authority | Earlier decisions cover their recorded work only. See [WPS](evals/wordpress-settings/EXECUTION.md) and the separate authority entries above. |
 | Accountable role | Engineering lead / maintainer; one implementation writer |
-| Delivery | [3.7.2 delivery](docs/releases/3.7.2.md) complete. R17 delivery requires separate authority. |
+| Delivery | [3.8.0 authorized for merge, release and managed local update](docs/releases/3.8.0.md#authority) |
 
 ## R17 WordPress Admin Design System
 

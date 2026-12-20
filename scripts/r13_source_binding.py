@@ -1,7 +1,7 @@
 """Bounded R13 source succession; historical acceptance is never current evidence."""
 import json
 from behavior_evaluation import ROOT, canonical, digest, snapshot, tree_digest
-from release_version_binding import version_digest
+from release_version_binding import R14_VERSION_DIGESTS, version_digest
 
 ROUTING = {"references/products/wordpress-plugin.md", "references/products/wordpress/components.md"}
 THEME = {"SKILL.md", "references/design-foundation-workflow.md", "references/design-handbook.md",
@@ -13,7 +13,7 @@ THEME = {"SKILL.md", "references/design-foundation-workflow.md", "references/des
 def r13_predecessor(actual=None, binding=None):
     """Verify every current file, then expose the exact released historical view."""
     if actual is None: actual = snapshot(ROOT / "skills/ui-ux-skill")
-    if actual.get("VERSION") in {version_digest("3.7.0"), version_digest("3.7.1"), version_digest("3.7.2")}:
+    if actual.get("VERSION") in R14_VERSION_DIGESTS:
         from r14_source_binding import r14_predecessor
         actual = r14_predecessor(actual)
     if actual.get("VERSION") == version_digest("3.6.1"):

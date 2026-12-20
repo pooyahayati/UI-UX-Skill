@@ -5,7 +5,8 @@
 On 2026-12-20 the owner requested R17.1 through R17.7 in order, including tests
 and a report after each stage. This supersedes [planning only](R17_WORDPRESS_ADMIN_DESIGN_SYSTEM.md#authority)
 for local Skill changes, synthetic fixtures, verification and evidence. It
-does not authorize publishing, installing, merging or approving a product UI.
+did not include delivery or product UI approval. The subsequent
+[3.8.0 decision](releases/3.8.0.md#authority) extends the scope to delivery.
 The [roadmap](../ROADMAP.md#r17-wordpress-admin-design-system) owns progress.
 
 ## Comparison protocol
@@ -215,5 +216,6 @@ in total. Evaluation material stays outside both.
 The [evidence suite](../evals/wordpress-settings/test_r17_evidence.py) and
 the local workflow checks passed. Four symlink tests skipped by Windows
 error 1314 passed in an offline Linux container. Windows-specific path and
-junction tests passed on Windows. The version remains 3.7.2 for local
-verification. Delivery and installation are separate decisions.
+junction tests passed on Windows. These observations used the R17 candidate
+with 3.7.2 metadata. The [release record](releases/3.8.0.md) covers the
+subsequent version change and delivery checks.
