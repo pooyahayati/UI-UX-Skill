@@ -184,6 +184,11 @@ def validate_current_roadmap(roadmap: str) -> list[str]:
         "R16", [f"R16.{i}" for i in range(1, 8)], r"R16\.\d+",
         "Owner instruction to implement R16.1", "R16 execution authority",
         authority_target="docs/R16_EXECUTION.md#authority"))
+    errors.extend(validate_ordered_packages(
+        section(roadmap, "R17 WordPress Admin Design System"), summary,
+        "R17", [f"R17.{i}" for i in range(1, 8)], r"R17\.\d+",
+        "Owner instruction to implement R17.1", "R17 execution authority",
+        authority_target="docs/R17_EXECUTION.md#authority"))
     if not summary.get("Accountable role"):
         errors.append("WPS accountable role must be recorded")
     history = section(roadmap, "Completed history")

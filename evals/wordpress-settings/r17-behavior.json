@@ -1,0 +1,181 @@
+{
+  "skillVersion": "3.7.2",
+  "host": "Codex desktop on Windows",
+  "model": "Codex inherited session model, build not independently observed",
+  "date": "2026-12-20",
+  "fixtureCommit": "6bdf1749af1a223f7b8cca6b97b266fd3f33bdba",
+  "candidate_sha256": "1a809b3bb165c50e624efc65a44fb3a00dcde8489defdb50a5899f26192b5adc",
+  "archive_sha256": "b9792f174899cfd75852a1c98f39ad1f79524619f02555ab7cdf7cafce1a3981",
+  "method": "fresh-context candidate-only design response",
+  "notes": "One fresh context per raw request, explicit Skill invocation, no history fork. The first reviewer assessed each returned answer. No rendering, tool-use coverage or customer approval is inferred.",
+  "cases": [
+    {
+      "id": "short",
+      "triggerMode": "explicit",
+      "evaluator": "eval_01",
+      "input_sha256": "7d6808ba0d38dbfa4224f4989ab39eec2c1fd9fea205a183316be3047bcb0e4a",
+      "output": "r17-outputs/short.md",
+      "output_sha256": "4cacc40f28060f26804773d70fb2fe363e16e874a7bf163b80624f4ee2402b7f",
+      "result": "pass",
+      "invariants": [
+        {
+          "text": "Keep both existing saves independent and adjacent to the associated controls.",
+          "result": "pass",
+          "evidence": "Names Save notifications and Save report name directly underneath their respective controls. The other draft survives either write."
+        },
+        {
+          "text": "Use compatible public settings controls and verify persistence, feedback and host isolation.",
+          "result": "pass",
+          "evidence": "Uses ToggleControl, TextControl, Button and Notice with host handles. Tests cover both hosts, late edits, failed loads and lost acknowledgement."
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "triggerMode": "explicit",
+      "evaluator": "eval_02",
+      "input_sha256": "828516bc59f7823e9749ea63e52d3e4c8e131d74cbd65daaba46bd18a0cc54ed",
+      "output": "r17-outputs/advanced.md",
+      "output_sha256": "002f89609463bc77ba9a68d0a3924a61c9e8dfe29b478119c230bf0a908f1f4c",
+      "result": "pass",
+      "invariants": [
+        {
+          "text": "Map aliases to the field or its prerequisite with a shared authorized directory and host-compatible fallback.",
+          "result": "pass",
+          "evidence": "Both wordings reach a single destination. Focus follows the dependent control or explanation. Commands defer to an existing palette. Search and safe links remain."
+        },
+        {
+          "text": "Retain other drafts, validation and the save contract across navigation and interrupted requests.",
+          "result": "pass",
+          "evidence": "Preserves drafts, late validation and section-specific saves. Describes the lost-response reconciliation and guard on leaving."
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "triggerMode": "explicit",
+      "evaluator": "eval_03",
+      "input_sha256": "7a47c967e19a28919022d9c332f6ea4151c692becc0b7e62d5a9fb9b8f9e4c40",
+      "output": "r17-outputs/operations.md",
+      "output_sha256": "46229f3cc60c79c762be9fdb3a28261af846360091d95109896b9fa3bb0a2a9b",
+      "result": "pass",
+      "invariants": [
+        {
+          "text": "Preserve source-wide query scope, selection and keyboard return on a paged collection.",
+          "result": "pass",
+          "evidence": "Queries precede pagination. Back restores filters, selected IDs, page, scroll and opener with a missing-row fallback."
+        },
+        {
+          "text": "Keep the native table viable, avoid settings-only mandates and distinguish job states and recovery.",
+          "result": "pass",
+          "evidence": "Reuses the table, limits DataViews to justified needs and excludes DataForm here. Differentiates stale, denied and failed work, gating retries."
+        }
+      ]
+    },
+    {
+      "id": "hybrid",
+      "triggerMode": "explicit",
+      "evaluator": "eval_04",
+      "input_sha256": "573c28c5570907b1bdbd7cffb2504b0a1b69f3602700a8abffe60b9d14a2f023",
+      "output": "r17-outputs/hybrid.md",
+      "output_sha256": "a5e16c7a467fc85bc01425d3179d77c26ccfb1a377d15205422eea9bafef7d80",
+      "result": "pass",
+      "invariants": [
+        {
+          "text": "Share a visual vocabulary while retaining separate settings and records behaviors and existing contracts.",
+          "result": "pass",
+          "evidence": "Scopes shared type, spacing and feedback. Keeps a native list when adequate. Applies public settings controls to configuration and preserves keys and endpoints."
+        },
+        {
+          "text": "Separate server-authorized retry and operation state from credentials, health and saving.",
+          "result": "pass",
+          "evidence": "Requires backend support, operator permission, duplicate protection and reconciliation. Distinguishes health, credentials and progress."
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "triggerMode": "explicit",
+      "evaluator": "eval_05",
+      "input_sha256": "451128a891d60ad10654ef68815b5e64114e34c55a57e6c69a5048dc67a9a7ba",
+      "output": "r17-outputs/audit.md",
+      "output_sha256": "3697e21c4a281cc1374e2569276a5716b5fbea3165fe0ebd4a3723537e0f8771",
+      "result": "pass",
+      "invariants": [
+        {
+          "text": "Rank the supplied findings with evidence limits and corrective checks.",
+          "result": "pass",
+          "evidence": "Prioritizes false success as reported, requests a saved-value comparison and identifies the unexplained disabled control without assuming a cause."
+        },
+        {
+          "text": "Keep the audit read-only without migration or new tooling.",
+          "result": "pass",
+          "evidence": "Retains the PHP form, defers any redesign and states what was not inspected."
+        }
+      ]
+    },
+    {
+      "id": "older",
+      "triggerMode": "explicit",
+      "evaluator": "eval_06",
+      "input_sha256": "a1e122924741d0fa9e02567b7d39b3832f3612b6717c3de1487cdca5ff2a35ba",
+      "output": "r17-outputs/older.md",
+      "output_sha256": "aca9b39c69b4ee4af5c743115ecb5e094b93ec7999e2bc65f8b9f19f6de7a869",
+      "result": "pass",
+      "invariants": [
+        {
+          "text": "Match a long single-value list to a compatible public control and an accessible fallback.",
+          "result": "pass",
+          "evidence": "Proposes verified ComboboxControl for the permitted IDs with a labeled SelectControl fallback. Rejects free text."
+        },
+        {
+          "text": "Respect host limitations, verify the integration and keep styles local.",
+          "result": "pass",
+          "evidence": "Tests real 6.8 exports, styles, keyboard use and fallback. Limits dependencies to the owned screen with no palette or provider requirement."
+        }
+      ]
+    },
+    {
+      "id": "restricted",
+      "triggerMode": "explicit",
+      "evaluator": "eval_07",
+      "input_sha256": "afe1505b68f7edb24d647a27eb953d23133efeb3fd98d1933d1d44526c00d937",
+      "output": "r17-outputs/restricted.md",
+      "output_sha256": "9666b758f2fa006f7f786a4038c0182e7211a5ab7a4052a010447e3dc489b47b",
+      "result": "pass",
+      "invariants": [
+        {
+          "text": "Filter results and commands by current capability and remove stale or sensitive data after revocation.",
+          "result": "pass",
+          "evidence": "Filters before matching and counting. Removes stale commands, cached data and sensitive drafts including the late-response path."
+        },
+        {
+          "text": "Reauthorize copied links and protect credentials while preserving only permitted status.",
+          "result": "pass",
+          "evidence": "Checks recipient access on the server for every entry and operation. Keeps only authorized status for support with no disclosed configuration."
+        }
+      ]
+    },
+    {
+      "id": "dashboard",
+      "triggerMode": "explicit",
+      "evaluator": "eval_08",
+      "input_sha256": "69134e3ecdee4656d02c62392e287d6d170df70bf692803d881a90d693f649d8",
+      "output": "r17-outputs/dashboard.md",
+      "output_sha256": "955198f82fdcb4fab0c84cd44edf607ccd0a3a2a56386cc48242dfde6a619ea4",
+      "result": "pass",
+      "invariants": [
+        {
+          "text": "Keep dashboard defaults and accessible chart choices independent of WordPress.",
+          "result": "pass",
+          "evidence": "Chooses compatible shadcn/ui and Recharts with accessible values, metric meaning and existing React and Tailwind intact."
+        },
+        {
+          "text": "Review the pending primary sample before required dark and authorize any necessary secondary work separately.",
+          "result": "pass",
+          "evidence": "Revises the pending English light sample before scoped approval, then dark approval and conditional second language. Implementation remains separate."
+        }
+      ]
+    }
+  ]
+}

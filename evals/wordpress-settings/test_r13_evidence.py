@@ -25,18 +25,23 @@ class R13Evidence(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "Duplicate JSON field: status"):
                         read(name)
 
-    def test_current_producer_weights_images_and_source(self):
+    def test_r16_producer_weights_images_and_source(self):
         from test_contracts import r16_fixture_successor, R13_VALIDATION_IDS, BEHAVIOR
         parent = read("evidence/r12-browser-results.json")["fixture_hashes"]
         fixture = r16_fixture_successor(r13_fixture_successor(parent, read("r13-fixture-delta.json")),
                                         read("r16-fixture-delta.json"))
-        behavior = {path: hashlib.sha256(canonical_bytes(ROOT / "skills/ui-ux-skill" / path)).hexdigest()
-                    for path in BEHAVIOR}
+        from behavior_evaluation import snapshot
+        from r17_source_binding import r17_predecessor, source_record
+        previous = r17_predecessor(snapshot(ROOT / "skills/ui-ux-skill"))
+        behavior = {path: previous[path] for path in BEHAVIOR}
         for folder, filename, ids in (
                 ("discovery", "r12-browser-results.json", R12_DISCOVERY_IDS),
                 ("validation", "r13-validation-results.json", R13_VALIDATION_IDS)):
             base = HERE / "evidence/r16" / folder
-            runner = hashlib.sha256(canonical_bytes(HERE / f"run_{folder}.cjs")).hexdigest()
+            name = f"run_{folder}.cjs"
+            binding = source_record()["runner"][name]
+            self.assertEqual(hashlib.sha256(canonical_bytes(HERE / name)).hexdigest(), binding["sha256"])
+            runner = binding["previous_sha256"]
             report = load_json(base / filename)
             def check(data):
                 return r12_runtime_errors(data, behavior, fixture, runner, ids, historical=False)

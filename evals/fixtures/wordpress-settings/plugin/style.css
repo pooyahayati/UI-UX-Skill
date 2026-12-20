@@ -1,6 +1,38 @@
 @font-face { font-family: Vazirmatn; src: url("fonts/Vazirmatn-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Vazirmatn; src: url("fonts/Vazirmatn-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
-#wps-root { --wps-space: 24px; --wps-surface: #fff; --wps-ink: #1d2327; --wps-muted: #50575e; --wps-border: #c3c4c7; --wps-focus: #2271b1; --wps-radius: 8px; max-inline-size: 880px; color: var(--wps-ink); font-size: 16px; line-height: 1.7; }
+#wps-root {
+  --wps-space: 24px;
+  --wps-surface: #fff;
+  --wps-ink: #1d2327;
+  --wps-muted: #50575e;
+  --wps-border: #c3c4c7;
+  --wps-focus: #135e96;
+  --wps-action: #135e96;
+  --wps-error: #a02221;
+  --wps-radius: 8px;
+  max-inline-size: 880px;
+  color: var(--wps-ink);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+#wps-root :is(h1,h2,h3,p) { color: inherit; }
+#wps-root .wps-intro { color: var(--wps-muted); }
+#wps-root .wps-section h2 { border-block-end: 1px solid #dcdcde; padding-block-end: 12px; }
+#wps-root .wps-section .components-base-control__label { display: block; margin-block-end: 8px; line-height: 1.6; }
+#wps-root .components-base-control__help { color: var(--wps-muted); }
+#wps-root .components-base-control:has([aria-invalid=true]) .components-base-control__help { color: var(--wps-error); }
+#wps-root [aria-invalid=true] { border-color: var(--wps-error); }
+#wps-root .components-button.is-primary { background: var(--wps-action); color: var(--wps-surface); }
+#wps-root .components-button.is-primary:enabled:hover { background: var(--wps-ink); }
+#wps-root .components-button.is-primary:disabled { background: #e9edf0; color: var(--wps-muted); opacity: 1; }
+#wps-root .components-button.is-secondary { color: var(--wps-action); }
+#wps-root .components-button.is-link { color: var(--wps-action); }
+#wps-root .wps-unsaved { color: var(--wps-ink); border-inline-start: 4px solid #b26200; padding-inline-start: 10px; }
+#wps-root :is(input,button,select,summary) { scroll-margin-block: 64px 12px; }
+#wps-root input[type=text], #wps-root input[type=email] { min-width: 0; width: 100%; }
+#wps-root .wps-fields { text-align: start; }
+#wps-root[data-variant=simple] { max-inline-size: 656px; }
 #wps-root[lang="fa"], #wps-root[lang="fa"] *, .wps-modal-fa, .wps-modal-fa * { font-family: Vazirmatn, sans-serif; font-synthesis: none; letter-spacing: normal; }
 #wps-root h1 { font-size: 24px; line-height: 1.6; margin-block: 16px 8px; }
 #wps-root[lang="fa"] h1 { font-weight: 700; }
@@ -36,8 +68,33 @@
 #wps-root .wps-records li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 16px; border-block-end: 1px solid var(--wps-border); }
 #wps-root .wps-records h3 { font-size: 17px; line-height: 1.7; margin: 0; }
 #wps-root .wps-records p { margin-block: 4px 0; }
+#wps-root .wps-records li { gap: 12px; }
+#wps-root .wps-records li > div { flex: 1 1 210px; }
+#wps-root .wps-records label { display: flex; align-items: center; gap: 6px; min-height: 36px; }
+#wps-root .wps-records input { margin: 0; }
+#wps-root .wps-filters select { max-inline-size: 100%; }
+#wps-root .wps-filters option { white-space: normal; }
+#wps-root .wps-review > .components-button { margin-block: 16px; }
+#wps-root .wps-filters label { font-size: 16px; font-weight: 700; line-height: 1.6; margin-block-end: 8px; }
+#wps-root .wps-filters .components-input-control__container { font-size: 16px; }
+#wps-root .wps-section :is(.components-toggle-control__label, .components-select-control__input) { font-size: 16px; }
 .wps-modal [dir="rtl"] { text-align: start; }
 .wps-modal p { overflow-wrap: anywhere; line-height: 1.8; }
+#wps-root .wps-mark { display: inline-block; font-weight: 700; margin-inline-end: 8px; }
+#wps-root .components-button { transition: background-color 120ms ease-out, color 120ms ease-out; }
+#wps-root .wps-address-help { margin-block: 0 16px; }
+#wps-root summary { cursor: pointer; color: var(--wps-action); }
+#wps-root[data-motion="off"] *, #wps-root[data-motion="off"] *::before, #wps-root[data-motion="off"] *::after,
+.wps-modal.wps-motion-off, .wps-modal.wps-motion-off *, .components-modal__screen-overlay:has(.wps-motion-off) {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #wps-root *, #wps-root *::before, #wps-root *::after, .wps-modal, .wps-modal *, .components-modal__screen-overlay:has(.wps-modal) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
 @media (max-width: 600px) {
   #wps-root { --wps-space: 16px; font-size: 16px; }
   #wps-root h1 { font-size: 22px; }

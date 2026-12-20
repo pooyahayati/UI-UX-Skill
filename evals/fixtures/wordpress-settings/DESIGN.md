@@ -1,5 +1,20 @@
 # WPS specimen design contract
 
+## R17 reference decisions
+
+The short form separates the two existing save scopes with headings. Its
+content column narrows to 656px. Use 8px label gaps, 16px narrow padding,
+24px regular padding, a 1px separator, white surface, #135e96 action/focus,
+#50575e help and #a02221 error. The advanced view adds authorized field
+fragments and optional palette commands. The records example uses two rows
+per page and a bounded five-row dataset. Changing a filter clears selection.
+The existing option, credential and host permission model are unchanged.
+CSS transitions last 120ms. A reduced or off policy removes them. Synthetic
+test inputs represent an already resolved owner or user setting. The fixture
+does not store preferences, ship a motion library or install an icon set.
+
+## Original contract
+
 Engineering fixture, not owner-approved product branding. Primary specimen: Persian/RTL, real WordPress admin, light host appearance. English is a compatibility test variant, not a requirement for real monolingual products. Dark mode is not a supported admin requirement here.
 
 | Decision | Fixture criterion |

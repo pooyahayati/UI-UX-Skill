@@ -4,6 +4,9 @@
     const {TextControl, ToggleControl, SelectControl, Button, Notice, Modal, Spinner, PanelBody, SearchControl} = wp.components;
     const M = WPSModel, cfg = WPSConfig, fa = cfg.lang === "fa";
     const words = {
+        longTitle: ["عنوانی که در ابتدای گزارش‌های هفتگی تیم نمایش داده می‌شود", "Title shown at the top of the team’s weekly reports"],
+        deliveryHelp: ["با غیرفعال کردن ارسال، نشانی گیرنده حفظ می‌شود.", "Turning delivery off keeps the stored recipient address."],
+        titleError: ["عنوانی بین ۱ تا ۸۰ نویسه وارد کنید.", "Enter a title between 1 and 80 characters."],
         heading: ["تنظیمات گزارش", "Report settings"], intro: ["عنوان گزارش و شیوهٔ ارسال را تنظیم کنید. هر بخش جداگانه ذخیره می‌شود.", "Set the report identity and delivery. Each section saves independently."],
         search: ["جست‌وجوی تنظیمات", "Search settings"], searchHelp: ["نام تنظیم یا عبارتی مثل «گیرنده» و «وب‌هوک» را بنویسید.", "Search a setting name or intent, such as recipient or webhook."],
         noResults: ["تنظیمی پیدا نشد. عبارت کوتاه‌تری بنویسید یا از بخش‌های زیر استفاده کنید.", "No setting found. Try a shorter phrase or use the sections below."],
@@ -30,6 +33,9 @@
     const t = (key) => words[key][fa ? 0 : 1];
     const root = document.getElementById("wps-root");
     root.lang = cfg.lang; root.dir = fa ? "rtl" : "ltr";
+    // Synthetic policy inputs. No preference write or new administration panel.
+    const motion = () => cfg.ownerMotion === "off" || cfg.userMotion === "off" ? "off" : "standard";
+    root.dataset.motion = motion();
     async function request(input) {
         const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 10000);
         try {
@@ -40,16 +46,33 @@
             return body.data;
         } finally { clearTimeout(timer); }
     }
+    // A stable directory shared by search, direct links and the optional host palette.
+    const capabilities = cfg.capabilities || [];
+    const destinations = cfg.variant === "discovery" ? WPSDiscovery.permitted(fa, capabilities) : [];
+    const direct = () => destinations.find(item => location.hash === "#wps-field-" + item.id);
+    function QuickDestination({item, onSelect}) {
+        wp.commands.useCommand({
+            name: "wps-specimen/" + item.id,
+            label: t("heading") + " · " + item.label,
+            keywords: item.aliases,
+            callback: ({close}) => {
+                close();
+                requestAnimationFrame(() => onSelect(item.group, item.id));
+            }
+        });
+        return null;
+    }
     function App() {
-        const discovery = cfg.variant === "discovery";
-        const fromLocation = () => ["general", "delivery", "advanced"].find(key => location.hash === "#wps-section-" + key) || "general";
+        const discovery = cfg.variant === "discovery", simple = cfg.variant === "simple";
+        const fromLocation = () => direct()?.group || ["general", "delivery", "advanced"].find(key => location.hash === "#wps-section-" + key) || "general";
         const [activeSection, setActiveSection] = useState(fromLocation), [query, setQuery] = useState("");
-        const [focusTarget, setFocusTarget] = useState(null);
+        const [focusTarget, setFocusTarget] = useState(() => direct() ? "wps-" + direct().id : null);
         const [server, setServer] = useState(null), [draft, setDraft] = useState(null), [status, setStatus] = useState("loading");
         const [busy, setBusy] = useState(false), [errors, setErrors] = useState({}), [fault, setFault] = useState("none");
         const [conflict, setConflict] = useState(null), [dialog, setDialog] = useState(null);
         const [resolutions, setResolutions] = useState({});
         const [advancedOpen, setAdvancedOpen] = useState(false);
+        const [saveScope, setSaveScope] = useState(null);
         const draftRef = useRef(null), inFlight = useRef(false), pending = useRef(null);
         const updateDraft = (value) => {
             const previous = draftRef.current;
@@ -67,20 +90,25 @@
         const dirty = server && draft ? ["general", "delivery", "advanced"].some(s => M.dirty(draft, server, s)) : false;
         useEffect(() => {
             if (!discovery) { return; }
-            const back = () => { setActiveSection(fromLocation()); setFocusTarget("heading-" + fromLocation()); };
+            const back = () => {
+                setActiveSection(fromLocation()); setQuery("");
+                setFocusTarget(direct() ? "wps-" + direct().id : "heading-" + fromLocation());
+            };
             window.addEventListener("popstate", back);
             return () => window.removeEventListener("popstate", back);
         }, []);
         useEffect(() => {
             if (!focusTarget || !draft) { return; }
-            const destination = document.getElementById(focusTarget);
+            const destination = document.getElementById(focusTarget === "wps-email" && !draft.delivery.enabled ? "wps-email-dependency" : focusTarget);
             const target = focusTarget === "wps-enabled" ? destination?.querySelector("input[type=checkbox]") : destination;
             if (target && !target.disabled) { target.focus(); target.scrollIntoView({block: "nearest"}); setFocusTarget(null); }
         }, [focusTarget, activeSection, advancedOpen, draft]);
         function navigate(group, field, replace = false) {
             setActiveSection(group);
-            if (discovery && location.hash !== "#wps-section-" + group) {
-                history[replace ? "replaceState" : "pushState"](null, "", "#wps-section-" + group);
+            const entry = !replace && destinations.find(item => item.group === group && item.id === field);
+            const fragment = entry ? "#wps-field-" + entry.id : "#wps-section-" + group;
+            if (discovery && location.hash !== fragment) {
+                history[replace ? "replaceState" : "pushState"](null, "", fragment);
             }
             if (group === "advanced") { setAdvancedOpen(true); }
             setFocusTarget(field ? (field === "email" && !draftRef.current.delivery.enabled ? "wps-email-dependency" : "wps-" + field) : "heading-" + group);
@@ -108,6 +136,7 @@
         }
         useEffect(() => { load(true); }, []);
         function edit(section, key, value) {
+            if (status === "saved" && section === saveScope) { setStatus("ready"); }
             const next = {...draftRef.current[section], [key]: value};
             if (key === "credentialAction" && value !== "replace") { next.credential = ""; }
             updateDraft({...draftRef.current, [section]: next});
@@ -131,7 +160,7 @@
                 Object.keys(uiValues).forEach(key => { delete next[key]; });
                 return {...next, ...fields};
             };
-            inFlight.current = true; setBusy(true); setStatus("saving"); setDialog(null);
+            inFlight.current = true; setBusy(true); setSaveScope(section); setStatus("saving"); setDialog(null);
             try {
                 const reply = await request(payload);
                 updateDraft(M.acknowledge(draftRef.current, sent, reply)); setServer(reply); pending.current = null; setStatus("saved");
@@ -165,10 +194,17 @@
         // Explicit adoption avoids deprecated defaults; this is not an experimental control.
         const controlStyle = {__next40pxDefaultSize: true, __nextHasNoMarginBottom: true};
         const input = (section, key, label, help, extra = {}) => h(TextControl, {...controlStyle, id: "wps-" + key, label: t(label),
-            help: errors[key] ? t("invalid") + " " + t(help) : t(help), value: draft[section][key], onChange: value => edit(section, key, value),
+            help: errors[key] ? (key === "title" ? t("titleError") : t("invalid") + " " + t(help)) : t(help), value: draft[section][key], onChange: value => edit(section, key, value),
             "aria-invalid": errors[key] ? "true" : undefined, ...extra});
         const save = (section, key) => button(key, () => submit(section), {variant: "primary", disabled: busy || !M.dirty(draft, server, section) || status === "unknown" || !!conflict});
-        const notice = (key, severity = "info") => h(Notice, {key, status: severity, isDismissible: false, className: "wps-status"}, t(key));
+        const notice = (key, severity = "info") => {
+            const label = saveScope && ["saved", "saving", "rejected", "unknown"].includes(key) ? t(saveScope) + " · " + t(key) : t(key);
+            const marks = {saved:"✓", rejected:"!", unknown:"?", saving:"…"};
+            const mark = cfg.icons === "unavailable" ? null : marks[key];
+            return h(Notice, {key, status: severity, isDismissible: false, className: "wps-status"},
+                h("span", {role:severity === "error" ? "alert" : "status"},
+                    mark ? h("span", {className:"wps-mark", "aria-hidden":true}, mark) : null, label));
+        };
         const section = (key, children) => h("section", {key, className: "wps-section", hidden: discovery && activeSection !== key, "aria-labelledby": "heading-" + key},
             h("h2", {id: "heading-" + key, tabIndex: -1}, t(key)), h("div", {className: "wps-fields"}, ...children));
         root.dataset.state = status;
@@ -184,7 +220,12 @@
         }
         const nodes = [h("h1", {key: "title"}, t("heading")), h("p", {className: "wps-intro", key: "intro"}, t("intro")), h("p", {key: "synthetic"}, t("synthetic"))];
         if (discovery) {
-            const results = WPSDiscovery.search(WPSDiscovery.catalog(fa), query, ["manage_options"]);
+            const results = WPSDiscovery.search(destinations, query, capabilities);
+            if (typeof wp.commands?.useCommand === "function") {
+                for (const item of destinations.filter(item => ["endpoint", "email"].includes(item.id))) {
+                    nodes.push(h(QuickDestination, {key: "quick-" + item.id, item, onSelect: navigate}));
+                }
+            }
             nodes.push(h("div", {key: "search", className: "wps-search", onKeyDown: event => {
                 if (event.key === "Escape") { setQuery(""); document.getElementById("wps-search")?.focus(); }
             }}, h("label", {id: "wps-search-label", htmlFor: "wps-search", className: "wps-search-label"}, t("search")),
@@ -213,8 +254,12 @@
         if (dirty) { nodes.push(h("p", {key: "unsaved", className: "wps-unsaved", role: "status"}, t("unsaved"))); }
         // ToggleControl owns its generated input/label pair; a custom input id
         // breaks that pair on supported hosts. Keep our destination on a wrapper.
-        const toggle = h("div", {id: "wps-enabled"}, h(ToggleControl, {__nextHasNoMarginBottom: true, label: t("enabled"), checked: draft.delivery.enabled, onChange: value => edit("delivery", "enabled", value)}));
-        nodes.push(section("general", [input("general", "title", "title", "titleHelp"), ...(cfg.variant === "simple" ? [toggle] : []), h("div", {className: "wps-actions"}, save("general", "saveGeneral"), ...(cfg.variant === "simple" ? [save("delivery", "saveDelivery")] : []))]));
+        const toggle = h("div", {id: "wps-enabled"}, h(ToggleControl, {help: simple ? t("deliveryHelp") : undefined, __nextHasNoMarginBottom: true, label: t("enabled"), checked: draft.delivery.enabled, onChange: value => edit("delivery", "enabled", value)}));
+        nodes.push(section("general", [input("general", "title", simple ? "longTitle" : "title", "titleHelp"),
+            h("div", {className: "wps-actions"}, save("general", "saveGeneral"))]));
+        if (simple) {
+            nodes.push(section("delivery", [toggle, h("div", {className: "wps-actions"}, save("delivery", "saveDelivery"))]));
+        }
         if (cfg.variant !== "simple") {
             nodes.push(section("delivery", [toggle,
                 h("div", {id: discovery ? "wps-email-dependency" : undefined, tabIndex: discovery && !draft.delivery.enabled ? -1 : undefined},
@@ -224,6 +269,9 @@
                 discovery ? h("h2", {id: "heading-advanced", tabIndex: -1}, t("advanced")) : null,
                 h(discovery ? "div" : PanelBody, discovery ? {} : {title: t("advanced"), opened: advancedOpen, onToggle: setAdvancedOpen},
                 h("div", {className: "wps-fields"}, input("advanced", "endpoint", "endpoint", "endpointHelp", {className: "wps-technical"}),
+                    discovery ? h("details", {className: "wps-address-help"},
+                        h("summary", null, fa ? "این نشانی چه کاربردی دارد؟" : "How is this address used?"),
+                        h("p", null, fa ? "این نشانی مقصد دریافت گزارش است. برای تغییر آن نیازی به جایگزینی کلید نیست." : "This is the report destination. Changing it does not require replacing the key.")) : null,
                     h("p", null, t(draft.advanced.credentialConfigured ? "configured" : "absent")),
                     h(SelectControl, {...controlStyle, id: "wps-credentialAction", label: t("secretAction"), value: draft.advanced.credentialAction, options: ["keep", "replace", "remove"].map(value => ({value, label: t(value)})), onChange: value => edit("advanced", "credentialAction", value)}),
                     draft.advanced.credentialAction === "replace" ? input("advanced", "credential", "secret", draft.advanced.credentialConfigured ? "configured" : "absent", {type: "password", autoComplete: "new-password"}) : null,
@@ -232,7 +280,7 @@
         nodes.push(h("details", {key: "review", className: "wps-review"}, h("summary", null, t("review")), h(SelectControl, {...controlStyle, label: t("fault"), value: fault,
             options: [{value: "none", label: t("normal")}, {value: "reject", label: t("reject")}, {value: "response_loss", label: t("responseLoss")}, {value: "delay", label: t("delay")}], onChange: setFault})));
         if (dialog) {
-            nodes.push(h(Modal, {key: "dialog", title: t(dialog === "reset" ? "resetTitle" : "currentValues"), onRequestClose: () => setDialog(null), className: "wps-modal" + (fa ? " wps-modal-fa" : ""), lang: cfg.lang, dir: fa ? "rtl" : "ltr"},
+            nodes.push(h(Modal, {key: "dialog", title: t(dialog === "reset" ? "resetTitle" : "currentValues"), onRequestClose: () => setDialog(null), className: "wps-modal" + (fa ? " wps-modal-fa" : "") + (motion() === "off" ? " wps-motion-off" : ""), lang: cfg.lang, dir: fa ? "rtl" : "ltr"},
                 h("div", {lang: cfg.lang, dir: fa ? "rtl" : "ltr"}, dialog === "reset" ? h("p", null, t("resetText")) :
                     h("div", null, ...review.changes.map(row => {
                         const label = t(row.key === "credentialAction" ? "secretAction" : row.key);

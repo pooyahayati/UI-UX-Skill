@@ -13,6 +13,9 @@ RECORDS = {
 FROM_VERSION = "3.5.1"
 TO_VERSION = "3.6.0"
 
+# Routing only. Each successor must still pass its exact source and evidence checks.
+R14_SUCCESSORS = frozenset({"3.7.0", "3.7.1", "3.7.2", "3.8.0"})
+
 
 def content_digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"),
@@ -25,6 +28,9 @@ def tree_digest(files):
 
 def version_digest(version):
     return hashlib.sha256((version + "\n").encode()).hexdigest()
+
+
+R14_VERSION_DIGESTS = frozenset(map(version_digest, R14_SUCCESSORS))
 
 
 def release_predecessor(result, actual, binding, *, record, current_version):

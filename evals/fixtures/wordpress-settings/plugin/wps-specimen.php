@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WPS Settings Specimen
  * Description: Isolated synthetic UI/UX evaluation; not a production settings engine.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Requires at least: 6.8
  * Requires PHP: 8.0
  */
@@ -40,6 +40,10 @@ add_action('admin_enqueue_scripts', function ($hook) {
     if (!in_array($variant, array('simple', 'multi', 'discovery', 'workspace'), true)) { $variant = 'multi'; }
     wp_enqueue_script('wps-model', plugins_url('model.js', __FILE__), array(), $asset['version'], true);
     $local_dependencies = array('wps-model');
+    // Use the host's own palette on this screen only. Keep the 6.8 entry standalone.
+    if ($variant === 'discovery' && wp_script_is('wp-commands', 'enqueued')) {
+        $local_dependencies[] = 'wp-commands';
+    }
     if ($variant === 'discovery' || $variant === 'workspace') {
         $entry = $variant === 'discovery' ? 'discovery' : 'workspace';
         wp_enqueue_script('wps-' . $entry, plugins_url($entry . '.js', __FILE__), $asset['dependencies'], $asset['version'], true);
@@ -51,6 +55,7 @@ add_action('admin_enqueue_scripts', function ($hook) {
     wp_localize_script('wps-app', 'WPSConfig', array('ajaxUrl' => admin_url('admin-ajax.php'),
         'nonce' => wp_create_nonce('wps_specimen'), 'lang' => $lang,
         'variant' => $variant,
+        'capabilities' => current_user_can('manage_options') ? array('manage_options') : array(),
         'initialFault' => isset($_GET['fault']) && sanitize_key(wp_unslash($_GET['fault'])) === 'load' ? 'load' : 'none'));
 });
 

@@ -3,12 +3,12 @@
 # UI/UX Skill
 
 [![Validate](https://github.com/pooyahayati/UI-UX-Skill/actions/workflows/validate-skill.yml/badge.svg)](https://github.com/pooyahayati/UI-UX-Skill/actions/workflows/validate-skill.yml)
-![Version](https://img.shields.io/badge/version-3.7.2-blue)
+![Version](https://img.shields.io/badge/version-3.8.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 A product-aware **UI/UX Head** for designing, auditing and improving real interfaces. Works standalone or as a bounded specialist under an engineering Head.
 
-Source version: **v3.7.2** · Skill slug: `ui-ux-skill` · [Latest published release](https://github.com/pooyahayati/UI-UX-Skill/releases/latest)
+Source version: **v3.8.0** · Skill slug: `ui-ux-skill` · [Latest published release](https://github.com/pooyahayati/UI-UX-Skill/releases/latest)
 
 ## Product coverage
 
@@ -23,9 +23,10 @@ Source version: **v3.7.2** · Skill slug: `ui-ux-skill` · [Latest published rel
 
 Inactive Product Packs are not preloaded. Only the active product's modules and scope-relevant shared rules are loaded. For Persian-facing UI, `persian-writing` is required; it is the only external specialist.
 
-WordPress guidance keeps short forms simple and adds settings search only when
-needed. Search can reveal and focus the actual field while preserving edits;
-report lists, connection health and background work keep their own task patterns.
+The [WordPress Admin Design System](skills/ui-ux-skill/references/products/wordpress-plugin.md)
+keeps independent saves separate in short forms. In larger settings screens,
+search and direct links take users to fields they can access without losing edits.
+Operational pages preserve filters, page and keyboard focus when returning from a record.
 See the [synthetic admin examples and evidence](evals/wordpress-settings/README.md).
 
 [shadcn/ui](skills/ui-ux-skill/references/shadcn-ui.md) is the dashboard component-foundation default unless the user explicitly chooses otherwise. The guide personalizes components to the product's approved foundations, with RTL, dark-mode, mobile and owner-control guidance. Existing stacks and host constraints remain protected; this default does not authorize automatic migration.

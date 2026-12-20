@@ -83,6 +83,29 @@ activate the settings-only component guide, a dashboard library default, Materia
 or motion. For hybrid pages, settings keep their own controls and save contract;
 operational actions retain theirs. Audit-only work recommends without migration.
 
+#### Operational reference
+
+Put the record scope and freshness above filters. Show an identifiable row
+with a readable status and named action. Return from details to the same
+filter, sort order, page, selected IDs, scroll position and keyboard opener.
+If the record disappeared, explain why and focus a surviving neighbor or
+the list heading. Recheck access before revealing details or restoring state.
+Distinguish empty source, empty filter, unavailable, stale and forbidden
+results. Keep last confirmed status visible during recovery when authorized.
+
+| Choice | Use when | Cost and fallback |
+| --- | --- | --- |
+| Existing native list or small semantic list | Few actions and a known bounded dataset | Reuse controls and markup. Scope pagination and selection explicitly. |
+| [DataViews](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-dataviews/) | Genuine need for several view types, sortable columns, filtering and pagination | Verify the supported WordPress entrypoint, matching styles and dependency extraction on both hosts. Keep large queries at the source. Never present one page as a whole-dataset filter or bulk selection. Fall back to the existing list. |
+| DataForm | Repeated structured record edits | Verify field keys, labels, dependencies, defaults, validation ownership and persistence. In settings, map each widget to the required public control and existing write contract. Reject if a backend change or lost field association would be necessary. |
+| Trend or summary | Decisions actually depend on the comparison | Use a summary or table first. Load Chart.js on demand only for a useful trend without an existing solution. Retain accessible exact values, units, range and update time. |
+
+Keep configuration, authorization, last successful check and job progression
+as separate facts. Retry only a supported operation. A link to configuration
+must preserve site scope and land on the relevant group. For an independently
+scoped compatible dashboard, follow [the existing dashboard decision](../shadcn-ui.md)
+including owner overrides. Do not apply it to the surrounding admin.
+
 ### Diagnostics / operations
 
 Load:
@@ -170,6 +193,25 @@ Settings can remain native while the operational workspace uses a stronger produ
 
 ## Plugin-owned page patterns
 
+### WordPress Admin Design System
+
+Start with the task and its write boundary. Record the entry URL, role and
+site/network scope, WordPress and PHP floor/current pair, available handles,
+current layout and save or return path. Use real copy and the product's
+approved foundations. Capture today's task, request count, transferred assets,
+time to usable control and search latency before changing a busy page.
+Agree budgets before comparing like-for-like runs. Use at least five runs
+and report medians, cache conditions and any missing baseline capability.
+
+| Decision | Route and outcome |
+| --- | --- |
+| One administrator changes notifications | Short settings. Show the consequence and a local save. Check the stored value after reload. |
+| Several topics and alternate names for a callback | Advanced settings. Resolve aliases to one field or prerequisite. Save only its section. |
+| Operator checks a failed synchronization | Operational workspace. Filter, inspect and return to the same record. Do not infer a dashboard. |
+| Workspace also edits a connection | Hybrid. Follow the operational route for jobs and the settings route for configuration. Distinguish their permissions and actions. |
+| Audit or small correction | Report gaps or fix the requested behavior within the existing stack. No automatic redesign. |
+| Unsupported optional export | Keep the compatible public control or native list. If required settings controls cannot run on the support floor, flag the gap and resolve support before migration. Never silently raise the minimum. |
+
 Choose the smallest pattern that supports the actual task; the following are
 adaptable compositions, not mandatory pages or a new dashboard framework.
 
@@ -193,6 +235,39 @@ check narrow toolbar/menu/notices and focused controls. Keep evidence tied to th
 source/handbook revision, language, viewport and state. Existing staged dark and
 authorized-secondary review still applies; fixture engineering review is not
 product-owner approval and does not mandate extra product variants.
+
+## Before giving a recommendation
+
+Keep the advice as small as the request. Check each relevant point against
+the real product and the user's words.
+
+- **Existing commitments.** Name each independent save and place its own
+  public `@wordpress/components` Button next to its controls on a redesigned
+  settings page. Preserve storage, validation, permissions and unsent edits.
+  Never merge separate writes for visual simplicity. Acknowledge only what the
+  server confirmed. For uncertainty, check the stored state before resubmission.
+- **Discovery.** Find a setting with SearchControl. Choose one value from a
+  long allowed list with a verified ComboboxControl or a labeled select fallback.
+  These solve different problems. A disabled result should focus its reason.
+  Reuse one permitted destination list for search, safe links and commands on
+  a host that already offers a palette. Keep the host shortcut untouched.
+- **Access changes.** A link locates a field. It grants no access and is not
+  tied to the sender. Check the recipient's current capabilities on the server
+  at entry, read, write and retry. Remove stale commands, results, counts and
+  sensitive state on revocation. Keep only independently authorized work visible.
+- **Operations.** Retain a suitable native list with source-side filtering and
+  paging for large data. Return to the same selection, page and keyboard opener.
+  Share visual tokens and feedback in a hybrid, never the settings submission
+  and a job action. Keep public settings controls in configuration. Show job
+  progress independently of stored credentials, authorization and service health.
+- **Evidence.** Reported symptoms are reports. For an audit, rank only supported
+  findings and propose checks before any changes. Leave unknown role mappings,
+  shortcuts, limits and backend details unspecified. Do not claim tests ran.
+- **Redesign.** Recommend compatible controls and a working fallback on the
+  actual minimum host. Keep assets and tokens local. Review one responsive
+  primary sample, correct it and obtain approval before required dark review.
+  A secondary language needs a product reason and owner authorization after
+  the theme decision. Record decisions in `DESIGN.md`.
 
 ## Menu placement and entry point
 
@@ -299,6 +374,28 @@ Use the local `wordpress/settings.md` pack for detailed UI rules.
 The UI/UX Skill does not replace implementation security.
 
 ## Notices and messaging
+
+### Interaction reference
+
+| State | Visible communication and keyboard outcome |
+| --- | --- |
+| Waiting | Name the pending action and scope. Use status text with a labeled busy region, optional Spinner or a stable placeholder for a known layout. Guard repeat writes. |
+| Acknowledged | Confirm only the submitted values. Retain later edits and unsaved markers. Never infer service health. |
+| Rejected or uncertain | Keep a persistent Notice and correction link. Distinguish invalid or denied from a lost acknowledgement. Reconcile before resubmitting. |
+| Disclosure or modal | Native details for optional context. Use Popover only when anchored help warrants it. Use Modal for consequential choices. Check the accessible name, expanded state, Escape, containment and return target. |
+
+Use semantic icon roles from the product. Prefer an existing verified
+`@wordpress/icons` export in a compatible build. Do not fetch an entire icon
+set for a couple of states. A decorative mark can disappear without changing
+the name or action. Preserve approved owner mappings and visible text.
+Use [the motion and provider checks](../interactive-motion.md) for Aria Icons
+or morphicons, licensing, failure fallback and the conditional Motion or
+Animate UI paths. For a simple state change prefer scoped CSS. Apply the
+strictest platform, owner and personal limit before painting, including
+portals. Off eliminates transitions. No animation may own a write or completion.
+Reverse quickly and repeat by keyboard with the provider missing. If close or
+recovery finishes late, restore focus only when it is still owed. Never steal
+focus from someone who already moved on.
 
 Read `../shared/feedback-status.md`.
 

@@ -236,7 +236,7 @@ class CurrentRoadmapTests(unittest.TestCase):
 
     def test_count_active_next_and_duplicate_summary(self):
         for before, after, expected in (
-            ("| 0 of 7 |", "| 1 of 7 |", "completed count"),
+            ("| Completed WPS packages | 0 of 7 |", "| Completed WPS packages | 1 of 7 |", "completed count"),
             ("| Active WPS package | None |", "| Active WPS package | WPS-0 |", "Active WPS"),
             ("| Next WPS package | WPS-0 |", "| Next WPS package | WPS-6 |", "Next WPS"),
             ("| Completed WPS packages | 0 of 7 |", "| Completed WPS packages | 0 of 7 |\n| Completed WPS packages | 0 of 7 |", "Duplicate"),
@@ -269,7 +269,7 @@ class CurrentRoadmapTests(unittest.TestCase):
         text = self.authorized()
         for index in range(7):
             text = self.change_row(text, f"WPS-{index}", "Completed", "[2026-10-09 acceptance](#record)")
-        text = text.replace("| 0 of 7 |", "| 7 of 7 |")
+        text = text.replace("| Completed WPS packages | 0 of 7 |", "| Completed WPS packages | 7 of 7 |")
         text = text.replace("| Next WPS package | WPS-0 |", "| Next WPS package | None |")
         self.assertEqual(validate_current_roadmap(text), [])
 
@@ -667,6 +667,22 @@ class R16RoadmapTests(unittest.TestCase):
             R13RoadmapTests.row(live, "R16.7", "Completed", "Not recorded"),
         ):
             self.assertTrue(validate_current_roadmap(altered))
+
+
+class R17RoadmapTests(unittest.TestCase):
+    def test_order_authority_counts_and_dates(self):
+        live = (ROOT / "ROADMAP.md").read_text(encoding="utf-8")
+        self.assertEqual(validate_current_roadmap(live), [])
+        row = R13RoadmapTests.row
+        for altered, reason in (
+            (live.replace("Accepted R17.1", "Accepted R16.7"), "missing execution prerequisite"),
+            (row(row(live, "R17.1", "Reopened"), "R17.2", "In progress"), "prerequisite packages"),
+            (live.replace("docs/R17_EXECUTION.md#authority", "docs/R16_EXECUTION.md#authority"), "owner execution authority"),
+            (live.replace("Completed R17 packages", "Completed R17? packages"), "completed count"),
+            (row(live, "R17.1", "Completed", "[2026-02-31](x)"), "dated acceptance"),
+            (row(live, "R17.1", "Completed", "2026-12-20"), "evidence link"),
+        ):
+            self.assertTrue(any(reason in issue for issue in validate_current_roadmap(altered)), reason)
 
 
 if __name__ == "__main__":

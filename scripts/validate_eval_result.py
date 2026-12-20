@@ -208,10 +208,13 @@ def main() -> None:
     if args.r14_release_binding:
         print("Accepted R14 evidence used 3.6.1 metadata; exact VERSION-only compatibility with 3.7.0 is verified. This is not a fresh 3.7.0 model evaluation.")
     version = (ROOT / 'VERSION').read_text().strip()
-    if (args.r13_release_binding or args.r14_release_binding) and version in {'3.7.1', '3.7.2'}:
+    if (args.r13_release_binding or args.r14_release_binding) and version in {'3.7.1', '3.7.2', '3.8.0'}:
         print("The exact 3.7.0 to 3.7.1 VERSION-only successor is also verified; not a fresh 3.7.1 model evaluation. R15 runtime evidence is a separate bounded gate.")
-        if version == '3.7.2':
+        if version in {'3.7.2', '3.8.0'}:
             print("The 3.7.2 VERSION-only successor is verified. This is not a fresh 3.7.2 model evaluation.")
+        if version == '3.8.0':
+            print("Verified the three R17 WordPress guides and the subsequent VERSION-only release. "
+                  "This is not a fresh 3.8.0 model evaluation.")
     failures = [x["id"] for x in result["cases"] if x["result"] == "fail"]
     if failures:
         print("Failed cases:", ", ".join(failures))

@@ -19,7 +19,8 @@ class R15Release(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         from r16_release_binding import r16_release_predecessor
-        cls.files = r16_release_predecessor(snapshot(ROOT / 'skills/ui-ux-skill'))
+        from r17_source_binding import r17_predecessor
+        cls.files = r16_release_predecessor(r17_predecessor(snapshot(ROOT / 'skills/ui-ux-skill')))
         cls.binding = load_json(ROOT / 'evals/r15-release-version.json')
 
     def test_only_version_changes_and_retained_chain_passes(self):

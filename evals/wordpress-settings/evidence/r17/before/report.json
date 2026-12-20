@@ -1,0 +1,1103 @@
+{
+  "phase": "before",
+  "browser": "159.0.4402.55",
+  "fixture": {
+    "app.js": "92e1fdd7014f8ed08188b2ab9ddb760243ef210e6a12c5950bc7fb3003f88245",
+    "discovery.js": "a0c419e89497338f6e4e9a749d097523c5ba99991b33b70aafe1fc622d21cfa1",
+    "fonts/OFL.txt": "e6f4ce7b6c830d5a25a4f8ac777c267cd7d3c180bc2a7150ca57cbb9b280c4b7",
+    "fonts/Vazirmatn-Bold.ttf": "f635fdbea28f265de395ba83b4b1570dcf2f58d13c65469e61903b1c2d2ae723",
+    "fonts/Vazirmatn-Regular.ttf": "b69fd4c680b8f3f225feabcc655a2c585d97627b8f5f5c0f9985e894069f3a56",
+    "index.asset.php": "3fdcdbb233db97b5c80a7b72bc060845805bf533ae81c52486d55a92d1ae8fe3",
+    "model.js": "6d2401235f027608ae6896d55fea72c9af3eddc56c2947329ced473e35022ae5",
+    "style.css": "c0abca4aeb76b5fa7fccde9a0a0ab3eafa38eb5f381e30174930ea8e4cee0be4",
+    "workspace.js": "cbecaa8fbd8d48d718ecbcd8ab890338664a913c9d197bcb583633ea5db79a2b",
+    "wps-specimen.php": "936addbd6137e38dc344d47dbecb3ee166bf1233e0766f841339da13e955dc0e"
+  },
+  "producer": "860d10a28beb636eec00f34be017c7c8155b5daf62f502f427961309ce492380",
+  "cases": [
+    {
+      "host": "minimum",
+      "env": {
+        "core": "6.8",
+        "active_plugins": [
+          "wps-specimen/wps-specimen.php"
+        ],
+        "php": "8.3.35"
+      },
+      "variant": "simple",
+      "runs": [
+        {
+          "ready": 303,
+          "requests": 41,
+          "bytes": 585096,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "app.js": 8479
+          },
+          "react": 1
+        },
+        {
+          "ready": 195,
+          "requests": 41,
+          "bytes": 585096,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "app.js": 8479
+          },
+          "react": 1
+        },
+        {
+          "ready": 179,
+          "requests": 41,
+          "bytes": 585096,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "app.js": 8479
+          },
+          "react": 1
+        },
+        {
+          "ready": 191,
+          "requests": 41,
+          "bytes": 585096,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "app.js": 8479
+          },
+          "react": 1
+        },
+        {
+          "ready": 196,
+          "requests": 41,
+          "bytes": 585096,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "app.js": 8479
+          },
+          "react": 1
+        }
+      ],
+      "captures": [
+        {
+          "overflow": false,
+          "root": false,
+          "lang": "fa-IR",
+          "dir": "rtl",
+          "zoom": "1",
+          "regular": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 68
+            }
+          ],
+          "bold": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 13
+            }
+          ],
+          "file": "minimum-simple-wide.png",
+          "sha256": "63f4c473059ee98967865e898231e0c73118c543aaa5a221606d6cd667cf5e06"
+        },
+        {
+          "overflow": false,
+          "root": false,
+          "lang": "fa-IR",
+          "dir": "rtl",
+          "zoom": "1",
+          "regular": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 67
+            }
+          ],
+          "bold": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 13
+            }
+          ],
+          "file": "minimum-simple-narrow.png",
+          "sha256": "21692e2601282b0d626cabf4bd6bf3409f394f974dc5d6803daf4e484ec0a1a3"
+        },
+        {
+          "overflow": false,
+          "root": false,
+          "lang": "fa-IR",
+          "dir": "rtl",
+          "zoom": "2",
+          "regular": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 68
+            }
+          ],
+          "bold": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 13
+            }
+          ],
+          "file": "minimum-simple-zoom.png",
+          "sha256": "e977ed2414956ad1bcd39d13830dad21d97f9ddc6118ff568dd7226afbfc6ee7"
+        }
+      ],
+      "exports": {
+        "controls": [
+          "Card",
+          "CardBody",
+          "CardHeader",
+          "SearchControl",
+          "Navigator",
+          "ComboboxControl",
+          "FormTokenField",
+          "TextControl",
+          "ToggleControl"
+        ],
+        "commands": false,
+        "theme": false,
+        "colors": false,
+        "data": false,
+        "ui": false,
+        "icons": false
+      },
+      "task": {
+        "complete": true,
+        "actions": [
+          "toggle",
+          "save delivery"
+        ],
+        "elapsedMs": 362,
+        "wrongDestinations": 0,
+        "help": 0
+      }
+    },
+    {
+      "host": "minimum",
+      "env": {
+        "core": "6.8",
+        "active_plugins": [
+          "wps-specimen/wps-specimen.php"
+        ],
+        "php": "8.3.35"
+      },
+      "variant": "discovery",
+      "runs": [
+        {
+          "ready": 198,
+          "requests": 42,
+          "bytes": 586528,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "discovery.js": 1432,
+            "app.js": 8479
+          },
+          "react": 1,
+          "search": 23
+        },
+        {
+          "ready": 208,
+          "requests": 42,
+          "bytes": 586528,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "discovery.js": 1432,
+            "app.js": 8479
+          },
+          "react": 1,
+          "search": 8
+        },
+        {
+          "ready": 191,
+          "requests": 42,
+          "bytes": 586528,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "discovery.js": 1432,
+            "app.js": 8479
+          },
+          "react": 1,
+          "search": 7
+        },
+        {
+          "ready": 214,
+          "requests": 42,
+          "bytes": 586528,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "discovery.js": 1432,
+            "app.js": 8479
+          },
+          "react": 1,
+          "search": 8
+        },
+        {
+          "ready": 231,
+          "requests": 42,
+          "bytes": 586528,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "discovery.js": 1432,
+            "app.js": 8479
+          },
+          "react": 1,
+          "search": 23
+        }
+      ],
+      "captures": [
+        {
+          "overflow": false,
+          "root": false,
+          "lang": "fa-IR",
+          "dir": "rtl",
+          "zoom": "1",
+          "regular": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 68
+            }
+          ],
+          "bold": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 13
+            }
+          ],
+          "file": "minimum-discovery-wide.png",
+          "sha256": "5c04bff9f6f9adf35b74734ab74351c44b44d6786dc1786078b088bafae76057"
+        },
+        {
+          "overflow": false,
+          "root": false,
+          "lang": "fa-IR",
+          "dir": "rtl",
+          "zoom": "1",
+          "regular": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 67
+            }
+          ],
+          "bold": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 13
+            }
+          ],
+          "file": "minimum-discovery-narrow.png",
+          "sha256": "e3cdcf7621c94839283f444756d57c30ed072de0766d779a0eec1866becf21d8"
+        },
+        {
+          "overflow": false,
+          "root": false,
+          "lang": "fa-IR",
+          "dir": "rtl",
+          "zoom": "2",
+          "regular": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 68
+            }
+          ],
+          "bold": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 13
+            }
+          ],
+          "file": "minimum-discovery-zoom.png",
+          "sha256": "0db8a3cb51201e416730492c5ec1099a2af3852e9cd48987b33e335c7a66e8b7"
+        }
+      ],
+      "exports": {
+        "controls": [
+          "Card",
+          "CardBody",
+          "CardHeader",
+          "SearchControl",
+          "Navigator",
+          "ComboboxControl",
+          "FormTokenField",
+          "TextControl",
+          "ToggleControl"
+        ],
+        "commands": false,
+        "theme": false,
+        "colors": false,
+        "data": false,
+        "ui": false,
+        "icons": false
+      },
+      "task": {
+        "complete": true,
+        "actions": [
+          "#wps-title",
+          "#wps-search",
+          "one result",
+          "#wps-endpoint",
+          "save connection",
+          "return"
+        ],
+        "elapsedMs": 439,
+        "wrongDestinations": 0,
+        "help": 0
+      }
+    },
+    {
+      "host": "minimum",
+      "env": {
+        "core": "6.8",
+        "active_plugins": [
+          "wps-specimen/wps-specimen.php"
+        ],
+        "php": "8.3.35"
+      },
+      "variant": "workspace",
+      "runs": [
+        {
+          "ready": 170,
+          "requests": 41,
+          "bytes": 588695,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "workspace.js": 3599,
+            "app.js": 8479
+          },
+          "react": 1
+        },
+        {
+          "ready": 174,
+          "requests": 41,
+          "bytes": 588695,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "workspace.js": 3599,
+            "app.js": 8479
+          },
+          "react": 1
+        },
+        {
+          "ready": 185,
+          "requests": 41,
+          "bytes": 588695,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "workspace.js": 3599,
+            "app.js": 8479
+          },
+          "react": 1
+        },
+        {
+          "ready": 191,
+          "requests": 41,
+          "bytes": 588695,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "workspace.js": 3599,
+            "app.js": 8479
+          },
+          "react": 1
+        },
+        {
+          "ready": 178,
+          "requests": 41,
+          "bytes": 588695,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "workspace.js": 3599,
+            "app.js": 8479
+          },
+          "react": 1
+        }
+      ],
+      "captures": [
+        {
+          "overflow": false,
+          "root": false,
+          "lang": "fa-IR",
+          "dir": "rtl",
+          "zoom": "1",
+          "regular": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 55
+            }
+          ],
+          "bold": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 15
+            }
+          ],
+          "file": "minimum-workspace-wide.png",
+          "sha256": "19843c0d02895ee4c1a612219bfbdb408496938fdcae801fb1b8d375a925e9b9"
+        },
+        {
+          "overflow": false,
+          "root": false,
+          "lang": "fa-IR",
+          "dir": "rtl",
+          "zoom": "1",
+          "regular": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 54
+            }
+          ],
+          "bold": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 15
+            }
+          ],
+          "file": "minimum-workspace-narrow.png",
+          "sha256": "8191767e31acde043b468ad481dceb4ff1cdeb3a63aaa6817d2a692469fea702"
+        },
+        {
+          "overflow": false,
+          "root": false,
+          "lang": "fa-IR",
+          "dir": "rtl",
+          "zoom": "2",
+          "regular": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 55
+            }
+          ],
+          "bold": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 15
+            }
+          ],
+          "file": "minimum-workspace-zoom.png",
+          "sha256": "3f2fcdba4436c8192f5e28e39758d05e88035c2ab5f56d935d52ffc42d07af88"
+        }
+      ],
+      "exports": {
+        "controls": [
+          "Card",
+          "CardBody",
+          "CardHeader",
+          "SearchControl",
+          "Navigator",
+          "ComboboxControl",
+          "FormTokenField",
+          "TextControl",
+          "ToggleControl"
+        ],
+        "commands": false,
+        "theme": false,
+        "colors": false,
+        "data": false,
+        "ui": false,
+        "icons": false
+      },
+      "task": {
+        "complete": false,
+        "actions": [
+          "filter ready",
+          "inspect",
+          "return"
+        ],
+        "elapsedMs": 271,
+        "wrongDestinations": 0,
+        "help": 0
+      }
+    },
+    {
+      "host": "current",
+      "env": {
+        "core": "7.2",
+        "active_plugins": [
+          "wps-specimen/wps-specimen.php"
+        ],
+        "php": "8.3.35"
+      },
+      "variant": "simple",
+      "runs": [
+        {
+          "ready": 368,
+          "requests": 90,
+          "bytes": 1640591,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "app.js": 8479
+          },
+          "react": 1
+        },
+        {
+          "ready": 390,
+          "requests": 90,
+          "bytes": 1640591,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "app.js": 8479
+          },
+          "react": 1
+        },
+        {
+          "ready": 356,
+          "requests": 90,
+          "bytes": 1640591,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "app.js": 8479
+          },
+          "react": 1
+        },
+        {
+          "ready": 339,
+          "requests": 90,
+          "bytes": 1640591,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "app.js": 8479
+          },
+          "react": 1
+        },
+        {
+          "ready": 341,
+          "requests": 90,
+          "bytes": 1640591,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "app.js": 8479
+          },
+          "react": 1
+        }
+      ],
+      "captures": [
+        {
+          "overflow": false,
+          "root": false,
+          "lang": "fa-IR",
+          "dir": "rtl",
+          "zoom": "1",
+          "regular": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 68
+            }
+          ],
+          "bold": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 13
+            }
+          ],
+          "file": "current-simple-wide.png",
+          "sha256": "9709e8ca9823de4ba1ae86d973407e0d5c8904842ffc7900ca1851a6a7d9be0b"
+        },
+        {
+          "overflow": false,
+          "root": false,
+          "lang": "fa-IR",
+          "dir": "rtl",
+          "zoom": "1",
+          "regular": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 67
+            }
+          ],
+          "bold": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 13
+            }
+          ],
+          "file": "current-simple-narrow.png",
+          "sha256": "a3fba6a62473295b3fc4053eea0cbecb5ea170a492352aac02a1811dc848b7ea"
+        },
+        {
+          "overflow": false,
+          "root": false,
+          "lang": "fa-IR",
+          "dir": "rtl",
+          "zoom": "2",
+          "regular": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 68
+            }
+          ],
+          "bold": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 13
+            }
+          ],
+          "file": "current-simple-zoom.png",
+          "sha256": "fbb97daf7ae8179f925190289b95f4364f3ecea0b8f3b84785d4bf7d22857d25"
+        }
+      ],
+      "exports": {
+        "controls": [
+          "Card",
+          "CardBody",
+          "CardHeader",
+          "SearchControl",
+          "Navigator",
+          "ComboboxControl",
+          "FormTokenField",
+          "TextControl",
+          "ToggleControl"
+        ],
+        "commands": true,
+        "theme": true,
+        "colors": false,
+        "data": false,
+        "ui": false,
+        "icons": false
+      },
+      "task": {
+        "complete": true,
+        "actions": [
+          "toggle",
+          "save delivery"
+        ],
+        "elapsedMs": 555,
+        "wrongDestinations": 0,
+        "help": 0
+      }
+    },
+    {
+      "host": "current",
+      "env": {
+        "core": "7.2",
+        "active_plugins": [
+          "wps-specimen/wps-specimen.php"
+        ],
+        "php": "8.3.35"
+      },
+      "variant": "discovery",
+      "runs": [
+        {
+          "ready": 379,
+          "requests": 91,
+          "bytes": 1642023,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "discovery.js": 1432,
+            "app.js": 8479
+          },
+          "react": 1,
+          "search": 24
+        },
+        {
+          "ready": 369,
+          "requests": 91,
+          "bytes": 1642023,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "discovery.js": 1432,
+            "app.js": 8479
+          },
+          "react": 1,
+          "search": 7
+        },
+        {
+          "ready": 325,
+          "requests": 91,
+          "bytes": 1642023,
+          "owned": {
+            "style.css": 1507,
+            "discovery.js": 1432,
+            "model.js": 1347,
+            "app.js": 8479
+          },
+          "react": 1,
+          "search": 9
+        },
+        {
+          "ready": 350,
+          "requests": 91,
+          "bytes": 1642023,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "discovery.js": 1432,
+            "app.js": 8479
+          },
+          "react": 1,
+          "search": 6
+        },
+        {
+          "ready": 336,
+          "requests": 91,
+          "bytes": 1642023,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "discovery.js": 1432,
+            "app.js": 8479
+          },
+          "react": 1,
+          "search": 9
+        }
+      ],
+      "captures": [
+        {
+          "overflow": false,
+          "root": false,
+          "lang": "fa-IR",
+          "dir": "rtl",
+          "zoom": "1",
+          "regular": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 68
+            }
+          ],
+          "bold": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 13
+            }
+          ],
+          "file": "current-discovery-wide.png",
+          "sha256": "7652f0bfa0b85d2d180057ee722ae138762826fa2489c5b6e9771d207d990331"
+        },
+        {
+          "overflow": false,
+          "root": false,
+          "lang": "fa-IR",
+          "dir": "rtl",
+          "zoom": "1",
+          "regular": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 67
+            }
+          ],
+          "bold": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 13
+            }
+          ],
+          "file": "current-discovery-narrow.png",
+          "sha256": "53ebf2152990777700a2e5823fb565777a8156dc8fcb167cb95cfb23b12ccde4"
+        },
+        {
+          "overflow": false,
+          "root": false,
+          "lang": "fa-IR",
+          "dir": "rtl",
+          "zoom": "2",
+          "regular": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 68
+            }
+          ],
+          "bold": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 13
+            }
+          ],
+          "file": "current-discovery-zoom.png",
+          "sha256": "1afbbdbb25ce805fae711b0c265d23c7f707788b02615194a6760d884c2d881e"
+        }
+      ],
+      "exports": {
+        "controls": [
+          "Card",
+          "CardBody",
+          "CardHeader",
+          "SearchControl",
+          "Navigator",
+          "ComboboxControl",
+          "FormTokenField",
+          "TextControl",
+          "ToggleControl"
+        ],
+        "commands": true,
+        "theme": true,
+        "colors": false,
+        "data": false,
+        "ui": false,
+        "icons": false
+      },
+      "task": {
+        "complete": true,
+        "actions": [
+          "#wps-title",
+          "#wps-search",
+          "one result",
+          "#wps-endpoint",
+          "save connection",
+          "return"
+        ],
+        "elapsedMs": 533,
+        "wrongDestinations": 0,
+        "help": 0
+      }
+    },
+    {
+      "host": "current",
+      "env": {
+        "core": "7.2",
+        "active_plugins": [
+          "wps-specimen/wps-specimen.php"
+        ],
+        "php": "8.3.35"
+      },
+      "variant": "workspace",
+      "runs": [
+        {
+          "ready": 309,
+          "requests": 90,
+          "bytes": 1644190,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "workspace.js": 3599,
+            "app.js": 8479
+          },
+          "react": 1
+        },
+        {
+          "ready": 341,
+          "requests": 90,
+          "bytes": 1644190,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "workspace.js": 3599,
+            "app.js": 8479
+          },
+          "react": 1
+        },
+        {
+          "ready": 371,
+          "requests": 90,
+          "bytes": 1644190,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "workspace.js": 3599,
+            "app.js": 8479
+          },
+          "react": 1
+        },
+        {
+          "ready": 398,
+          "requests": 90,
+          "bytes": 1644190,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "workspace.js": 3599,
+            "app.js": 8479
+          },
+          "react": 1
+        },
+        {
+          "ready": 375,
+          "requests": 90,
+          "bytes": 1644190,
+          "owned": {
+            "style.css": 1507,
+            "model.js": 1347,
+            "workspace.js": 3599,
+            "app.js": 8479
+          },
+          "react": 1
+        }
+      ],
+      "captures": [
+        {
+          "overflow": false,
+          "root": false,
+          "lang": "fa-IR",
+          "dir": "rtl",
+          "zoom": "1",
+          "regular": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 55
+            }
+          ],
+          "bold": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 15
+            }
+          ],
+          "file": "current-workspace-wide.png",
+          "sha256": "de5281e2694530ffd7c51d188381770c89a4e4cfe7e368b513708d22a89038ee"
+        },
+        {
+          "overflow": false,
+          "root": false,
+          "lang": "fa-IR",
+          "dir": "rtl",
+          "zoom": "1",
+          "regular": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 54
+            }
+          ],
+          "bold": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 15
+            }
+          ],
+          "file": "current-workspace-narrow.png",
+          "sha256": "d467f79ebe6c499b847c83e391144c2cfc90dafecbb1e7423c6b06259eb1ee39"
+        },
+        {
+          "overflow": false,
+          "root": false,
+          "lang": "fa-IR",
+          "dir": "rtl",
+          "zoom": "2",
+          "regular": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 55
+            }
+          ],
+          "bold": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 15
+            }
+          ],
+          "file": "current-workspace-zoom.png",
+          "sha256": "84379408463aa3d9910e2d82bb13441e325a680f6070def3caca24fe57198448"
+        }
+      ],
+      "exports": {
+        "controls": [
+          "Card",
+          "CardBody",
+          "CardHeader",
+          "SearchControl",
+          "Navigator",
+          "ComboboxControl",
+          "FormTokenField",
+          "TextControl",
+          "ToggleControl"
+        ],
+        "commands": true,
+        "theme": true,
+        "colors": false,
+        "data": false,
+        "ui": false,
+        "icons": false
+      },
+      "task": {
+        "complete": false,
+        "actions": [
+          "filter ready",
+          "inspect",
+          "return"
+        ],
+        "elapsedMs": 365,
+        "wrongDestinations": 0,
+        "help": 0
+      }
+    }
+  ]
+}

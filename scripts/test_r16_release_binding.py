@@ -18,7 +18,8 @@ from test_r15_evidence import duplicate
 class R16Release(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.files = snapshot(ROOT / "skills/ui-ux-skill")
+        from r17_source_binding import r17_predecessor
+        cls.files = r17_predecessor(snapshot(ROOT / "skills/ui-ux-skill"))
         cls.binding = load_json(ROOT / BINDING)
 
     def test_exact_predecessor_and_historical_lineage(self):

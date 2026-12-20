@@ -210,6 +210,9 @@ async function inspectCompatibility(page, service) {
             assert.equal(await endpoint.inputValue(), "http://invalid-r13.example.test");
             const help = await endpoint.evaluate(node => (node.getAttribute("aria-describedby") || "").split(/\s+/).map(id => document.getElementById(id)?.textContent || "").join(" "));
             assert.match(help, language === "fa" ? /معتبر/ : /valid value/);
+            await section("general"); await page.goBack(); await focusIs(page, "wps-endpoint");
+            assert.equal(new URL(page.url()).hash, "#wps-field-endpoint");
+            await section("advanced");
             await section("general"); await page.goBack(); await focusIs(page, "heading-advanced");
             assert.equal(await endpoint.getAttribute("aria-invalid"), "true");
             await capture(page, `r13-errors-${service}-${language}-${width}`, language, "discovery", service);

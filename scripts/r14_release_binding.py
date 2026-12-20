@@ -11,8 +11,14 @@ RECORDS={**ACCEPTED,
  "evals/r14-source.json":"def8b6c1b0544e3447d8ed2d05c3560cc8e0216f4a8e985eeba5be13530610f4"}
 
 def r14_release_predecessor(actual,binding=None,*,root=ROOT,result=None,record=None):
+    if isinstance(actual, dict) and actual.get("VERSION") == version_digest("3.8.0"):
+        from r17_release_binding import r17_release_predecessor
+        actual = r17_release_predecessor(actual, root=root)
     if isinstance(actual,dict) and actual.get("VERSION")==version_digest("3.7.2"):
-        from r16_release_binding import r16_release_predecessor
+        from r16_release_binding import AFTER, r16_release_predecessor
+        if tree_digest(actual) != AFTER:
+            from r17_source_binding import r17_predecessor
+            actual = r17_predecessor(actual, root=root)
         actual=r16_release_predecessor(actual,root=root)
     if isinstance(actual,dict) and actual.get("VERSION")==version_digest("3.7.1"):
         from r15_release_binding import r15_release_predecessor

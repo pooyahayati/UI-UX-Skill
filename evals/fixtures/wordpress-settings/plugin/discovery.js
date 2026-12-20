@@ -21,7 +21,10 @@
             {id: "credentialAction", group: "advanced", label: fa ? "کلید اتصال" : "Connection credential", help: fa ? "حفظ، جایگزینی یا حذف مقدار حساس" : "Keep, replace or remove the credential", aliases: ["API key", "token", "کلید", "توکن"]}
         ].map(item => ({...item, capability: "manage_options"}));
     }
-    const api = {normalize, search, catalog};
+    function permitted(fa, capabilities) {
+        return catalog(fa).filter(item => item.visible !== false && capabilities.includes(item.capability));
+    }
+    const api = {normalize, search, catalog, permitted};
     if (typeof module !== "undefined" && module.exports) { module.exports = api; }
     else { root.WPSDiscovery = api; }
 })(typeof window === "undefined" ? globalThis : window);

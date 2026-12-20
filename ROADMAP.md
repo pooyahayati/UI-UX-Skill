@@ -6,10 +6,14 @@ The live work queue is below. Completed work is summarized in [history](#complet
 
 | Item | State |
 | --- | --- |
-| Updated | 2026-12-13 |
+| Updated | 2026-12-20 |
 | Released baseline | [v3.7.2](https://github.com/pooyahayati/UI-UX-Skill/releases/tag/v3.7.2) with public assets and managed local installation verified 2026-12-13 |
-| Current workstream | R16 complete with no active package |
-| Acceptance | Seven bounded corrections. See [R16 evidence and limits](docs/R16_EXECUTION.md) |
+| Current workstream | R17 WordPress Admin Design System · implementation complete, preparing 3.8.0 |
+| Acceptance | [R17 criteria and verification](docs/R17_WORDPRESS_ADMIN_DESIGN_SYSTEM.md) for three plugin-owned page patterns |
+| Completed R17 packages | 7 of 7 |
+| Active R17 package | None |
+| Next R17 package | None |
+| R17 execution authority | [Owner-authorized local implementation and tests](docs/R17_EXECUTION.md#authority) |
 | Completed R16 packages | 7 of 7 |
 | Active R16 package | None |
 | Next R16 package | None |
@@ -36,9 +40,25 @@ The live work queue is below. Completed work is summarized in [history](#complet
 | Completed WPS packages | 7 of 7 |
 | Active WPS package | None |
 | Next WPS package | None |
-| Execution authority | Historical execution remains attached to [WPS](evals/wordpress-settings/EXECUTION.md) and [R14 delivery](docs/R14_EXECUTION.md#authority), within those completed scopes. R16 permissions are recorded separately above |
+| Execution authority | Earlier decisions cover their recorded work only. See [WPS](evals/wordpress-settings/EXECUTION.md) and the separate authority entries above. |
 | Accountable role | Engineering lead / maintainer; one implementation writer |
-| Delivery | [3.7.2 delivery](docs/releases/3.7.2.md) merged, published and verified locally |
+| Delivery | [3.8.0 authorized for merge, release and managed local update](docs/releases/3.8.0.md#authority) |
+
+## R17 WordPress Admin Design System
+
+Improve how administrators find, understand and change settings, then return to their work. Keep the existing WordPress route and design approval sequence.
+
+Work in priority order under the [execution decision](docs/R17_EXECUTION.md#authority). This table is the only R17 status ledger.
+
+| Package | Deliverable | Status | Entry condition | Acceptance criteria |
+| --- | --- | --- | --- | --- |
+| R17.1 | Classify screens and establish a baseline | Completed | Owner instruction to implement R17.1 | [2026-12-20 Host matrix and comparison baseline](docs/R17_EXECUTION.md#r171) |
+| R17.2 | Visual foundations and short settings | Completed | Accepted R17.1 | [2026-12-20 Two independent settings actions](docs/R17_EXECUTION.md#r172) |
+| R17.3 | Advanced settings and direct navigation | Completed | Accepted R17.2 | [2026-12-20 Search, commands and permissions](docs/R17_EXECUTION.md#r173) |
+| R17.4 | Operational lists, details and reporting | Completed | Accepted R17.3 | [2026-12-20 Record selection and recovery](docs/R17_EXECUTION.md#r174) |
+| R17.5 | Interaction feedback, icons and motion | Completed | Accepted R17.4 | [2026-12-20 Keyboard, status and motion](docs/R17_EXECUTION.md#r175) |
+| R17.6 | Rendered examples, usability and speed | Completed | Accepted R17.5 | [2026-12-20 Measured comparison and rendered references](docs/R17_EXECUTION.md#r176) |
+| R17.7 | Verify Skill behavior and integration | Completed | Accepted R17.6 | [2026-12-20 Integration and independent responses](docs/R17_EXECUTION.md#r177) |
 
 ## R16 audit remediation
 
@@ -275,7 +295,7 @@ The historical five-product evaluation was source-based in the same session, not
 
 ## Updating this roadmap
 
-- Allowed package states: `Not started`, `In progress`, `Blocked`, `Completed`, `Reopened`. Keep one active implementation package in the current workstream; an unstarted prerequisite alone is not a blocker. Closed WPS/R11/R12/R13/R14 ledgers and the live R15 ledger remain separate.
+- Allowed package states are `Not started`, `In progress`, `Blocked`, `Completed` and `Reopened`. Keep at most one active package in the current workstream. Preserve closed ledgers separately. An unstarted prerequisite alone does not mark a package blocked.
 - Update the package row, completed count, active/next package and authority together. Started work needs an execution-record link; completion needs dated acceptance evidence and satisfied prerequisites.
 - Record the checked revision, actual checks, remaining limits and lead acceptance in the linked record. Keep local changes separate from integration/publication evidence.
 - Retain useful completed evidence in tables/archives, not repeated execution prose. Archives are historical snapshots, never competing live trackers.
