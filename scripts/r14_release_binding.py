@@ -13,7 +13,8 @@ RECORDS={**ACCEPTED,
 def r14_release_predecessor(actual,binding=None,*,root=ROOT,result=None,record=None):
     if isinstance(actual, dict) and actual.get("VERSION") == version_digest("3.8.0"):
         from r17_release_binding import r17_release_predecessor
-        actual = r17_release_predecessor(actual, root=root)
+        from r18_source_binding import released_view
+        actual = r17_release_predecessor(released_view(actual, root=root), root=root)
     if isinstance(actual,dict) and actual.get("VERSION")==version_digest("3.7.2"):
         from r16_release_binding import AFTER, r16_release_predecessor
         if tree_digest(actual) != AFTER:

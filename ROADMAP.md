@@ -8,8 +8,12 @@ The live work queue is below. Completed work is summarized in [history](#complet
 | --- | --- |
 | Updated | 2026-12-20 |
 | Released baseline | [v3.8.0](https://github.com/pooyahayati/UI-UX-Skill/releases/tag/v3.8.0) with public assets and managed local installation verified 2026-12-20 |
-| Current workstream | R17 WordPress Admin Design System · all seven stages and delivery complete |
-| Acceptance | [R17 criteria and verification](docs/R17_WORDPRESS_ADMIN_DESIGN_SYSTEM.md) for three plugin-owned page patterns |
+| Current workstream | R18 audit corrections · eight findings addressed locally |
+| Acceptance | [R18 local verification and limits](docs/R18_EXECUTION.md) |
+| Completed R18 packages | 6 of 6 |
+| Active R18 package | None |
+| Next R18 package | None |
+| R18 execution authority | [Owner-authorized local corrections](docs/R18_EXECUTION.md#authority) |
 | Completed R17 packages | 7 of 7 |
 | Active R17 package | None |
 | Next R17 package | None |
@@ -43,6 +47,17 @@ The live work queue is below. Completed work is summarized in [history](#complet
 | Execution authority | Earlier decisions cover their recorded work only. See [WPS](evals/wordpress-settings/EXECUTION.md) and the separate authority entries above. |
 | Accountable role | Engineering lead / maintainer; one implementation writer |
 | Delivery | [3.8.0 merged, published and installed locally](docs/releases/3.8.0.md) |
+
+## R18 audit remediation
+
+| Package | Deliverable | Status | Entry condition | Acceptance evidence |
+| --- | --- | --- | --- | --- |
+| R18.1 | Preserve unsent edits and independent failures | Completed | Owner instruction to implement R18.1 | [2026-12-20 Save and recovery](docs/R18_EXECUTION.md#r181) |
+| R18.2 | Handle revoked settings access | Completed | Accepted R18.1 | [2026-12-20 Denied reads and writes](docs/R18_EXECUTION.md#r182) |
+| R18.3 | Respect user focus after delayed validation | Completed | Accepted R18.2 | [2026-12-20 Field and section navigation](docs/R18_EXECUTION.md#r183) |
+| R18.4 | Find authorized settings by label and task | Completed | Accepted R18.3 | [2026-12-20 Bilingual search](docs/R18_EXECUTION.md#r184) |
+| R18.5 | Verify design approvals and theme scope | Completed | Accepted R18.4 | [2026-12-20 Independent responses and Material checks](docs/R18_EXECUTION.md#r185) |
+| R18.6 | Match the published preview to the reviewed base | Completed | Accepted R18.5 | [2026-12-20 Two-owner recovery](docs/R18_EXECUTION.md#r186) |
 
 ## R17 WordPress Admin Design System
 

@@ -1,0 +1,20 @@
+{
+  "version": "3.8.0",
+  "checks": [
+    {
+      "file": "ui-ux-plugin-v3.8.0.zip",
+      "sha256": "1d7cd074e96191a78b2846b4d9bfdd981e7697e626f80819867726c3be31a3ad",
+      "members": 99,
+      "crc": "passed",
+      "canonical_source_identity": "passed"
+    },
+    {
+      "file": "ui-ux-skill-claude-v3.8.0.zip",
+      "sha256": "3ca30014ab96d769e5c3e26205fb08c79e15864d55347e9c47383353465e2096",
+      "members": 92,
+      "crc": "passed",
+      "canonical_source_identity": "passed"
+    }
+  ],
+  "scope": "Actual supplied archives, checksum manifest and complete canonical source identity; not browser/model evidence"
+}

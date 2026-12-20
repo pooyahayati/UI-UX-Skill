@@ -36,7 +36,7 @@ function behaviorHashes() {
 const initialFixture = fixtureHashes(), initialBehavior = behaviorHashes(), runnerHash = sha(__filename);
 const record = (id, detail) => observations.push({id, status: "passed", method: "real-admin-browser", detail});
 const baseFor = service => service === "current" ? "http://127.0.0.1:8790" : "http://127.0.0.1:8791";
-const containerFor = service => "uiux-r16-wps-" + service + "-1";
+const containerFor = service => (process.env.WPS_R18 === "1" ? "uiux-r18-audit-" : "uiux-r16-wps-") + service + "-1";
 const password = service => execFileSync(docker, ["exec", containerFor(service), "printenv", "WPS_ADMIN_PASSWORD"], {encoding: "utf8"}).trim();
 const waitState = (page, state) => page.locator("#wps-root[data-state=" + state + "]").waitFor();
 async function login(context, service, user = "wps-admin") {
@@ -169,7 +169,8 @@ async function inspectCompatibility(page, service) {
             actualRootDirection: getComputedStyle(document.getElementById("wps-root")).direction};
     });
     assert.ok(Object.values(details.exports).every(Boolean), "Public component export absent on " + service);
-    assert.ok(details.styles.some(style => (style.id === "wp-components-css" || style.handles.includes("wp-components")) && style.loadedRules > 0), "Missing loaded native components stylesheet");
+    const componentsId = await page.evaluate(() => document.documentElement.dir === "rtl" ? "wp-components-rtl-css" : "wp-components-css");
+    assert.ok(details.styles.some(style => (style.id === componentsId || style.handles.includes("wp-components")) && style.loadedRules > 0), "Missing loaded native components stylesheet");
     assert.ok(details.styles.some(style => style.id === "wps-style-css"), "Missing scoped fixture stylesheet");
     const version = JSON.parse(execFileSync(docker, ["exec", containerFor(service), "php", "-r",
         "require '/var/www/html/wp-load.php'; echo json_encode(array('core'=>get_bloginfo('version'),'php'=>PHP_VERSION,'plugins'=>get_option('active_plugins')));"], {encoding: "utf8"}));
@@ -378,13 +379,19 @@ async function workspaceChecks(browser) {
         try {
             await page.getByRole("button", {name: "Save technical settings", exact: true}).click(); await waitState(page, "saving");
             await nav(page, "Report identity").click(); assert.equal(await page.locator("#wps-endpoint").isVisible(), false);
+            await page.locator("#wps-search").fill("callback");
         } finally { releaseValidation(); }
-        await waitState(page, "rejected"); await page.unroute("**/admin-ajax.php?action=wps_specimen"); await focusIs(page, "wps-endpoint");
+        await waitState(page, "rejected"); await page.unroute("**/admin-ajax.php?action=wps_specimen");
+        await focusIs(page, "wps-search");
+        assert.equal(await page.locator("#wps-search").inputValue(), "callback");
+        assert.equal(await page.locator("#wps-endpoint").isVisible(), false);
+        assert.equal(new URL(page.url()).hash, "#wps-section-general");
+        await page.locator(".wps-field-errors button").press("Enter"); await focusIs(page, "wps-endpoint");
         assert.equal(await page.locator("#wps-endpoint").isVisible(), true);
         assert.equal(await page.locator("#wps-endpoint").inputValue(), "http://invalid-r12.example.test");
         assert.equal(await page.locator("#wps-endpoint").getAttribute("aria-invalid"), "true");
         assert.equal(await nav(page, "Technical connection settings").getAttribute("aria-current"), "page");
-        assert.equal(new URL(page.url()).hash, "#wps-section-advanced", "Late validation revealed a section inconsistent with its URL destination");
+        assert.equal(new URL(page.url()).hash, "#wps-field-endpoint", "Explicit validation link must match its field");
         const endpointHelp = await page.locator("#wps-endpoint").evaluate(node => (node.getAttribute("aria-describedby") || "").split(/\s+/)
             .map(id => document.getElementById(id)?.textContent || "").join(" "));
         assert.match(endpointHelp, /HTTPS/, "Validation replaced the actionable endpoint format guidance");
@@ -432,7 +439,7 @@ async function workspaceChecks(browser) {
         assert.equal(await credentialAction.inputValue(), "keep");
         assert.equal(await page.locator("#wps-endpoint").inputValue(), retainedEndpoint);
         assert.deepEqual(await savedState(page), beforeInvalid);
-        record("D05", "A real validation response arriving after navigation away reopens the hidden technical section, synchronizes its URL destination, focuses the invalid endpoint and preserves HTTPS guidance in its associated help. After further navigation, keyboard activation of the persistent field-error link returns to that field/destination. Empty replacement-credential validation creates a real field error; choosing keep/remove removes both field and error destination. A delayed replacement validation arriving after a keep choice cannot restore a dangling field/error link. Current action and endpoint drafts survive; server state remains unchanged.");
+        record("D05", "A real validation response arriving after navigation away preserves search, URL and focus. Explicit error selection focuses the invalid endpoint and preserves HTTPS guidance in its associated help. After further navigation, keyboard activation of the persistent field-error link returns to that field/destination. Empty replacement-credential validation creates a real field error; choosing keep/remove removes both field and error destination. A delayed replacement validation arriving after a keep choice cannot restore a dangling field/error link. Current action and endpoint drafts survive; server state remains unchanged.");
 
         const beforeDenied = await savedState(page), readerContext = await browser.newContext();
         try {

@@ -1,0 +1,712 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-20",
+  "recorded_at": "2026-12-20T14:58:37.118Z",
+  "recorded_timezone": "Asia/Tehran",
+  "git_head": "4f342ee1cf97abcf5b5ed41d03541952eaa3831c",
+  "scope": "full R12 discovery and workspace",
+  "complete": true,
+  "omitted_observations": [],
+  "runner_sha256": "bbc667e4e1b57071692b9957d93eed1c73d77ddfd64489b07e12462fd87b4e45",
+  "fixture_hashes": {
+    "app.js": "3f914f2fd1ee37873995c7fdce1bef01abe082d28935e9240ab1ca1781d7c964",
+    "discovery.js": "50239bf6836116e1984c30f940f0bc1b16a7f61d163a2266eab8e949fd656a33",
+    "fonts/OFL.txt": "e6f4ce7b6c830d5a25a4f8ac777c267cd7d3c180bc2a7150ca57cbb9b280c4b7",
+    "fonts/Vazirmatn-Bold.ttf": "f635fdbea28f265de395ba83b4b1570dcf2f58d13c65469e61903b1c2d2ae723",
+    "fonts/Vazirmatn-Regular.ttf": "b69fd4c680b8f3f225feabcc655a2c585d97627b8f5f5c0f9985e894069f3a56",
+    "index.asset.php": "6da7e26c56ba043507099a7ea209ed527bfc051f4760afe801c650a30ef98186",
+    "model.js": "4aef864ea6a34fa8482d97b710070bee6c79fce5b8f3aeeadb012e828ca48448",
+    "style.css": "04713285fecafb083e74737e62269d87a839ba91fa96a6fd4c0cbb79f4ef5bac",
+    "workspace.js": "dea3a370f16f14c0c332869919a0441e4230140fdfa1ddcbd982f6acc4e023d5",
+    "wps-specimen.php": "92e71f1e9df79c8d28d006683db775eb9e7a954c32024ede41f0b4c72631662a"
+  },
+  "behavior_hashes": {
+    "references/products/wordpress-plugin.md": "2018161c4621a4709cda95ceaed7d9295050da736196ba7bc4d562beae1b7f0e",
+    "references/products/wordpress/components.md": "aee2578533fb07dfc9b8c8955b9e8ceef7b8fdcb5bf480ee6a8c0c29ae9c310c",
+    "references/products/wordpress/settings.md": "e9d0179ed349103371e74f58b4d0d68bac550666b3a443eefd2650d415bee8ea"
+  },
+  "browser": "159.0.4402.72",
+  "compatibility": [
+    {
+      "service": "current",
+      "base": "http://127.0.0.1:8790",
+      "core": "7.2",
+      "php": "8.3.35",
+      "plugins": [
+        "wps-specimen/wps-specimen.php"
+      ],
+      "asset_metadata": {
+        "dependencies": [
+          "wp-components",
+          "wp-element"
+        ],
+        "version": "0.2.1"
+      },
+      "asset_metadata_kind": "maintained no-build dependency record, not generated build evidence",
+      "exports": {
+        "TextControl": true,
+        "ToggleControl": true,
+        "SelectControl": true,
+        "Button": true,
+        "Notice": true,
+        "Modal": true,
+        "Spinner": true,
+        "PanelBody": true,
+        "SearchControl": true
+      },
+      "scripts": [
+        {
+          "id": "wp-element-js",
+          "src": "http://127.0.0.1:8790/wp-includes/js/dist/element.min.js?ver=5a4b1aa0e42aad8ef7db"
+        },
+        {
+          "id": "wp-components-js-translations",
+          "src": ""
+        },
+        {
+          "id": "wp-components-js",
+          "src": "http://127.0.0.1:8790/wp-includes/js/dist/components.min.js?ver=a7540af5f396aac493e5"
+        },
+        {
+          "id": "wps-model-js",
+          "src": "http://127.0.0.1:8790/wp-content/plugins/wps-specimen/model.js?ver=0.2.1"
+        },
+        {
+          "id": "wps-discovery-js",
+          "src": "http://127.0.0.1:8790/wp-content/plugins/wps-specimen/discovery.js?ver=0.2.1"
+        },
+        {
+          "id": "wps-app-js-extra",
+          "src": ""
+        },
+        {
+          "id": "wps-app-js",
+          "src": "http://127.0.0.1:8790/wp-content/plugins/wps-specimen/app.js?ver=0.2.1"
+        }
+      ],
+      "styles": [
+        {
+          "id": "wp-components-rtl-css",
+          "href": "http://127.0.0.1:8790/wp-includes/css/dist/components/style-rtl.min.css?ver=7.2",
+          "loadedRules": 600,
+          "handles": []
+        },
+        {
+          "id": "wps-style-css",
+          "href": "http://127.0.0.1:8790/wp-content/plugins/wps-specimen/style.css?ver=0.2.1",
+          "loadedRules": 76,
+          "handles": []
+        }
+      ],
+      "actualOwnedLanguage": "en",
+      "hostLanguage": "fa-IR",
+      "actualRootDirection": "ltr"
+    },
+    {
+      "service": "minimum",
+      "base": "http://127.0.0.1:8791",
+      "core": "6.8",
+      "php": "8.3.35",
+      "plugins": [
+        "wps-specimen/wps-specimen.php"
+      ],
+      "asset_metadata": {
+        "dependencies": [
+          "wp-components",
+          "wp-element"
+        ],
+        "version": "0.2.1"
+      },
+      "asset_metadata_kind": "maintained no-build dependency record, not generated build evidence",
+      "exports": {
+        "TextControl": true,
+        "ToggleControl": true,
+        "SelectControl": true,
+        "Button": true,
+        "Notice": true,
+        "Modal": true,
+        "Spinner": true,
+        "PanelBody": true,
+        "SearchControl": true
+      },
+      "scripts": [
+        {
+          "id": "wps-model-js",
+          "src": "http://127.0.0.1:8791/wp-content/plugins/wps-specimen/model.js?ver=0.2.1"
+        },
+        {
+          "id": "wp-element-js",
+          "src": "http://127.0.0.1:8791/wp-includes/js/dist/element.min.js?ver=a4eeeadd23c0d7ab1d2d"
+        },
+        {
+          "id": "wp-components-js-translations",
+          "src": ""
+        },
+        {
+          "id": "wp-components-js",
+          "src": "http://127.0.0.1:8791/wp-includes/js/dist/components.min.js?ver=787a8a74848a09b31e37"
+        },
+        {
+          "id": "wps-discovery-js",
+          "src": "http://127.0.0.1:8791/wp-content/plugins/wps-specimen/discovery.js?ver=0.2.1"
+        },
+        {
+          "id": "wps-app-js-extra",
+          "src": ""
+        },
+        {
+          "id": "wps-app-js",
+          "src": "http://127.0.0.1:8791/wp-content/plugins/wps-specimen/app.js?ver=0.2.1"
+        }
+      ],
+      "styles": [
+        {
+          "id": "",
+          "href": "http://127.0.0.1:8791/wp-admin/load-styles.php?c=0&dir=rtl&load%5Bchunk_0%5D=dashicons,admin-bar,common,forms,admin-menu,dashboard,list-tables,edit,revisions,media,themes,about,nav-menus,wp-pointer,widgets&load%5Bchunk_1%5D=,site-icon,l10n,buttons,wp-auth-check,wp-components&ver=6.8",
+          "loadedRules": 3936,
+          "handles": [
+            "dashicons",
+            "admin-bar",
+            "common",
+            "forms",
+            "admin-menu",
+            "dashboard",
+            "list-tables",
+            "edit",
+            "revisions",
+            "media",
+            "themes",
+            "about",
+            "nav-menus",
+            "wp-pointer",
+            "widgets",
+            "",
+            "site-icon",
+            "l10n",
+            "buttons",
+            "wp-auth-check",
+            "wp-components"
+          ]
+        },
+        {
+          "id": "wps-style-css",
+          "href": "http://127.0.0.1:8791/wp-content/plugins/wps-specimen/style.css?ver=0.2.1",
+          "loadedRules": 76,
+          "handles": []
+        }
+      ],
+      "actualOwnedLanguage": "en",
+      "hostLanguage": "fa-IR",
+      "actualRootDirection": "ltr"
+    }
+  ],
+  "captures": [
+    {
+      "file": "discovery-current-fa-1440.png",
+      "sha256": "99723404622ed7a1ca56db2a4c244fff7a4d8aa116172383230033bb30389fa5",
+      "language": "fa",
+      "variant": "discovery",
+      "service": "current",
+      "theme": "light",
+      "modalSettlement": null,
+      "capturePolicy": "Wait for finite owned-modal animations and stable geometry; modal captures use the actual viewport, other pages use full-page. Screenshot finite animations disabled; animation aesthetics not evaluated.",
+      "direction": "rtl",
+      "font": "Vazirmatn, sans-serif",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "overflow": false,
+      "state": "ready",
+      "hostDirection": "rtl",
+      "toolbar": true,
+      "menu": true,
+      "hostNotices": 0,
+      "regular": true,
+      "bold": true,
+      "renderedFonts": {
+        "#wps-root h1": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Bold",
+            "isCustomFont": true,
+            "glyphCount": 13
+          }
+        ],
+        "#wps-root .wps-intro": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Regular",
+            "isCustomFont": true,
+            "glyphCount": 68
+          }
+        ]
+      }
+    },
+    {
+      "file": "discovery-recipient-fa-1440.png",
+      "sha256": "1ad4b5640d65693854feb01919dd15165ba8b720e4fa34a1d49050e62d071078",
+      "language": "fa",
+      "variant": "discovery",
+      "service": "current",
+      "theme": "light",
+      "modalSettlement": null,
+      "capturePolicy": "Wait for finite owned-modal animations and stable geometry; modal captures use the actual viewport, other pages use full-page. Screenshot finite animations disabled; animation aesthetics not evaluated.",
+      "direction": "rtl",
+      "font": "Vazirmatn, sans-serif",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "overflow": false,
+      "state": "ready",
+      "hostDirection": "rtl",
+      "toolbar": true,
+      "menu": true,
+      "hostNotices": 0,
+      "regular": true,
+      "bold": true,
+      "renderedFonts": {
+        "#wps-root h1": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Bold",
+            "isCustomFont": true,
+            "glyphCount": 13
+          }
+        ],
+        "#wps-root .wps-intro": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Regular",
+            "isCustomFont": true,
+            "glyphCount": 68
+          }
+        ]
+      }
+    },
+    {
+      "file": "discovery-current-fa-390.png",
+      "sha256": "48c762010782abef1ce580a7aa75f830a99b1fe0d9d90e3183920f8dba750f25",
+      "language": "fa",
+      "variant": "discovery",
+      "service": "current",
+      "theme": "light",
+      "modalSettlement": null,
+      "capturePolicy": "Wait for finite owned-modal animations and stable geometry; modal captures use the actual viewport, other pages use full-page. Screenshot finite animations disabled; animation aesthetics not evaluated.",
+      "direction": "rtl",
+      "font": "Vazirmatn, sans-serif",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": false,
+      "state": "ready",
+      "hostDirection": "rtl",
+      "toolbar": true,
+      "menu": true,
+      "hostNotices": 0,
+      "regular": true,
+      "bold": true,
+      "renderedFonts": {
+        "#wps-root h1": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Bold",
+            "isCustomFont": true,
+            "glyphCount": 13
+          }
+        ],
+        "#wps-root .wps-intro": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Regular",
+            "isCustomFont": true,
+            "glyphCount": 67
+          }
+        ]
+      }
+    },
+    {
+      "file": "discovery-recipient-fa-390.png",
+      "sha256": "6428f9ca108a7efc7a90e9aa36bf31e78b1e6d995d0140b5eec0c1e74ce92254",
+      "language": "fa",
+      "variant": "discovery",
+      "service": "current",
+      "theme": "light",
+      "modalSettlement": null,
+      "capturePolicy": "Wait for finite owned-modal animations and stable geometry; modal captures use the actual viewport, other pages use full-page. Screenshot finite animations disabled; animation aesthetics not evaluated.",
+      "direction": "rtl",
+      "font": "Vazirmatn, sans-serif",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": false,
+      "state": "ready",
+      "hostDirection": "rtl",
+      "toolbar": true,
+      "menu": true,
+      "hostNotices": 0,
+      "regular": true,
+      "bold": true,
+      "renderedFonts": {
+        "#wps-root h1": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Bold",
+            "isCustomFont": true,
+            "glyphCount": 13
+          }
+        ],
+        "#wps-root .wps-intro": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Regular",
+            "isCustomFont": true,
+            "glyphCount": 67
+          }
+        ]
+      }
+    },
+    {
+      "file": "discovery-minimum-en-390.png",
+      "sha256": "f15c70c5b769275af7dc0a8fb71b593bbab5497b963eb5551b8635532e3d007f",
+      "language": "en",
+      "variant": "discovery",
+      "service": "minimum",
+      "theme": "light",
+      "modalSettlement": null,
+      "capturePolicy": "Wait for finite owned-modal animations and stable geometry; modal captures use the actual viewport, other pages use full-page. Screenshot finite animations disabled; animation aesthetics not evaluated.",
+      "direction": "ltr",
+      "font": "Tahoma, Arial, sans-serif",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": false,
+      "state": "saved",
+      "hostDirection": "rtl",
+      "toolbar": true,
+      "menu": true,
+      "hostNotices": 1,
+      "regular": true,
+      "bold": true
+    },
+    {
+      "file": "workspace-current-fa-1440.png",
+      "sha256": "96983c671a63fb1fc7fe6ee57eb3a731559021c3e37673a6935b29443cdf7dd7",
+      "language": "fa",
+      "variant": "workspace",
+      "service": "current",
+      "theme": "light",
+      "modalSettlement": null,
+      "capturePolicy": "Wait for finite owned-modal animations and stable geometry; modal captures use the actual viewport, other pages use full-page. Screenshot finite animations disabled; animation aesthetics not evaluated.",
+      "direction": "rtl",
+      "font": "Vazirmatn, sans-serif",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "overflow": false,
+      "state": "ready",
+      "hostDirection": "rtl",
+      "toolbar": true,
+      "menu": true,
+      "hostNotices": 0,
+      "regular": true,
+      "bold": true,
+      "renderedFonts": {
+        "#wps-root h1": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Bold",
+            "isCustomFont": true,
+            "glyphCount": 15
+          }
+        ],
+        "#wps-root .wps-intro": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Regular",
+            "isCustomFont": true,
+            "glyphCount": 55
+          }
+        ]
+      }
+    },
+    {
+      "file": "workspace-current-fa-390.png",
+      "sha256": "8c8d3e1d28b0f87ddae3b03b173e0024db59c1c3f5407d6eb043486d17c5cecb",
+      "language": "fa",
+      "variant": "workspace",
+      "service": "current",
+      "theme": "light",
+      "modalSettlement": null,
+      "capturePolicy": "Wait for finite owned-modal animations and stable geometry; modal captures use the actual viewport, other pages use full-page. Screenshot finite animations disabled; animation aesthetics not evaluated.",
+      "direction": "rtl",
+      "font": "Vazirmatn, sans-serif",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": false,
+      "state": "ready",
+      "hostDirection": "rtl",
+      "toolbar": true,
+      "menu": true,
+      "hostNotices": 0,
+      "regular": true,
+      "bold": true,
+      "renderedFonts": {
+        "#wps-root h1": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Bold",
+            "isCustomFont": true,
+            "glyphCount": 15
+          }
+        ],
+        "#wps-root .wps-intro": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Regular",
+            "isCustomFont": true,
+            "glyphCount": 55
+          }
+        ]
+      }
+    },
+    {
+      "file": "workspace-detail-current-fa-390.png",
+      "sha256": "6e2ad78239dae9b5b7682802df6026878ae8a818635f74aba9b6990d45a1ef57",
+      "language": "fa",
+      "variant": "workspace-modal",
+      "service": "current",
+      "theme": "light",
+      "modalSettlement": {
+        "finiteAnimations": 2,
+        "stableFrames": 4,
+        "box": {
+          "x": 0,
+          "y": 550.390625,
+          "width": 390,
+          "height": 293.609375
+        },
+        "opacity": "1",
+        "viewportHeight": 844
+      },
+      "capturePolicy": "Wait for finite owned-modal animations and stable geometry; modal captures use the actual viewport, other pages use full-page. Screenshot finite animations disabled; animation aesthetics not evaluated.",
+      "direction": "rtl",
+      "font": "Vazirmatn, sans-serif",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": false,
+      "state": "ready",
+      "hostDirection": "rtl",
+      "toolbar": true,
+      "menu": true,
+      "hostNotices": 0,
+      "regular": true,
+      "bold": true,
+      "renderedFonts": {
+        "#wps-root h1": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Bold",
+            "isCustomFont": true,
+            "glyphCount": 15
+          }
+        ],
+        "#wps-root .wps-intro": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Regular",
+            "isCustomFont": true,
+            "glyphCount": 55
+          }
+        ]
+      }
+    },
+    {
+      "file": "workspace-connection-current-fa-390.png",
+      "sha256": "3b0900815f5fa653bdae5ee35d203c4516f90daef7ac28ab609cee578364b7e3",
+      "language": "fa",
+      "variant": "workspace-connection",
+      "service": "current",
+      "theme": "light",
+      "modalSettlement": null,
+      "capturePolicy": "Wait for finite owned-modal animations and stable geometry; modal captures use the actual viewport, other pages use full-page. Screenshot finite animations disabled; animation aesthetics not evaluated.",
+      "direction": "rtl",
+      "font": "Vazirmatn, sans-serif",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": false,
+      "state": "ready",
+      "hostDirection": "rtl",
+      "toolbar": true,
+      "menu": true,
+      "hostNotices": 0,
+      "regular": true,
+      "bold": true,
+      "renderedFonts": {
+        "#wps-root h1": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Bold",
+            "isCustomFont": true,
+            "glyphCount": 15
+          }
+        ],
+        "#wps-root .wps-intro": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Regular",
+            "isCustomFont": true,
+            "glyphCount": 55
+          }
+        ]
+      }
+    },
+    {
+      "file": "workspace-failed-current-fa-390.png",
+      "sha256": "08359425ae51fce70c24398b70c73ebf49d0ad65edb09e32a59883f33e45b979",
+      "language": "fa",
+      "variant": "workspace-failed",
+      "service": "current",
+      "theme": "light",
+      "modalSettlement": null,
+      "capturePolicy": "Wait for finite owned-modal animations and stable geometry; modal captures use the actual viewport, other pages use full-page. Screenshot finite animations disabled; animation aesthetics not evaluated.",
+      "direction": "rtl",
+      "font": "Vazirmatn, sans-serif",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": false,
+      "state": "ready",
+      "hostDirection": "rtl",
+      "toolbar": true,
+      "menu": true,
+      "hostNotices": 0,
+      "regular": true,
+      "bold": true,
+      "renderedFonts": {
+        "#wps-root h1": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Bold",
+            "isCustomFont": true,
+            "glyphCount": 15
+          }
+        ],
+        "#wps-root .wps-intro": [
+          {
+            "familyName": "Vazirmatn",
+            "postScriptName": "Vazirmatn-Regular",
+            "isCustomFont": true,
+            "glyphCount": 55
+          }
+        ]
+      }
+    },
+    {
+      "file": "workspace-minimum-en-390.png",
+      "sha256": "7a11d515be08993f9c265d71953d714965f8b05e695a8ad5b06500439b6f6658",
+      "language": "en",
+      "variant": "workspace",
+      "service": "minimum",
+      "theme": "light",
+      "modalSettlement": null,
+      "capturePolicy": "Wait for finite owned-modal animations and stable geometry; modal captures use the actual viewport, other pages use full-page. Screenshot finite animations disabled; animation aesthetics not evaluated.",
+      "direction": "ltr",
+      "font": "Tahoma, Arial, sans-serif",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": false,
+      "state": "ready",
+      "hostDirection": "rtl",
+      "toolbar": true,
+      "menu": true,
+      "hostNotices": 1,
+      "regular": true,
+      "bold": true
+    }
+  ],
+  "observations": [
+    {
+      "id": "D01",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "English and Persian search controls have exact single accessible names. English webhook and Persian spacing/Arabic-character alias queries reveal the actual advanced endpoint/credential controls and move focus to them."
+    },
+    {
+      "id": "D02",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Section changes and browser Back preserve title/recipient drafts. During a delayed real save, navigation and newer edits survive; server stores only the submitted title and leaves unsaved delivery values unchanged."
+    },
+    {
+      "id": "D03",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "A disabled recipient result reveals/focuses its prerequisite explanation while retaining the saved address. Notification alias discovery focuses the actual checkbox with its accessible name and native matching label/input IDs; visible-label clicks toggle and restore state. After enabling delivery, the recipient result focuses the editable field."
+    },
+    {
+      "id": "D04",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "No-result guidance is actionable, clearing/Escape restores search focus, and a saved recipient value is not indexed as searchable metadata."
+    },
+    {
+      "id": "D05",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "A real validation response arriving after navigation away preserves search, URL and focus. Explicit error selection focuses the invalid endpoint and preserves HTTPS guidance in its associated help. After further navigation, keyboard activation of the persistent field-error link returns to that field/destination. Empty replacement-credential validation creates a real field error; choosing keep/remove removes both field and error destination. A delayed replacement validation arriving after a keep choice cannot restore a dangling field/error link. Current action and endpoint drafts survive; server state remains unchanged."
+    },
+    {
+      "id": "D06",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Subscriber page access exposes neither settings root nor owned metadata scripts; read/write requests return denial without state, and saved settings remain unchanged."
+    },
+    {
+      "id": "D07",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Persian discovery and recipient dependency states at 1440/390px retain the real host toolbar/menu, local rendered Vazirmatn regular/bold and no document overflow; captures identify language, viewport and state."
+    },
+    {
+      "id": "D08",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "WordPress 6.8 loads the actual public controls/styles/dependency metadata; English LTR alias discovery, focus and endpoint save work at 390px. Notification discovery focuses the named native checkbox; matching label/input IDs and label-click toggling both directions are verified. Actual host/runtime/export metadata retained separately."
+    },
+    {
+      "id": "D09",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "The short form retains one title and one toggle with its existing save scopes; no search, tabs, local navigation or discovery/workspace script is loaded."
+    },
+    {
+      "id": "D10",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Real current/minimum-host workspace: report name/status filters, no-match clear, loading disable/recovery, details modal Tab/Escape/close focus return and retained filters. Keyboard clear focuses the report filter; keyboard start/failure/retry/completion transitions focus the persistent job status instead of the document body. Configuration is separate from unchecked connection health and its link reveals actual technical settings. Synthetic queued/running/failure/retry/completion states remain truthful, retain report rows and send no work/external requests. Persian 1440/390, RTL modal/connection/failure and minimum-host English narrow captures have no document/modal overflow."
+    },
+    {
+      "id": "D11",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Keyboard Tab reaches native search result controls, Enter reveals/focuses the actual field, and Escape from a result dismisses results and returns focus to search."
+    }
+  ],
+  "javascript_errors": [],
+  "console_warnings": []
+}

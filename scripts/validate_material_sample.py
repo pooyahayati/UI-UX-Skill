@@ -147,6 +147,8 @@ def validate_metadata(data: dict, sample: Path = SAMPLE) -> list[str]:
     secondary = data.get("secondary", {})
     if not isinstance(secondary, dict):
         return errors + ["invalid secondary record"]
+    if secondary.get("approval") is not None:
+        errors.append("secondary status cannot carry approval")
     if secondary.get("status") == "not-applicable":
         if not local_file(secondary.get("source")):
             errors.append("secondary N/A needs product source")
@@ -168,6 +170,8 @@ def validate_metadata(data: dict, sample: Path = SAMPLE) -> list[str]:
                     or localized["direction"] != authority["direction"]
                     or (authority["language"], authority["direction"]) == (identity["default_language"], identity["direction"])):
                 errors.append("secondary artifact missing or inconsistent with authority")
+            elif theme_parent is not None and localized["theme"] not in (identity["theme"], theme_parent["theme"]):
+                errors.append("secondary theme is outside the approved scope")
     else:
         errors.append("unknown secondary status")
     if local_file(data.get("handbook")):

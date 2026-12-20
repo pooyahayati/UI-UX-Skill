@@ -24,7 +24,8 @@ def r17_predecessor(actual, *, root=ROOT):
     """Match the full candidate before projecting any path back to R16."""
     if isinstance(actual, dict) and actual.get("VERSION") == version_digest("3.8.0"):
         from r17_release_binding import r17_release_predecessor
-        actual = r17_release_predecessor(actual, root=root)
+        from r18_source_binding import released_view
+        actual = r17_release_predecessor(released_view(actual, root=root), root=root)
     record = source_record(root)
     if not isinstance(actual, dict) or tree_digest(actual) != record["candidate_sha256"]:
         raise ValueError("R17 candidate inventory or content changed")

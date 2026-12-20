@@ -31,11 +31,13 @@ jobs:
           python3 evals/wordpress-settings/test_r13_evidence.py
           python3 evals/wordpress-settings/test_r14_evidence.py
           python3 evals/wordpress-settings/test_r17_evidence.py
+          python3 evals/wordpress-settings/test_r18_evidence.py
           python3 evals/wordpress-settings/test_r13_behavior.py
           node evals/wordpress-settings/test_model.cjs
           node evals/wordpress-settings/test_conflict.cjs
           node evals/wordpress-settings/test_validation.cjs
           node evals/wordpress-settings/test_discovery.cjs
+          node evals/wordpress-settings/test_r18.cjs
 
       - name: Release packaging path safety and failure preservation
         run: python3 scripts/test_package_release.py

@@ -1,6 +1,21 @@
 const assert = require("node:assert/strict");
 const D = require("../fixtures/wordpress-settings/plugin/discovery.js");
 const allowed = ["manage_options"];
+const {fieldLabels} = require("../fixtures/wordpress-settings/plugin/model.js");
+for (const fa of [true, false]) {
+    const directory = D.permitted(fa, allowed);
+    assert.equal(directory.length, 5);
+    for (const [key, labels] of Object.entries(fieldLabels)) {
+        const query = labels[fa ? 0 : 1], id = key === "secretAction" ? "credentialAction" : key;
+        assert.deepEqual(D.search(directory, query, allowed).map(x => x.id), [id], query);
+        assert.deepEqual(D.search(directory, query, []), []);
+    }
+}
+for (const [fa, term, id] of [[false, "where reports get sent back", "endpoint"],
+    [false, "address recipient", "email"], [true, "گزارش ايميل گيرنده", "email"]]) {
+    assert.deepEqual(D.search(D.permitted(fa, allowed), term, allowed).map(x => x.id), [id]);
+}
+assert.deepEqual(D.search(D.catalog(false), "recipient missingword", allowed), []);
 for (const [query, id] of [["وب هوک", "endpoint"], ["وب‌هوک", "endpoint"], ["گيرنده", "email"], ["دريافت كننده", "email"], ["كليد", "credentialAction"], ["WEBHOOK", "endpoint"]]) {
     assert.equal(D.search(D.catalog(true), query, allowed)[0]?.id, id, query);
 }

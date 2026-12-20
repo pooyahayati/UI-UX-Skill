@@ -1,4 +1,5 @@
 """Build the two stateless inputs used for R17. No inference or network access."""
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -11,7 +12,13 @@ WP = PACKS + "wordpress/"
 
 def extract(path, *headings):
     """Use complete, unmodified sections from the portable candidate."""
-    text = (SKILL / path).read_text(encoding="utf-8").strip()
+    if path == WP + "settings.md":
+        text = (HERE / "evidence/r17-settings.md.txt").read_text(encoding="utf-8")
+        if hashlib.sha256(text.encode()).hexdigest() != "06c341810d68e217d39fc5349f623052482b4d3452d1c0029639f20af9805f71":
+            raise ValueError("Historical R17 settings input changed")
+    else:
+        text = (SKILL / path).read_text(encoding="utf-8")
+    text = text.strip()
     if not headings:
         return text
     sections = re.split(r"(?m)(?=^## )", text)

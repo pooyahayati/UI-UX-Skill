@@ -281,12 +281,16 @@ function updateActions() {
   }
 }
 
-async function refreshPublished() {
-  state.published = await request("published");
+function showPublished(snapshot) {
+  state.published = snapshot;
   applyTokens(document.documentElement, state.published.tokens);
   renderSurface("published-preview", state.published);
   $("published-state").textContent = `Tenant ${state.session.tenant.toUpperCase()} · ${state.published.source} · version ${state.published.revision ?? "unavailable"}. This surface never reads a private draft.`;
   if (state.published.source !== "published") status("Appearance storage is degraded. Safe fallback is visible; no private draft was applied. Restore valid storage before publishing.", true);
+}
+
+async function refreshPublished() {
+  showPublished(await request("published"));
 }
 
 async function refreshHistory() {
@@ -391,7 +395,9 @@ async function saveRecovery() {
     throw error;
   }
   state.draft = saved; state.editBaseRevision = saved.baseRevision;
-  state.published = review.published; state.dirty = false; state.conflict = false;
+  state.preview = null; state.dirty = false; state.conflict = false;
+  // The successful conditional write confirmed this exact public base.
+  showPublished(review.published);
   fillControls(saved.config);
   $("recovery").close();
   await afterDraftSaved("Reviewed choices saved as a private draft. Review publication separately; nothing was published.");

@@ -11,6 +11,11 @@
     function acknowledge(draft, submitted, reply) {
         const next = copy(draft);
         for (const [key, value] of Object.entries(reply.settings[submitted.section])) {
+            // A disabled recipient was omitted. Discard its inactive edit only if
+            // it stayed inactive. Reset explicitly owns the entire section.
+            if (!submitted.reset && submitted.sentKeys && !submitted.sentKeys.includes(key)) {
+                if (key !== "email" || draft.delivery.enabled) { continue; }
+            }
             if (Object.hasOwn(submitted.uiValues, key) && draft[submitted.section][key] === submitted.uiValues[key]) {
                 next[submitted.section][key] = value;
             }
@@ -50,7 +55,15 @@
         }
         return {draft: next, changes, conflicts};
     }
-    const api = {copy, draftFrom, acknowledge, dirty, reconcile};
+    // Both controls and the authorized search directory read the same labels.
+    const fieldLabels = {
+        title: ["عنوان گزارش", "Report title"],
+        enabled: ["ارسال ایمیلی گزارش فعال باشد", "Enable email delivery"],
+        email: ["نشانی ایمیل دریافت‌کنندهٔ گزارش‌های دوره‌ای", "Recipient email address for scheduled reports"],
+        endpoint: ["نشانی دریافت گزارش", "Report endpoint"],
+        secretAction: ["مقدار حساس", "Credential action"],
+    };
+    const api = {copy, draftFrom, acknowledge, dirty, reconcile, fieldLabels};
     if (typeof module !== "undefined" && module.exports) { module.exports = api; }
     else { scope.WPSModel = api; }
 })(typeof window === "undefined" ? globalThis : window);

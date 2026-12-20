@@ -161,13 +161,25 @@ try {
   try {
     await closeDialog(owner,'recovery',()=>owner.locator('#recovery-save').click(),false);
     assert.equal(await owner.locator('#reconcile').isDisabled(),true);
+    assert.equal(await owner.locator('#publish').isDisabled(),true);
+    assert.match(await owner.locator('#published-state').innerText(),/version 2\./);
   } finally { releaseRefresh(); }
   await idle(owner);
   assert.equal(await owner.evaluate(() => document.activeElement.id),'reconcile');
   const reconciled=await data(owner,'draft');
   assert.equal(reconciled.baseRevision,2);
   assert.equal(reconciled.config.palette,'plum'); assert.equal(reconciled.config.spacing,24); assert.equal(reconciled.config.bodySize,18);
-  assert.equal((await data(owner,'published')).config.palette,'ocean');
+  const live=await data(owner,'published');
+  assert.equal(live.config.palette,'ocean');
+  assert.equal(live.revision,reconciled.baseRevision);
+  for (const selector of ['html','#published-preview']) {
+    for (const key of ['--action','--space','--body-size']) {
+      assert.equal(await owner.locator(selector).evaluate((el,k)=>el.style.getPropertyValue(k),key),live.tokens[key]);
+    }
+  }
+  assert.notEqual(await owner.locator('#admin-preview').evaluate(el=>el.style.getPropertyValue('--action')),live.tokens['--action']);
+  assert.equal(await owner.locator('#publish').isEnabled(),true);
+  console.log('PASS: reconciled public version and styles match the server, private palette stays separate');
   await confirm(owner,'publish');
   assert.equal((await data(owner,'published')).revision,3);
   assert.equal(await data(owner,'draft'),null);

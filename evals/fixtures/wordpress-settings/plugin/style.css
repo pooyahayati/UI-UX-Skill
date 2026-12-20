@@ -78,6 +78,9 @@
 #wps-root .wps-filters label { font-size: 16px; font-weight: 700; line-height: 1.6; margin-block-end: 8px; }
 #wps-root .wps-filters .components-input-control__container { font-size: 16px; }
 #wps-root .wps-section :is(.components-toggle-control__label, .components-select-control__input) { font-size: 16px; }
+/* The modal portal lives outside #wps-root and can inherit a different locale. */
+.wps-modal { direction: ltr; text-align: start; }
+.wps-modal.wps-modal-fa { direction: rtl; }
 .wps-modal [dir="rtl"] { text-align: start; }
 .wps-modal p { overflow-wrap: anywhere; line-height: 1.8; }
 #wps-root .wps-mark { display: inline-block; font-weight: 700; margin-inline-end: 8px; }

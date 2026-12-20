@@ -25,8 +25,9 @@ function fixture() {
     fetch: () => new Promise(() => {}) }); // Hold automatic startup; initialize explicitly below.
   vm.runInContext(source, context);
   const run = code => vm.runInContext(code, context);
-  run(`applyTokens = () => {}; renderSurface = () => {}; updateIconGallery = () => {};
-    preview = async () => {}; refreshHistory = async () => {};
+  run(`const rendered = {};
+    applyTokens = () => {}; renderSurface = (name, snapshot) => { rendered[name] = snapshot; };
+    updateIconGallery = () => {}; refreshHistory = async () => {};
     state.session = { tenant: 'a', canEdit: true };
     state.catalog = { schema: 3, settings: [
       {key:'palette', label:'Palette', values:['ocean','forest','plum']},
@@ -39,6 +40,9 @@ function fixture() {
   context.request = async (resource, method = 'GET', body) => {
     if (method === 'GET') return copy(server[resource]);
     if (server.failure) throw server.failure;
+    if (resource === 'previews' && method === 'POST')
+      return {source:'private-preview', config:copy(body.config), previewToken:'test',
+        draftRevision:server.draft?.draftRevision};
     if (body.baseRevision !== server.published.revision) throw Object.assign(new Error('Published moved'), { code:'BASE_CONFLICT' });
     if (body.draftRevision !== (server.draft?.draftRevision ?? 0)) throw Object.assign(new Error('Draft moved'), {code:'DRAFT_CONFLICT'});
     server.writes.push(copy(body));
@@ -66,6 +70,23 @@ await check('explicit review keeps newer unselected fields and saves a fresh pri
   assert.equal(f.run('state.dirty'), false);
   assert.equal(f.server.published.revision, 2);
 });
+await check('a reviewed private save renders the matching published base and a separate draft', async () => {
+  const f = fixture();
+  const latest = copy(f.server.published);
+  f.server.published = copy(f.run('state.published'));
+  await f.run('refreshPublished()');
+  assert.match(f.nodes.get('published-state').textContent, /version 1\./);
+  f.server.published = latest;
+  await f.click('reconcile');
+  f.choose('palette','local'); f.choose('spacing','current');
+  await f.click('recovery-save');
+  assert.match(f.nodes.get('published-state').textContent, /version 2\./);
+  assert.deepEqual(copy(f.run('rendered["published-preview"]')), latest);
+  assert.deepEqual(copy(f.run('rendered["admin-preview"].config')), {schema:3,palette:'forest',spacing:24});
+  assert.equal(f.nodes.get('diff').textContent,'Changes from published: Palette: ocean → forest');
+  assert.equal(f.nodes.get('publish').disabled, false);
+  assert.equal(f.server.writes.length, 1);
+});
 await check('every difference needs a choice; cancel makes no writes and returns focus', async () => {
   const f = fixture(); await f.run('beginRecovery()');
   await assert.rejects(f.run('saveRecovery()'), /Choose/);
@@ -81,6 +102,7 @@ await check('another publication during review fails without losing original inp
   await assert.rejects(f.run('saveRecovery()'), /Published moved/);
   assert.equal(f.run('readConfig().palette'), 'forest');
   assert.equal(f.run('state.draft.baseRevision'), 1);
+  assert.equal(f.run('state.published.revision'), 1);
   assert.equal(f.run('state.recovery.stale'), true);
   await f.run('beginRecovery()'); f.choose('palette','local'); f.choose('spacing','current');
   await f.run('saveRecovery()'); assert.equal(f.server.draft.baseRevision, 3);
@@ -127,6 +149,9 @@ await check('acknowledged recovery save is not mislabeled failed by a preview ou
   await f.run('saveRecovery()');
   assert.equal(f.run('state.draft.baseRevision'),2);
   assert.match(f.nodes.get('status').textContent,/saved.*refresh failed/);
+  assert.match(f.nodes.get('published-state').textContent, /version 2\./);
+  assert.deepEqual(copy(f.run('rendered["published-preview"]')), f.server.published);
+  assert.equal(f.run('canPublish()'), false);
 });
 await check('recovery returns focus after unlocking without stealing a new focus target', async () => {
   for (const moveFocus of [false,true]) {

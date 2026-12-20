@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WPS Settings Specimen
  * Description: Isolated synthetic UI/UX evaluation; not a production settings engine.
- * Version: 0.2.0
+ * Version: 0.2.1
  * Requires at least: 6.8
  * Requires PHP: 8.0
  */
@@ -46,7 +46,8 @@ add_action('admin_enqueue_scripts', function ($hook) {
     }
     if ($variant === 'discovery' || $variant === 'workspace') {
         $entry = $variant === 'discovery' ? 'discovery' : 'workspace';
-        wp_enqueue_script('wps-' . $entry, plugins_url($entry . '.js', __FILE__), $asset['dependencies'], $asset['version'], true);
+        $deps = $entry === 'discovery' ? array_merge($asset['dependencies'], array('wps-model')) : $asset['dependencies'];
+        wp_enqueue_script('wps-' . $entry, plugins_url($entry . '.js', __FILE__), $deps, $asset['version'], true);
         $local_dependencies[] = 'wps-' . $entry;
     }
     wp_enqueue_script('wps-app', plugins_url('app.js', __FILE__), array_merge($local_dependencies, $asset['dependencies']), $asset['version'], true);

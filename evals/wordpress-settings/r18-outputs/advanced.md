@@ -1,0 +1,5 @@
+Group settings by task under one local menu. Use stable `@wordpress/components`. A labeled `SearchControl` should match authorized labels, help and aliases such as “callback” and “webhook,” never stored values. Normalize Persian spelling variants for matching only. Selecting a result opens its section and focuses the LTR address field or its prerequisite. Preserve existing save boundaries and drafts.
+
+Announce delayed errors politely through inline guidance and a persistent linked `Notice`. Autofocus only while the submitter is still waiting. Otherwise preserve focus, section, query, history and newer edits. Let the user follow the error link.
+
+Review one responsive Persian RTL light prototype inside `wp-admin`. Test keyboard discovery and delayed errors while typing elsewhere. Arrange `persian-writing` review. Revise and obtain owner approval before separate dark review and approval. Begin English only afterward if needed and explicitly authorized. Record decisions in `DESIGN.md`. Rollout requires separate authorization.

@@ -1,0 +1,75 @@
+{
+  "browser": "159.0.4402.72",
+  "producer": "24aa5c2a2119b41cc3640f322a40f4e88e18d3edbab808f9d222c5ff1d545a7e",
+  "helper": "860d10a28beb636eec00f34be017c7c8155b5daf62f502f427961309ce492380",
+  "fixture": {
+    "app.js": "3f914f2fd1ee37873995c7fdce1bef01abe082d28935e9240ab1ca1781d7c964",
+    "discovery.js": "50239bf6836116e1984c30f940f0bc1b16a7f61d163a2266eab8e949fd656a33",
+    "fonts/OFL.txt": "e6f4ce7b6c830d5a25a4f8ac777c267cd7d3c180bc2a7150ca57cbb9b280c4b7",
+    "fonts/Vazirmatn-Bold.ttf": "f635fdbea28f265de395ba83b4b1570dcf2f58d13c65469e61903b1c2d2ae723",
+    "fonts/Vazirmatn-Regular.ttf": "b69fd4c680b8f3f225feabcc655a2c585d97627b8f5f5c0f9985e894069f3a56",
+    "index.asset.php": "6da7e26c56ba043507099a7ea209ed527bfc051f4760afe801c650a30ef98186",
+    "model.js": "4aef864ea6a34fa8482d97b710070bee6c79fce5b8f3aeeadb012e828ca48448",
+    "style.css": "04713285fecafb083e74737e62269d87a839ba91fa96a6fd4c0cbb79f4ef5bac",
+    "workspace.js": "dea3a370f16f14c0c332869919a0441e4230140fdfa1ddcbd982f6acc4e023d5",
+    "wps-specimen.php": "92e71f1e9df79c8d28d006683db775eb9e7a954c32024ede41f0b4c72631662a"
+  },
+  "hosts": {
+    "minimum": {
+      "env": {
+        "core": "6.8",
+        "active_plugins": [
+          "wps-specimen/wps-specimen.php"
+        ],
+        "php": "8.3.35"
+      },
+      "fields": {
+        "fa": [
+          "عنوان گزارش",
+          "ارسال ایمیلی گزارش فعال باشد",
+          "نشانی ایمیل دریافت‌کنندهٔ گزارش‌های دوره‌ای",
+          "نشانی دریافت گزارش",
+          "مقدار حساس"
+        ],
+        "en": [
+          "Report title",
+          "Enable email delivery",
+          "Recipient email address for scheduled reports",
+          "Report endpoint",
+          "Credential action"
+        ]
+      },
+      "recovery": "recipient persisted after retry",
+      "rejected": "preserved until own retry",
+      "revocation": "denied, removed controls, safe focus, unchanged revision"
+    },
+    "current": {
+      "env": {
+        "core": "7.2",
+        "active_plugins": [
+          "wps-specimen/wps-specimen.php"
+        ],
+        "php": "8.3.35"
+      },
+      "fields": {
+        "fa": [
+          "عنوان گزارش",
+          "ارسال ایمیلی گزارش فعال باشد",
+          "نشانی ایمیل دریافت‌کنندهٔ گزارش‌های دوره‌ای",
+          "نشانی دریافت گزارش",
+          "مقدار حساس"
+        ],
+        "en": [
+          "Report title",
+          "Enable email delivery",
+          "Recipient email address for scheduled reports",
+          "Report endpoint",
+          "Credential action"
+        ]
+      },
+      "recovery": "recipient persisted after retry",
+      "rejected": "preserved until own retry",
+      "revocation": "denied, removed controls, safe focus, unchanged revision"
+    }
+  }
+}

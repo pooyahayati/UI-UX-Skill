@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "browser": "159.0.4402.72",
+  "versions": [
+    {
+      "core": "7.1.3",
+      "active_plugins": [
+        "wps-specimen/wps-specimen.php"
+      ],
+      "php": "8.3.35"
+    },
+    {
+      "core": "6.8",
+      "active_plugins": [
+        "wps-specimen/wps-specimen.php"
+      ],
+      "php": "8.3.35"
+    }
+  ],
+  "runner_sha256": "a6d3d878aa6c976da151c973265b83420cbe8cf21f36c90e6ab16951cfe3aed8",
+  "recorded_on": "2026-12-20",
+  "fixture": "evals/fixtures/wordpress-settings/plugin",
+  "fixture_hashes": {
+    "app.js": "3f914f2fd1ee37873995c7fdce1bef01abe082d28935e9240ab1ca1781d7c964",
+    "discovery.js": "50239bf6836116e1984c30f940f0bc1b16a7f61d163a2266eab8e949fd656a33",
+    "fonts/OFL.txt": "e6f4ce7b6c830d5a25a4f8ac777c267cd7d3c180bc2a7150ca57cbb9b280c4b7",
+    "fonts/Vazirmatn-Bold.ttf": "f635fdbea28f265de395ba83b4b1570dcf2f58d13c65469e61903b1c2d2ae723",
+    "fonts/Vazirmatn-Regular.ttf": "b69fd4c680b8f3f225feabcc655a2c585d97627b8f5f5c0f9985e894069f3a56",
+    "index.asset.php": "6da7e26c56ba043507099a7ea209ed527bfc051f4760afe801c650a30ef98186",
+    "model.js": "4aef864ea6a34fa8482d97b710070bee6c79fce5b8f3aeeadb012e828ca48448",
+    "style.css": "04713285fecafb083e74737e62269d87a839ba91fa96a6fd4c0cbb79f4ef5bac",
+    "workspace.js": "dea3a370f16f14c0c332869919a0441e4230140fdfa1ddcbd982f6acc4e023d5",
+    "wps-specimen.php": "92e71f1e9df79c8d28d006683db775eb9e7a954c32024ede41f0b4c72631662a"
+  },
+  "observations": [
+    {
+      "id": "WP-01",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Simple form uses real TextControl/ToggleControl/Button; no tabs."
+    },
+    {
+      "id": "WP-02",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Identity/delivery sections and secondary technical disclosure."
+    },
+    {
+      "id": "WP-03",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Dependent email explains prerequisite and retains stored value."
+    },
+    {
+      "id": "WP-04",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "First-load failure blocks default-looking controls; retry recovers."
+    },
+    {
+      "id": "WP-05",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Server validation and confirmed rejection preserve input and avoid false success. A late validation error preserves a collapsed panel and its focus. Selecting the error reveals and focuses the invalid field."
+    },
+    {
+      "id": "WP-06",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "One request for duplicate clicks; newer edits and unsaved-navigation guard retained."
+    },
+    {
+      "id": "WP-07",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Capability/nonce denial preserves data; secret replacement/removal stays masked; reset preserves other sections."
+    },
+    {
+      "id": "WP-11",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Saving identity preserves unrelated stored and unsaved delivery values."
+    },
+    {
+      "id": "WP-12",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Actual aborted response after server commit reconciles by request ID without losing newer input."
+    },
+    {
+      "id": "WP-13",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Two real admin sessions expose conflict and require deliberate rebase before saving retained intent."
+    },
+    {
+      "id": "WP-08",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Basic controls, save and modal run on 6.8 and 7.1.3 without Gutenberg; PHP 8.3.35."
+    },
+    {
+      "id": "VIEW-multi-1440",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": {
+        "direction": "rtl",
+        "font": "Vazirmatn, sans-serif",
+        "overflow": false,
+        "regular": true,
+        "bold": true,
+        "rendered_fonts": {
+          "#wps-root h1": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 13
+            }
+          ],
+          "#wps-root .wps-intro": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 68
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "VIEW-multi-390",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": {
+        "direction": "rtl",
+        "font": "Vazirmatn, sans-serif",
+        "overflow": false,
+        "regular": true,
+        "bold": true,
+        "rendered_fonts": {
+          "#wps-root h1": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 13
+            }
+          ],
+          "#wps-root .wps-intro": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 67
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "VIEW-simple-1440",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": {
+        "direction": "rtl",
+        "font": "Vazirmatn, sans-serif",
+        "overflow": false,
+        "regular": true,
+        "bold": true,
+        "rendered_fonts": {
+          "#wps-root h1": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 13
+            }
+          ],
+          "#wps-root .wps-intro": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 68
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "VIEW-simple-390",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": {
+        "direction": "rtl",
+        "font": "Vazirmatn, sans-serif",
+        "overflow": false,
+        "regular": true,
+        "bold": true,
+        "rendered_fonts": {
+          "#wps-root h1": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Bold",
+              "isCustomFont": true,
+              "glyphCount": 13
+            }
+          ],
+          "#wps-root .wps-intro": [
+            {
+              "familyName": "Vazirmatn",
+              "postScriptName": "Vazirmatn-Regular",
+              "isCustomFont": true,
+              "glyphCount": 67
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "VIEW-zoom-200",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": {
+        "zoom": "2",
+        "overflow": false,
+        "rootWidth": 758,
+        "limitation": "Owned-surface CSS 200% zoom stress, not native browser zoom or assistive-technology certification"
+      }
+    },
+    {
+      "id": "WP-09",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Persian real-admin narrow layout, local regular/bold fonts, mixed-direction endpoint and modal Tab/Escape/return focus."
+    },
+    {
+      "id": "WP-14",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Both variants captured at 1440/390 widths and 200% CSS zoom stress; no horizontal document overflow."
+    },
+    {
+      "id": "R11-CONFLICT-current",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Two real administrators: untouched endpoint retained across two revisions; credential intent explicit/masked; cancel, Tab/Escape/return focus and unrelated draft preserved; English review at 1440/390px without overflow."
+    },
+    {
+      "id": "R11-CONFLICT-RTL",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Persian 390px review exposes endpoint and enabled changes without overflow; explicit local endpoint choice survives save."
+    },
+    {
+      "id": "R11-CONFLICT-minimum",
+      "status": "passed",
+      "method": "real-admin-browser",
+      "detail": "Two real administrators: untouched endpoint retained across two revisions; credential intent explicit/masked; cancel, Tab/Escape/return focus and unrelated draft preserved; English review at 1440/390px without overflow."
+    }
+  ],
+  "javascript_errors": [],
+  "console_warnings": []
+}

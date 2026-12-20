@@ -189,6 +189,11 @@ def validate_current_roadmap(roadmap: str) -> list[str]:
         "R17", [f"R17.{i}" for i in range(1, 8)], r"R17\.\d+",
         "Owner instruction to implement R17.1", "R17 execution authority",
         authority_target="docs/R17_EXECUTION.md#authority"))
+    errors.extend(validate_ordered_packages(
+        section(roadmap, "R18 audit remediation"), summary,
+        "R18", [f"R18.{i}" for i in range(1, 7)], r"R18\.\d+",
+        "Owner instruction to implement R18.1", "R18 execution authority",
+        authority_target="docs/R18_EXECUTION.md#authority"))
     if not summary.get("Accountable role"):
         errors.append("WPS accountable role must be recorded")
     history = section(roadmap, "Completed history")
