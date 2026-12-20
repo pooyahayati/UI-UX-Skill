@@ -5,8 +5,9 @@
 On 2026-12-20 the owner requested correction of all eight findings from
 the 3.8.0 audit. This authorizes local implementation, guidance and tests.
 Keep existing storage, WordPress permissions, supported hosts and design
-approval order. The examples use synthetic data. Delivery and installation
-are separate decisions.
+approval order. The examples use synthetic data. The subsequent
+[3.8.1 delivery decision](releases/3.8.1.md#authority) supersedes the local
+limit for merging, publishing and updating this Skill locally.
 
 The [roadmap](../ROADMAP.md#r18-audit-remediation) tracks progress. Preserve
 the original R17 observations as historical evidence. Check new behavior

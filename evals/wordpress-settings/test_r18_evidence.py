@@ -8,6 +8,7 @@ from test_r17_evidence import sha, HOSTS
 from behavior_evaluation import digest, snapshot
 from release_version_binding import content_digest, tree_digest
 from r17_release_binding import r17_release_predecessor
+from r18_release_binding import r18_release_predecessor
 from r17_source_binding import GUIDES
 from r18_source_binding import (GUIDE, fixture_predecessor, r18_predecessor,
                                 runner_predecessor, source_record)
@@ -25,7 +26,7 @@ class R18Evidence(unittest.TestCase):
     def setUpClass(cls):
         cls.manifest = load_json(HERE / "R18_CASES.json")
         cls.review = load_json(HERE / "r18-behavior.json")
-        cls.files = snapshot(ROOT / "skills/ui-ux-skill")
+        cls.files = r18_release_predecessor(snapshot(ROOT / "skills/ui-ux-skill"))
         directory = ROOT / "evals/fixtures/wordpress-settings/plugin"
         cls.fixture = {p.relative_to(directory).as_posix(): sha(p)
                        for p in directory.rglob("*") if p.is_file()}

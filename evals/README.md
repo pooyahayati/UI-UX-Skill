@@ -92,6 +92,12 @@ subsequent version change, the complete portable tree and the retained
 [WordPress observations](../docs/R17_EXECUTION.md#r177). The 114 default
 cases are unchanged. Historical records retain their original scope.
 
+The [R18 source record](r18-source.json) binds the revised WordPress settings
+guide to 3.8.0. The [3.8.1 release record](r18-release-version.json) checks
+the complete candidate, its VERSION-only successor and the retained
+[R18 observations](../docs/R18_EXECUTION.md). The four targeted briefs
+remain separate from the 114 default cases.
+
 ## Inputs versus examples
 
 [cases.json](cases.json) is the current case/fixture inventory. Raw fixtures intentionally contain problems; do not alter them during evaluation. Prepare a disposable copy and obey each case's named input/phase records.

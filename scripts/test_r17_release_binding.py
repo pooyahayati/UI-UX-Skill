@@ -12,6 +12,7 @@ from evidence_json import load_json
 from r14_release_binding import r14_release_predecessor
 from r17_release_binding import AFTER, BEFORE, BINDING, RECORDS, r17_release_predecessor
 from r17_source_binding import GUIDES, PARENT, r17_predecessor
+from r18_release_binding import r18_release_predecessor
 from r18_source_binding import r18_predecessor
 from release_version_binding import tree_digest, version_digest
 from test_r15_evidence import duplicate
@@ -20,7 +21,7 @@ from test_r15_evidence import duplicate
 class R17Release(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.files = r18_predecessor(snapshot(ROOT / "skills/ui-ux-skill"))
+        cls.files = r18_predecessor(r18_release_predecessor(snapshot(ROOT / "skills/ui-ux-skill")))
         cls.binding = load_json(ROOT / BINDING)
 
     def test_exact_source_and_retained_results(self):

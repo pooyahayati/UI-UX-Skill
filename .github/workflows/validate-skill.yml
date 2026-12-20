@@ -107,6 +107,7 @@ jobs:
           python3 scripts/test_r15_release_binding.py
           python3 scripts/test_r16_release_binding.py
           python3 scripts/test_r17_release_binding.py
+          python3 scripts/test_r18_release_binding.py
           python3 scripts/r15_evaluation.py
           python3 scripts/test_r14_release_binding.py
           python3 scripts/test_r13_release_binding.py

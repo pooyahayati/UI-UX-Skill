@@ -22,6 +22,9 @@ def source_record(root=ROOT):
 
 def r17_predecessor(actual, *, root=ROOT):
     """Match the full candidate before projecting any path back to R16."""
+    if isinstance(actual, dict) and actual.get("VERSION") == version_digest("3.8.1"):
+        from r18_release_binding import r18_release_predecessor
+        actual = r18_release_predecessor(actual, root=root)
     if isinstance(actual, dict) and actual.get("VERSION") == version_digest("3.8.0"):
         from r17_release_binding import r17_release_predecessor
         from r18_source_binding import released_view

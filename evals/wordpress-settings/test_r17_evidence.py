@@ -14,6 +14,7 @@ from release_version_binding import content_digest, tree_digest
 from validate_eval_result import validate_result
 from r17_source_binding import GUIDES, PARENT, r17_predecessor, source_record
 from r17_release_binding import r17_release_predecessor
+from r18_release_binding import r18_release_predecessor
 from r18_source_binding import fixture_predecessor, r18_predecessor, runner_predecessor
 
 DATA = HERE / "evidence/r17"
@@ -90,7 +91,8 @@ class R17Evidence(unittest.TestCase):
     def setUpClass(cls):
         cls.before = load_json(DATA / "before/report.json")
         cls.after = load_json(DATA / "after/report.json")
-        cls.files = r17_release_predecessor(r18_predecessor(snapshot(ROOT / "skills/ui-ux-skill")))
+        candidate = r18_release_predecessor(snapshot(ROOT / "skills/ui-ux-skill"))
+        cls.files = r17_release_predecessor(r18_predecessor(candidate))
 
     def test_exact_record_and_candidate(self):
         index = {p.relative_to(DATA).as_posix(): content_digest(load_json(p)) if p.suffix == ".json" else sha(p)

@@ -2,6 +2,12 @@
 
 User-facing release summary. Full technical and partial development notes remain in the [dated archive](docs/archive/CHANGELOG-2026-10-06.md). Current progress and acceptance evidence live in the [roadmap](ROADMAP.md), not historical pending notes.
 
+## [3.8.1] - 2026-12-20
+
+- Preserve unsent WordPress settings and independent save errors. Clear protected state after confirmed access loss and respect focus after delayed validation.
+- Make localized settings discoverable by their visible labels. Clarify design review order and reject unsupported theme approvals in the Material example.
+- Keep the public appearance preview aligned with the verified base after concurrent edits. See [R18 verification and release scope](docs/releases/3.8.1.md).
+
 ## [3.8.0] - 2026-12-20
 
 - Add a WordPress Admin Design System for plugin-owned settings, discovery and operational pages. Keep existing WordPress components, permissions and save boundaries.
