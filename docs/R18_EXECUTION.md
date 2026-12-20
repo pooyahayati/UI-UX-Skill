@@ -115,4 +115,6 @@ retain 3.8.0 metadata. The archive checks cover 92 standalone and 99 plugin
 members. Historical R17 prompts use the original settings guide snapshot.
 The current tests require the full changed source and verify the predecessor
 before comparing historical evidence. No customer site, human usability study,
-deployment or publication is covered here.
+deployment or publication is covered here. The separate [3.8.1 delivery
+record](releases/3.8.1.md#publication) verifies the published packages and
+managed installation.

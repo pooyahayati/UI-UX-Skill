@@ -7,8 +7,8 @@ The live work queue is below. Completed work is summarized in [history](#complet
 | Item | State |
 | --- | --- |
 | Updated | 2026-12-20 |
-| Released baseline | [v3.8.0](https://github.com/pooyahayati/UI-UX-Skill/releases/tag/v3.8.0) with public assets and managed local installation verified 2026-12-20 |
-| Current workstream | R18 audit corrections · preparing 3.8.1 |
+| Released baseline | [v3.8.1](https://github.com/pooyahayati/UI-UX-Skill/releases/tag/v3.8.1) with public assets and managed local installation verified 2026-12-20 |
+| Current workstream | R18 complete · eight audit findings addressed |
 | Acceptance | [R18 local verification and limits](docs/R18_EXECUTION.md) |
 | Completed R18 packages | 6 of 6 |
 | Active R18 package | None |
@@ -46,7 +46,7 @@ The live work queue is below. Completed work is summarized in [history](#complet
 | Next WPS package | None |
 | Execution authority | Earlier decisions cover their recorded work only. See [WPS](evals/wordpress-settings/EXECUTION.md) and the separate authority entries above. |
 | Accountable role | Engineering lead / maintainer; one implementation writer |
-| Delivery | [3.8.1 release scope and verification](docs/releases/3.8.1.md) |
+| Delivery | [3.8.1 merged, published and installed locally](docs/releases/3.8.1.md#publication) |
 
 ## R18 audit remediation
 
