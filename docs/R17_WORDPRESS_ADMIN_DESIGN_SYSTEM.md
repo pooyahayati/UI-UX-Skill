@@ -8,7 +8,8 @@ documents only. Implementation, changes to tests or dependencies, new
 installations, commits, publication and deployment remain outside this decision.
 The [later execution instruction](R17_EXECUTION.md#authority) supersedes the
 planning-only restriction for local implementation and tests.
-The [R16 delivery](releases/3.7.2.md) is closed.
+The [3.8.0 delivery decision](releases/3.8.0.md#authority) covers the merge,
+publication and managed local update for R17.
 
 [ROADMAP.md](../ROADMAP.md#r17-wordpress-admin-design-system) owns all status
 and prerequisites. After an implementation instruction, link that decision from

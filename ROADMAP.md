@@ -7,8 +7,8 @@ The live work queue is below. Completed work is summarized in [history](#complet
 | Item | State |
 | --- | --- |
 | Updated | 2026-12-20 |
-| Released baseline | [v3.7.2](https://github.com/pooyahayati/UI-UX-Skill/releases/tag/v3.7.2) with public assets and managed local installation verified 2026-12-13 |
-| Current workstream | R17 WordPress Admin Design System · implementation complete, preparing 3.8.0 |
+| Released baseline | [v3.8.0](https://github.com/pooyahayati/UI-UX-Skill/releases/tag/v3.8.0) with public assets and managed local installation verified 2026-12-20 |
+| Current workstream | R17 WordPress Admin Design System · all seven stages and delivery complete |
 | Acceptance | [R17 criteria and verification](docs/R17_WORDPRESS_ADMIN_DESIGN_SYSTEM.md) for three plugin-owned page patterns |
 | Completed R17 packages | 7 of 7 |
 | Active R17 package | None |
@@ -42,7 +42,7 @@ The live work queue is below. Completed work is summarized in [history](#complet
 | Next WPS package | None |
 | Execution authority | Earlier decisions cover their recorded work only. See [WPS](evals/wordpress-settings/EXECUTION.md) and the separate authority entries above. |
 | Accountable role | Engineering lead / maintainer; one implementation writer |
-| Delivery | [3.8.0 authorized for merge, release and managed local update](docs/releases/3.8.0.md#authority) |
+| Delivery | [3.8.0 merged, published and installed locally](docs/releases/3.8.0.md) |
 
 ## R17 WordPress Admin Design System
 
@@ -290,6 +290,7 @@ These rows summarize closed work, not pending tasks. Historical limitations and 
 | R14.1–R14.3 and release 3.7.0 | Completed, merged, published and installed locally, 2026-11-02; 3 of 3 packages | [Stage acceptance](docs/R14_EXECUTION.md); [delivery evidence](docs/releases/3.7.0.md); later gaps tracked in [R15](#r15-post-r14-audit-remediation) |
 | R15.1–R15.3 and patch release 3.7.1 | Completed, merged, published and installed locally, 2026-11-02; 3 of 3 packages | [Stage acceptance](docs/R15_EXECUTION.md); [delivery evidence](docs/releases/3.7.1.md) |
 | R16.1–R16.7 and patch release 3.7.2 | All 7 completed, merged, published and installed locally on 2026-12-13 | [Stage acceptance](docs/R16_EXECUTION.md) and [delivery evidence](docs/releases/3.7.2.md) |
+| R17.1–R17.7 and release 3.8.0 | All 7 completed, merged, published and installed locally on 2026-12-20 | [Stage acceptance](docs/R17_EXECUTION.md) and [delivery evidence](docs/releases/3.8.0.md) |
 
 The historical five-product evaluation was source-based in the same session, not an independent browser/device run. R7/R8 and R9 acceptance is bounded to its recorded evidence; hypothetical specimen approvals are not unfinished Skill stages. See [full limitations](docs/archive/ROADMAP-2026-10-09.md#acceptance-and-known-limits).
 
